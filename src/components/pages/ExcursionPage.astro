@@ -9,6 +9,8 @@ import { getExcursions, seasonKey, slugOf, type Excursion } from '../../data/exc
 import { ROUTES } from '../../data/site';
 import { t, type Locale } from '../../data/ui';
 import ReviewsSection from '../ReviewsSection.astro';
+import InquiryForm from '../InquiryForm.astro';
+import InquirySheet from '../InquirySheet.astro';
 import { reviewsFor, TRIPADVISOR } from '../../data/reviews';
 import josefinaPortrait from '../../assets/uploads/2021/09/josefina-18.jpg';
 
@@ -31,7 +33,8 @@ const extraFacts = optional.slice(0, 2);
 
 const waMessage = ui.detail.waMessage(data.title);
 
-const others = (await getExcursions(locale)).filter((entry) => slugOf(entry) !== slugOf(excursion));
+const allExcursions = await getExcursions(locale);
+const others = allExcursions.filter((entry) => slugOf(entry) !== slugOf(excursion));
 const sameSeason = others.filter((entry) => entry.data.season.some((season) => data.season.includes(season)));
 const related = [...sameSeason, ...others.filter((entry) => !sameSeason.includes(entry))].slice(0, 3);
 
@@ -332,7 +335,7 @@ const accordions = [
         <p class="text-xs font-semibold uppercase tracking-[0.16em] text-ink-500">{ui.detail.priceNote}</p>
         <p class="mt-2 font-display text-2xl text-ink-900">{ui.detail.availability}</p>
         <p class="mt-1 text-sm text-ink-500">{ui.detail.ctaNote}</p>
-        <WhatsAppCta message={waMessage} label={ui.cta.whatsapp} class="mt-5 w-full" />
+        <InquiryForm locale={locale} excursions={allExcursions} selected={slugOf(excursion)} id="aside" class="mt-5" />
       </div>
     </aside>
   </div>
@@ -394,8 +397,16 @@ const accordions = [
       <strong class="truncate text-[0.9375rem] text-ink-900">{ui.detail.priceNote}</strong>
       <span class="truncate text-xs text-ink-500">{ui.detail.barNote}</span>
     </div>
-    <WhatsAppCta message={waMessage} label={ui.detail.askDate} class="shrink-0" />
+    <button
+      type="button"
+      class="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-3 text-sm font-semibold text-white shadow-soft transition hover:bg-brand-600"
+      aria-haspopup="dialog"
+      data-inquiry-open
+    >
+      {ui.detail.askDate}
+    </button>
   </div>
+  <InquirySheet locale={locale} excursions={allExcursions} selected={slugOf(excursion)} />
 </article>
 
 <script>

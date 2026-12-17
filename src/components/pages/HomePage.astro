@@ -9,6 +9,8 @@ import { getExcursions, slugOf, type Excursion } from '../../data/excursions';
 import { ROUTES, SITE, whatsappLink } from '../../data/site';
 import { t, type Locale } from '../../data/ui';
 import ReviewsSection from '../ReviewsSection.astro';
+import InquiryForm from '../InquiryForm.astro';
+import InquirySheet from '../InquirySheet.astro';
 import { featuredReviews, TRIPADVISOR } from '../../data/reviews';
 
 interface Props {
@@ -70,21 +72,27 @@ const waMessage =
 
       <p class="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">{ui.home.subtitle}</p>
 
-      <div class="mt-8 flex flex-wrap items-center gap-3">
-        <a
-          href={ROUTES.excursions[locale]}
-          class="inline-flex items-center gap-2 rounded-full bg-brand-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lift transition hover:bg-brand-600"
-        >
-          {ui.home.primary}
-          <span aria-hidden="true">→</span>
-        </a>
-        <a
-          href={ROUTES.about[locale]}
-          class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:border-white/50 hover:bg-white/20"
-        >
-          {ui.home.secondary}
-        </a>
-      </div>
+      <button
+        type="button"
+        class="mt-7 flex w-full max-w-md cursor-pointer items-center gap-3 rounded-full bg-white py-2 pl-5 pr-2 text-left shadow-lift transition hover:bg-cream-50 lg:hidden"
+        aria-haspopup="dialog"
+        data-inquiry-open
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="h-5 w-5 shrink-0 text-[#2e3038]" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"></circle>
+          <path d="M20 20l-4.2-4.2"></path>
+        </svg>
+        <span class="flex min-w-0 flex-1 flex-col">
+          <span class="text-[0.9375rem] font-semibold text-[#2e3038]">{ui.inquiry.open}</span>
+          <span class="truncate text-xs text-[#6c7079]">{ui.inquiry.openHint}</span>
+        </span>
+        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-500 text-white" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5">
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+        </span>
+      </button>
+
 
       <a
         href="#opiniones"
@@ -98,6 +106,12 @@ const waMessage =
         <span class="font-semibold text-white underline decoration-white/40 underline-offset-4">{ui.reviews.jump}</span>
       </a>
     </div>
+
+    <InquiryForm locale={locale} excursions={excursions} layout="bar" id="hero" class="mt-8 hidden max-w-5xl lg:grid" />
+    <p class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-white/85">
+      <a href={ROUTES.excursions[locale]} class="transition hover:text-white">{ui.inquiry.orBrowse} <span aria-hidden="true">→</span></a>
+      <a href={ROUTES.about[locale]} class="transition hover:text-white">{ui.home.secondary} <span aria-hidden="true">→</span></a>
+    </p>
 
     <dl class="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-white/15 pt-6 text-sm">
       <div>
@@ -230,3 +244,5 @@ const waMessage =
     </div>
   </div>
 </section>
+
+<InquirySheet locale={locale} excursions={excursions} />

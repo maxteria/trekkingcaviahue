@@ -1,0 +1,68 @@
+---
+import InquiryForm from './InquiryForm.astro';
+import type { Excursion } from '../data/excursions';
+import { t, type Locale } from '../data/ui';
+
+interface Props {
+  locale: Locale;
+  excursions: Excursion[];
+  selected?: string;
+}
+
+const { locale, excursions, selected } = Astro.props;
+const ui = t(locale);
+---
+
+<dialog
+  class="m-0 mt-auto max-h-[92dvh] w-full max-w-none overflow-y-auto rounded-t-3xl bg-cream-50 p-0 text-ink-900 backdrop:bg-ink-950/55"
+  aria-labelledby="inquiry-title"
+  data-inquiry-sheet
+>
+  <div class="flex flex-col gap-5 px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-2.5">
+    <span class="mx-auto h-1.5 w-10 rounded-full bg-cream-400" aria-hidden="true"></span>
+    <div class="flex items-center justify-between">
+      <h2 id="inquiry-title" class="font-display text-2xl">{ui.inquiry.open}</h2>
+      <button
+        type="button"
+        class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-cream-200"
+        aria-label={ui.catalog.close}
+        data-inquiry-close
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="h-[1.1rem] w-[1.1rem]" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+    <InquiryForm locale={locale} excursions={excursions} selected={selected} id="sheet" />
+  </div>
+</dialog>
+
+<style>
+  [data-inquiry-sheet][open] {
+    animation: inquiry-in 220ms ease-out;
+  }
+  @keyframes inquiry-in {
+    from {
+      transform: translateY(24px);
+      opacity: 0.6;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-inquiry-sheet][open] {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const sheet = document.querySelector<HTMLDialogElement>('[data-inquiry-sheet]');
+  if (sheet) {
+    for (const opener of Array.from(document.querySelectorAll('[data-inquiry-open]'))) {
+      opener.addEventListener('click', () => sheet.showModal());
+    }
+    sheet.querySelector('[data-inquiry-close]')?.addEventListener('click', () => sheet.close());
+    sheet.addEventListener('click', (event) => {
+      if (event.target === sheet) sheet.close();
+    });
+  }
+</script>

@@ -1,0 +1,283 @@
+---
+import { SITE } from '../data/site';
+import { seasonKey, slugOf, type Excursion, type SeasonKey } from '../data/excursions';
+import { t, type Locale } from '../data/ui';
+
+interface Props {
+  locale: Locale;
+  excursions: Excursion[];
+  /** Excursión ya elegida (en su ficha). */
+  selected?: string;
+  /** `bar`: barra horizontal del hero en escritorio. `stack`: campos uno debajo del otro. */
+  layout?: 'bar' | 'stack';
+  /** Prefijo para que los ids no se repitan si hay dos formularios en la página. */
+  id: string;
+  class?: string;
+}
+
+const { locale, excursions, selected = '', layout = 'stack', id, class: className } = Astro.props;
+const ui = t(locale);
+
+const groups: { key: SeasonKey; label: string }[] = [
+  { key: 'verano', label: ui.season.verano },
+  { key: 'invierno', label: ui.season.invierno },
+  { key: 'todo', label: ui.season.todo },
+];
+const options = groups
+  .map((group) => ({
+    ...group,
+    items: excursions.filter((entry) => seasonKey(entry.data.season) === group.key),
+  }))
+  .filter((group) => group.items.length > 0);
+
+const bar = layout === 'bar';
+const label = 'block text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-ink-500';
+const control =
+  'w-full cursor-pointer bg-transparent text-[0.9375rem] font-medium text-ink-900 outline-none [color-scheme:light] dark:[color-scheme:dark]';
+const field = bar
+  ? 'flex min-w-0 flex-col justify-center gap-0.5 rounded-full px-6 py-2.5 transition hover:bg-cream-100 focus-within:bg-cream-100'
+  : 'flex flex-col gap-1.5 rounded-2xl border border-cream-300 bg-surface px-4 py-3 focus-within:border-brand-400';
+---
+
+<form
+  class:list={[
+    bar
+      ? 'grid grid-cols-[1.15fr_auto_1.35fr_auto_0.8fr_auto] items-center rounded-full bg-surface p-1.5 text-left shadow-lift'
+      : 'flex flex-col gap-3',
+    className,
+  ]}
+  data-inquiry
+  data-locale={locale}
+  data-phone={SITE.whatsapp}
+  novalidate
+>
+  <label class={field} for={`${id}-excursion`}>
+    <span class={label}>{ui.inquiry.what}</span>
+    <select id={`${id}-excursion`} name="excursion" class:list={[control, 'truncate']}>
+      <option value="" selected={!selected}>{ui.inquiry.undecided}</option>
+      {
+        options.map((group) => (
+          <optgroup label={group.label}>
+            {group.items.map((entry) => (
+              <option value={slugOf(entry)} selected={slugOf(entry) === selected}>
+                {entry.data.title}
+              </option>
+            ))}
+          </optgroup>
+        ))
+      }
+    </select>
+  </label>
+
+  {bar && <span class="h-8 w-px bg-cream-300" aria-hidden="true" />}
+
+  <div class={field}>
+    <label class={label} for={`${id}-date`}>{ui.inquiry.when}</label>
+    <div class:list={['flex items-center gap-x-3 gap-y-2', !bar && 'flex-wrap']}>
+      <input id={`${id}-date`} name="date" type="date" class:list={[control, 'min-w-[8.5rem] flex-1 disabled:opacity-40']} data-inquiry-date />
+      <label class="flex shrink-0 cursor-pointer items-center gap-1.5 text-xs font-medium text-ink-500" for={`${id}-flexible`}>
+        <input id={`${id}-flexible`} type="checkbox" name="flexible" class="h-4 w-4 cursor-pointer accent-brand-600" data-inquiry-flexible />
+        {ui.inquiry.flexible}
+      </label>
+    </div>
+  </div>
+
+  {bar && <span class="h-8 w-px bg-cream-300" aria-hidden="true" />}
+
+  <div class:list={[field, bar && 'relative']} data-inquiry-guests>
+    {
+      bar ? (
+        <>
+          <span class={label} id={`${id}-who`}>{ui.inquiry.who}</span>
+          <button
+            type="button"
+            class="cursor-pointer text-left text-[0.9375rem] font-medium text-ink-900"
+            aria-expanded="false"
+            aria-controls={`${id}-guests`}
+            aria-describedby={`${id}-who`}
+            data-inquiry-guests-toggle
+          >
+            <span data-inquiry-guests-label>{ui.inquiry.guests(2, 0)}</span>
+          </button>
+        </>
+      ) : (
+        <span class={label}>{ui.inquiry.who}</span>
+      )
+    }
+    <div
+      id={`${id}-guests`}
+      class:list={[
+        'flex flex-col gap-3',
+        bar && 'absolute right-0 top-full z-20 mt-3 hidden w-72 rounded-2xl border border-cream-300 bg-surface p-5 shadow-lift data-[open]:flex',
+      ]}
+      data-inquiry-guests-panel
+    >
+      {
+        [
+          { name: 'adults', text: ui.inquiry.adults, value: 2, min: 1 },
+          { name: 'kids', text: ui.inquiry.kids, value: 0, min: 0 },
+        ].map((counter) => (
+          <div class="flex items-center justify-between gap-4" data-counter={counter.name} data-min={counter.min} data-max="30">
+            <span class="text-[0.9375rem] font-medium text-ink-900">{counter.text}</span>
+            <span class="flex items-center gap-3">
+              <button
+                type="button"
+                class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-cream-400 text-ink-900 transition hover:border-ink-500 disabled:cursor-not-allowed disabled:opacity-35"
+                aria-label={ui.inquiry.less(counter.text)}
+                data-step="-1"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="h-4 w-4" aria-hidden="true">
+                  <path d="M6 12h12"></path>
+                </svg>
+              </button>
+              <output class="w-6 text-center font-semibold tabular-nums text-ink-900" aria-live="polite">{counter.value}</output>
+              <input type="hidden" name={counter.name} value={counter.value} />
+              <button
+                type="button"
+                class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-cream-400 text-ink-900 transition hover:border-ink-500 disabled:cursor-not-allowed disabled:opacity-35"
+                aria-label={ui.inquiry.more(counter.text)}
+                data-step="1"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="h-4 w-4" aria-hidden="true">
+                  <path d="M12 6v12M6 12h12"></path>
+                </svg>
+              </button>
+            </span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <button
+    type="submit"
+    class:list={[
+      'inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full bg-brand-500 font-semibold text-white shadow-soft transition hover:bg-brand-600',
+      bar ? 'h-14 px-6 text-sm' : 'mt-1 px-6 py-3.5 text-base',
+    ]}
+  >
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-[1.15em] w-[1.15em]">
+      <path
+        d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.42 1.27 4.86L2 22l5.3-1.32a9.9 9.9 0 0 0 4.74 1.2h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Zm5.8 14.15c-.24.68-1.4 1.3-1.94 1.35-.5.05-.97.24-3.26-.68-2.76-1.09-4.5-3.9-4.64-4.09-.13-.19-1.1-1.47-1.1-2.8 0-1.33.7-1.98.95-2.25.24-.27.53-.34.7-.34h.5c.16 0 .38-.06.59.45.22.53.74 1.83.8 1.96.07.13.11.29.02.47-.09.19-.13.3-.27.46-.13.16-.28.36-.4.48-.13.13-.27.28-.12.54.16.27.69 1.14 1.48 1.85 1.02.91 1.88 1.19 2.15 1.32.26.13.42.11.57-.07.16-.18.66-.77.84-1.03.18-.27.36-.22.6-.13.25.09 1.55.73 1.82.86.27.13.45.2.51.31.07.11.07.64-.17 1.32Z"
+      ></path>
+    </svg>
+    {ui.inquiry.submit}
+  </button>
+  {!bar && <p class="text-center text-xs text-ink-500">{ui.inquiry.note}</p>}
+</form>
+
+<script>
+  type Lang = 'es' | 'en';
+
+  const COPY = {
+    es: {
+      hello: 'Hola Josefina!',
+      about: (excursion: string) => `Quiero consultar por la excursión "${excursion}"`,
+      undecided: 'Quiero hacer una excursión',
+      recommend: ' Todavía no sé cuál, ¿me recomendás alguna?',
+      on: (date: string) => ` para el ${date}`,
+      flexible: ' con fechas flexibles',
+      group: (adults: number, kids: number) =>
+        `Somos ${adults} ${adults === 1 ? 'adulto' : 'adultos'}${kids > 0 ? ` y ${kids} ${kids === 1 ? 'chico' : 'chicos'}` : ''}.`,
+      guests: (adults: number, kids: number) =>
+        `${adults} ${adults === 1 ? 'adulto' : 'adultos'}${kids > 0 ? ` · ${kids} ${kids === 1 ? 'chico' : 'chicos'}` : ''}`,
+      dateLocale: 'es-AR',
+    },
+    en: {
+      hello: 'Hi Josefina!',
+      about: (excursion: string) => `I'd like to ask about the "${excursion}" excursion`,
+      undecided: "I'd like to do an excursion",
+      recommend: " I'm not sure which one yet, could you recommend one?",
+      on: (date: string) => ` on ${date}`,
+      flexible: ' with flexible dates',
+      group: (adults: number, kids: number) =>
+        `We are ${adults} ${adults === 1 ? 'adult' : 'adults'}${kids > 0 ? ` and ${kids} ${kids === 1 ? 'child' : 'children'}` : ''}.`,
+      guests: (adults: number, kids: number) =>
+        `${adults} ${adults === 1 ? 'adult' : 'adults'}${kids > 0 ? ` · ${kids} ${kids === 1 ? 'child' : 'children'}` : ''}`,
+      dateLocale: 'en-US',
+    },
+  } as const;
+
+  const today = new Date();
+  const isoToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+  for (const form of Array.from(document.querySelectorAll<HTMLFormElement>('form[data-inquiry]'))) {
+    const lang: Lang = form.dataset.locale === 'en' ? 'en' : 'es';
+    const copy = COPY[lang];
+    const date = form.querySelector<HTMLInputElement>('[data-inquiry-date]');
+    const flexible = form.querySelector<HTMLInputElement>('[data-inquiry-flexible]');
+    const guestsLabel = form.querySelector<HTMLElement>('[data-inquiry-guests-label]');
+    const toggle = form.querySelector<HTMLButtonElement>('[data-inquiry-guests-toggle]');
+    const panel = form.querySelector<HTMLElement>('[data-inquiry-guests-panel]');
+
+    if (date) date.min = isoToday;
+
+    flexible?.addEventListener('change', () => {
+      if (!date) return;
+      date.disabled = flexible.checked;
+      if (flexible.checked) date.value = '';
+    });
+
+    const count = (name: string) => Number(form.querySelector<HTMLInputElement>(`input[name="${name}"]`)?.value ?? 0);
+
+    const refresh = () => {
+      for (const counter of Array.from(form.querySelectorAll<HTMLElement>('[data-counter]'))) {
+        const value = Number(counter.querySelector<HTMLInputElement>('input')?.value ?? 0);
+        const min = Number(counter.dataset.min);
+        const max = Number(counter.dataset.max);
+        counter.querySelector<HTMLButtonElement>('[data-step="-1"]')!.disabled = value <= min;
+        counter.querySelector<HTMLButtonElement>('[data-step="1"]')!.disabled = value >= max;
+      }
+      if (guestsLabel) guestsLabel.textContent = copy.guests(count('adults'), count('kids'));
+    };
+
+    for (const counter of Array.from(form.querySelectorAll<HTMLElement>('[data-counter]'))) {
+      const input = counter.querySelector<HTMLInputElement>('input')!;
+      const output = counter.querySelector<HTMLOutputElement>('output')!;
+      for (const button of Array.from(counter.querySelectorAll<HTMLButtonElement>('[data-step]'))) {
+        button.addEventListener('click', () => {
+          const next = Math.min(Number(counter.dataset.max), Math.max(Number(counter.dataset.min), Number(input.value) + Number(button.dataset.step)));
+          input.value = String(next);
+          output.textContent = String(next);
+          refresh();
+        });
+      }
+    }
+
+    const setPanel = (open: boolean) => {
+      if (!toggle || !panel) return;
+      toggle.setAttribute('aria-expanded', String(open));
+      panel.toggleAttribute('data-open', open);
+    };
+    toggle?.addEventListener('click', () => setPanel(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('click', (event) => {
+      if (toggle && panel && !form.querySelector('[data-inquiry-guests]')!.contains(event.target as Node)) setPanel(false);
+    });
+    form.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+        setPanel(false);
+        toggle.focus();
+      }
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const select = form.querySelector<HTMLSelectElement>('select[name="excursion"]')!;
+      const chosen = select.value ? select.selectedOptions[0].textContent!.trim() : '';
+      let when = '';
+      if (date?.value) {
+        const formatted = new Intl.DateTimeFormat(copy.dateLocale, { weekday: 'long', day: 'numeric', month: 'long' }).format(
+          new Date(`${date.value}T12:00:00`),
+        ).replace(',', '');
+        when = copy.on(formatted);
+      } else if (flexible?.checked) {
+        when = copy.flexible;
+      }
+      const lead = `${chosen ? copy.about(chosen) : copy.undecided}${when}.${chosen ? '' : copy.recommend}`;
+      const message = `${copy.hello} ${lead} ${copy.group(count('adults'), count('kids'))}`;
+      window.open(`https://wa.me/${form.dataset.phone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+    });
+
+    refresh();
+  }
+</script>
