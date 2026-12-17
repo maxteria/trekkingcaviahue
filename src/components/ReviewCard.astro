@@ -1,0 +1,26 @@
+---
+import { reviewMonth, type Review } from '../data/reviews';
+import { t, type Locale } from '../data/ui';
+
+interface Props {
+  review: Review;
+  locale: Locale;
+}
+
+const { review, locale } = Astro.props;
+const ui = t(locale);
+---
+
+<figure class="flex h-full flex-col rounded-card border border-cream-300/80 bg-surface p-5 sm:p-6">
+  <p class="font-display text-lg leading-snug text-ink-900">{review.title}</p>
+  <blockquote class="mt-2 line-clamp-6 text-[0.9375rem] leading-relaxed text-ink-700" lang="es">{review.text}</blockquote>
+  <figcaption class="mt-auto flex items-end justify-between gap-3 pt-4 text-sm">
+    <span>
+      <span class="block font-semibold text-ink-900">{review.name}</span>
+      <span class="block text-ink-500">{reviewMonth(review.month, locale)}</span>
+    </span>
+    <a href={review.url} target="_blank" rel="noopener" class="shrink-0 font-semibold text-brand-600 hover:text-brand-700">
+      {ui.reviews.readMore} <span aria-hidden="true">↗</span>
+    </a>
+  </figcaption>
+</figure>

@@ -110,6 +110,14 @@ const es = {
       testimonials: 'Lo que dicen quienes fueron',
     },
   },
+  reviews: {
+    title: 'Lo que dicen quienes fueron',
+    rating: (rating: number) => `${rating.toLocaleString('es-AR', { minimumFractionDigits: 1 })} de 5 en TripAdvisor`,
+    count: (count: number) => `${count} opiniones`,
+    seeAll: (count: number) => `Ver las ${count} opiniones en TripAdvisor`,
+    readMore: 'Leer en TripAdvisor',
+    language: null as string | null,
+  },
   about: {
     eyebrow: 'La guía',
     title: 'Josefina Cabral',
@@ -255,6 +263,14 @@ const en: Dict = {
       tip: "Jose's tip",
       testimonials: 'What people say',
     },
+  },
+  reviews: {
+    title: 'What people say',
+    rating: (rating: number) => `${rating.toLocaleString('en-US', { minimumFractionDigits: 1 })} out of 5 on TripAdvisor`,
+    count: (count: number) => `${count} reviews`,
+    seeAll: (count: number) => `See all ${count} reviews on TripAdvisor`,
+    readMore: 'Read on TripAdvisor',
+    language: 'Reviews in their original Spanish.' as string | null,
   },
   about: {
     eyebrow: 'The guide',

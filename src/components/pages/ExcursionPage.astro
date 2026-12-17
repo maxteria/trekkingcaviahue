@@ -8,6 +8,8 @@ import WhatsAppCta from '../WhatsAppCta.astro';
 import { getExcursions, seasonKey, slugOf, type Excursion } from '../../data/excursions';
 import { ROUTES } from '../../data/site';
 import { t, type Locale } from '../../data/ui';
+import ReviewsSection from '../ReviewsSection.astro';
+import { reviewsFor } from '../../data/reviews';
 import josefinaPortrait from '../../assets/uploads/2021/09/josefina-18.jpg';
 
 interface Props {
@@ -34,6 +36,7 @@ const sameSeason = others.filter((entry) => entry.data.season.some((season) => d
 const related = [...sameSeason, ...others.filter((entry) => !sameSeason.includes(entry))].slice(0, 3);
 
 const story = data.story;
+const tripadvisorReviews = reviewsFor(slugOf(excursion)).slice(0, 4);
 const alternative = story?.alternative ? others.find((entry) => slugOf(entry) === story.alternative) : undefined;
 const quoteOpen = locale === 'es' ? '«' : '“';
 const quoteClose = locale === 'es' ? '»' : '”';
@@ -308,6 +311,8 @@ const accordions = [
           </section>
         )
       }
+
+      <ReviewsSection reviews={tripadvisorReviews} locale={locale} size="md" class="mt-12" />
     </div>
 
     <aside class="hidden lg:sticky lg:top-28 lg:block lg:self-start">
