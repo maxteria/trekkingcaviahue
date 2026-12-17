@@ -60,7 +60,7 @@ export const ABOUT: Record<Locale, AboutCopy> = {
       eyebrow: 'Detrás del proyecto',
       greeting: 'Hola, soy',
       name: 'Maximiliano Morales',
-      role: 'Fundador de Trekking Caviahue · Marketing y desarrollo de experiencias turísticas',
+      role: 'Cofundador de Trekking Caviahue · Marketing y desarrollo de experiencias turísticas',
       bio: [
         'Siempre me apasionó encontrar formas de conectar ideas, personas y lugares.',
         'Soy quien está detrás de la estrategia, la comunicación y el desarrollo digital de Trekking Caviahue. Mi trabajo consiste en transformar el conocimiento y la pasión que hay detrás de cada excursión en una propuesta que llegue a más personas, inspire a viajar y despierte las ganas de descubrir este rincón de la Patagonia.',
@@ -131,7 +131,7 @@ export const ABOUT: Record<Locale, AboutCopy> = {
       eyebrow: 'Behind the project',
       greeting: 'Hi, I’m',
       name: 'Maximiliano Morales',
-      role: 'Founder of Trekking Caviahue · Marketing and tourism experience development',
+      role: 'Co-founder of Trekking Caviahue · Marketing and tourism experience development',
       bio: [
         'I have always been passionate about finding ways to connect ideas, people and places.',
         'I am the one behind the strategy, communication and digital development of Trekking Caviahue. My job is to turn the knowledge and passion behind every excursion into something that reaches more people, inspires them to travel and sparks the wish to discover this corner of Patagonia.',
