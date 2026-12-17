@@ -9,6 +9,18 @@ type AboutCopy = {
   intro: string[];
   sections: { title: string; body: string }[];
   gallery: { src: ImageMetadata; alt: string }[];
+  partner: {
+    eyebrow: string;
+    greeting: string;
+    name: string;
+    role: string;
+    bio: string[];
+    highlights: { title: string; body: string }[];
+    storyTitle: string;
+    story: string[];
+    quote: string;
+    signoff: string;
+  };
 };
 
 export const ABOUT: Record<Locale, AboutCopy> = {
@@ -44,6 +56,44 @@ export const ABOUT: Record<Locale, AboutCopy> = {
       { src: mountain, alt: 'Josefina Cabral en la montaña' },
       { src: guiding, alt: 'Josefina Cabral guiando una excursión' },
     ],
+    partner: {
+      eyebrow: 'Detrás del proyecto',
+      greeting: 'Hola, soy',
+      name: 'Maximiliano Morales',
+      role: 'Fundador de Trekking Caviahue · Marketing y desarrollo de experiencias turísticas',
+      bio: [
+        'Siempre me apasionó encontrar formas de conectar ideas, personas y lugares.',
+        'Soy quien está detrás de la estrategia, la comunicación y el desarrollo digital de Trekking Caviahue. Mi trabajo consiste en transformar el conocimiento y la pasión que hay detrás de cada excursión en una propuesta que llegue a más personas, inspire a viajar y despierte las ganas de descubrir este rincón de la Patagonia.',
+        'Creo en el turismo como una oportunidad para poner en valor los destinos, impulsar proyectos locales y generar experiencias que trasciendan el simple hecho de visitar un lugar.',
+      ],
+      highlights: [
+        {
+          title: 'Turismo',
+          body: 'Durante 5 años fui Director de Turismo y CEO del destino Caviahue-Copahue.',
+        },
+        {
+          title: 'Gameloft',
+          body: 'Fui LATAM eCommerce Manager en Gameloft LATAM.',
+        },
+        {
+          title: 'Gastronomía',
+          body: 'Cocinero y emprendedor gastronómico en Caviahue, con 4 emprendimientos. El más reciente: Valkirias, la hamburguesería que cofundamos con Josefina.',
+        },
+        {
+          title: 'Golf',
+          body: 'Profesional de golf.',
+        },
+      ],
+      storyTitle: 'Una historia que también forma parte del camino',
+      story: [
+        'Con Josefina compartimos mucho más que un proyecto. Fuimos compañeros de vida, de sueños y de distintos momentos de nuestra historia. Como sucede con los caminos, la vida nos fue encontrando en instancias diferentes, con nuevos horizontes y aprendizajes, pero hay algo que sigue uniéndonos: las ganas de crear, compartir y hacer cosas que valgan la pena.',
+        'Trekking Caviahue es también parte de esa historia. Un proyecto que reúne nuestras miradas, nuestros talentos y nuestra pasión por este lugar.',
+        'Mientras Josefina comparte la montaña desde su experiencia como guía, yo trabajo para que cada vez más viajeros puedan descubrirla, conocer sus historias y animarse a vivirla.',
+        'Seguimos siendo compañeros en esta aventura, cada uno desde su lugar, unidos por algo que construimos juntos.',
+      ],
+      quote: 'Porque algunos caminos no necesitan recorrerse de la misma manera para seguir formando parte de una misma historia.',
+      signoff: '¡Nos vemos en Caviahue!',
+    },
   },
   en: {
     intro: [
@@ -77,5 +127,43 @@ export const ABOUT: Record<Locale, AboutCopy> = {
       { src: mountain, alt: 'Josefina Cabral in the mountains' },
       { src: guiding, alt: 'Josefina Cabral guiding an excursion' },
     ],
+    partner: {
+      eyebrow: 'Behind the project',
+      greeting: 'Hi, I’m',
+      name: 'Maximiliano Morales',
+      role: 'Founder of Trekking Caviahue · Marketing and tourism experience development',
+      bio: [
+        'I have always been passionate about finding ways to connect ideas, people and places.',
+        'I am the one behind the strategy, communication and digital development of Trekking Caviahue. My job is to turn the knowledge and passion behind every excursion into something that reaches more people, inspires them to travel and sparks the wish to discover this corner of Patagonia.',
+        'I believe tourism is a chance to showcase destinations, support local projects and create experiences that go beyond simply visiting a place.',
+      ],
+      highlights: [
+        {
+          title: 'Tourism',
+          body: 'For 5 years I was Director of Tourism and CEO of the Caviahue-Copahue destination.',
+        },
+        {
+          title: 'Gameloft',
+          body: 'I was LATAM eCommerce Manager at Gameloft LATAM.',
+        },
+        {
+          title: 'Food',
+          body: 'Cook and food entrepreneur in Caviahue, with 4 ventures. The latest: Valkirias, the burger joint Josefina and I co-founded.',
+        },
+        {
+          title: 'Golf',
+          body: 'Golf professional.',
+        },
+      ],
+      storyTitle: 'A story that is also part of the journey',
+      story: [
+        'Josefina and I share much more than a project. We were partners in life, in dreams and through different chapters of our story. As happens with trails, life found us at different stages, with new horizons and lessons, but something still unites us: the desire to create, to share and to do things that are worth it.',
+        'Trekking Caviahue is part of that story too. A project that brings together our perspectives, our talents and our passion for this place.',
+        'While Josefina shares the mountains through her experience as a guide, I work so that more and more travellers can discover them, learn their stories and dare to live them.',
+        'We are still partners in this adventure, each from our own place, united by something we built together.',
+      ],
+      quote: 'Because some paths don’t need to be walked the same way to remain part of the same story.',
+      signoff: 'See you in Caviahue!',
+    },
   },
 };
