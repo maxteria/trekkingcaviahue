@@ -9,7 +9,7 @@ import { getExcursions, slugOf, type Excursion } from '../../data/excursions';
 import { ROUTES, SITE, whatsappLink } from '../../data/site';
 import { t, type Locale } from '../../data/ui';
 import ReviewsSection from '../ReviewsSection.astro';
-import { featuredReviews } from '../../data/reviews';
+import { featuredReviews, TRIPADVISOR } from '../../data/reviews';
 
 interface Props {
   locale: Locale;
@@ -85,6 +85,18 @@ const waMessage =
           {ui.home.secondary}
         </a>
       </div>
+
+      <a
+        href="#opiniones"
+        class="mt-6 inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-white/85 transition hover:text-white"
+      >
+        <span class="flex gap-0.5" aria-hidden="true">
+          {Array.from({ length: 5 }, () => <span class="h-3 w-3 rounded-full bg-[#00aa6c]" />)}
+        </span>
+        <span class="font-semibold text-white">{ui.reviews.rating(TRIPADVISOR.rating)}</span>
+        <span>· {ui.reviews.count(TRIPADVISOR.count)}</span>
+        <span class="font-semibold text-white underline decoration-white/40 underline-offset-4">{ui.reviews.jump}</span>
+      </a>
     </div>
 
     <dl class="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-white/15 pt-6 text-sm">
@@ -190,7 +202,7 @@ const waMessage =
   </div>
 </section>
 
-<ReviewsSection reviews={featuredReviews()} locale={locale} class="container-page pb-16 sm:pb-24" />
+<ReviewsSection reviews={featuredReviews()} locale={locale} band class="mb-16 sm:mb-24" />
 
 <section class="container-page pb-8">
   <div class="overflow-hidden rounded-[2rem] bg-brand-500 px-6 py-12 text-white sm:px-12 sm:py-16">

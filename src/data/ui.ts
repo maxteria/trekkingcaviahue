@@ -116,6 +116,8 @@ const es = {
     count: (count: number) => `${count} opiniones`,
     seeAll: (count: number) => `Ver las ${count} opiniones en TripAdvisor`,
     readMore: 'Leer en TripAdvisor',
+    jump: 'Ver qué dicen ↓',
+    jumpExcursion: 'Ver opiniones de esta excursión ↓',
     language: null as string | null,
   },
   about: {
@@ -270,6 +272,8 @@ const en: Dict = {
     count: (count: number) => `${count} reviews`,
     seeAll: (count: number) => `See all ${count} reviews on TripAdvisor`,
     readMore: 'Read on TripAdvisor',
+    jump: 'See what they say ↓',
+    jumpExcursion: 'See reviews of this trip ↓',
     language: 'Reviews in their original Spanish.' as string | null,
   },
   about: {
