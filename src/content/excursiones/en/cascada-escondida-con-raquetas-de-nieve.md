@@ -1,5 +1,5 @@
 ---
-title: "Hidden Waterfall snowshoeing"
+title: "Cascada Escondida on snowshoes"
 locale: en
 summary: "Caviahue’s zen corner: a fairy-tale trail through deep snow and an ancient araucaria forest."
 season:
@@ -17,27 +17,27 @@ bring:
 featured: false
 order: 9
 cover: ../../../assets/uploads/2022/07/cascadas-escondida-raquetas-05.jpg
-coverAlt: "Hidden Waterfall snowshoeing"
+coverAlt: "Two snowshoers at the foot of Cascada Escondida, covered in icicles"
 gallery:
   - src: ../../../assets/uploads/2022/07/cascadas-escondida-raquetas-01.jpg
-    alt: "Hidden Waterfall snowshoeing — Caviahue"
+    alt: "Cascada Escondida on snowshoes — Caviahue"
   - src: ../../../assets/uploads/2022/07/cascadas-escondida-raquetas-02.jpg
-    alt: "Hidden Waterfall snowshoeing — Caviahue"
+    alt: "Cascada Escondida on snowshoes — Caviahue"
   - src: ../../../assets/uploads/2022/07/cascadas-escondida-raquetas-03.jpg
-    alt: "Hidden Waterfall snowshoeing — Caviahue"
+    alt: "Cascada Escondida on snowshoes — Caviahue"
   - src: ../../../assets/uploads/2022/07/cascadas-escondida-raquetas-04.jpg
-    alt: "Hidden Waterfall snowshoeing — Caviahue"
+    alt: "Cascada Escondida on snowshoes — Caviahue"
   - src: ../../../assets/uploads/2022/07/cascadas-escondida-raquetas-05.jpg
-    alt: "Hidden Waterfall snowshoeing — Caviahue"
+    alt: "Cascada Escondida on snowshoes — Caviahue"
   - src: ../../../assets/uploads/2022/07/cascadas-escondida-raquetas-06.jpg
-    alt: "Hidden Waterfall snowshoeing — Caviahue"
+    alt: "Cascada Escondida on snowshoes — Caviahue"
 seo:
-  title: "Hidden Waterfall snowshoeing"
-  description: "Guided snowshoe trip to the Hidden Waterfall in Caviahue, among araucarias and snowy forest. Ideal for beginners."
+  title: "Cascada Escondida on snowshoes"
+  description: "Guided snowshoe trip to Cascada Escondida in Caviahue, among araucarias and snowy forest. Ideal for beginners."
 dataReviewed: false
 ---
 
-The Hidden Waterfall is Caviahue's zen corner. The trail feels like a fairy tale: snow, ancient araucarias and a silence you do not find anywhere else.
+Cascada Escondida (the Hidden Waterfall) is Caviahue's zen corner. The trail feels like a fairy tale: snow, ancient araucarias and a silence you do not find anywhere else.
 
 We walk on snowshoes to the waterfall. Arriving is disconnection, beauty and peace.
 

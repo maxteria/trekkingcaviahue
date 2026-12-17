@@ -19,7 +19,7 @@ bring:
 featured: false
 order: 7
 cover: ../../../assets/uploads/2022/07/las-maquinas-raquetas-01.jpg
-coverAlt: "Las Máquinas en invierno"
+coverAlt: "Grupo sonriente con barro termal en la cara, bañándose en las termas de Las Máquinas con nieve alrededor"
 gallery:
   - src: ../../../assets/uploads/2022/07/las-maquinas-raquetas-02.jpg
     alt: "Las Máquinas en invierno — Caviahue"
@@ -46,7 +46,7 @@ gallery:
   - src: ../../../assets/uploads/2022/07/las-maquinas-raquetas-14.jpg
     alt: "Las Máquinas en invierno — Caviahue"
 seo:
-  title: "Las Máquinas en invierno · Travesía a las termas"
+  title: "Las Máquinas en invierno: nieve y termas"
   description: "Travesía guiada de invierno hasta las termas de Las Máquinas, en Copahue. Nieve, montaña y agua caliente a cielo abierto."
 dataReviewed: false
 ---

@@ -19,7 +19,7 @@ bring:
 featured: false
 order: 7
 cover: ../../../assets/uploads/2022/07/las-maquinas-raquetas-01.jpg
-coverAlt: "Las Máquinas in winter"
+coverAlt: "Smiling group with thermal mud on their faces, bathing in the Las Máquinas hot springs surrounded by snow"
 gallery:
   - src: ../../../assets/uploads/2022/07/las-maquinas-raquetas-02.jpg
     alt: "Las Máquinas in winter — Caviahue"
@@ -46,7 +46,7 @@ gallery:
   - src: ../../../assets/uploads/2022/07/las-maquinas-raquetas-14.jpg
     alt: "Las Máquinas in winter — Caviahue"
 seo:
-  title: "Las Máquinas in winter · Hot springs traverse"
+  title: "Las Máquinas hot springs in winter"
   description: "Guided winter traverse to the Las Máquinas hot springs in Copahue. Snow, mountains and open-air hot water."
 dataReviewed: false
 ---

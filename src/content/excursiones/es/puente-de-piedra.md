@@ -19,7 +19,7 @@ bring:
 featured: false
 order: 11
 cover: ../../../assets/uploads/2025/06/puente-de-piedra-01.webp
-coverAlt: "Puente de Piedra"
+coverAlt: "Arco de roca volcánica del Puente de Piedra sobre agua turquesa, con la meseta de fondo"
 gallery:
   - src: ../../../assets/uploads/2025/06/puente-de-piedra-02.webp
     alt: "Puente de Piedra — Caviahue"

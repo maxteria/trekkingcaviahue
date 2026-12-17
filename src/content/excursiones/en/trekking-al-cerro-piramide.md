@@ -21,7 +21,7 @@ bring:
 featured: true
 order: 3
 cover: ../../../assets/uploads/2021/12/cerro-piramide-08.jpg
-coverAlt: "Cerro Pirámide trek"
+coverAlt: "Hiker with a red backpack in tussock grassland facing Cerro Pirámide and its araucaria forest"
 gallery:
   - src: ../../../assets/uploads/2021/12/cerro-piramide-01.jpg
     alt: "Cerro Pirámide trek — Caviahue"

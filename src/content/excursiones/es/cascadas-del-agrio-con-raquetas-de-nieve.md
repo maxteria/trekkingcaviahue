@@ -18,7 +18,7 @@ bring:
 featured: true
 order: 4
 cover: ../../../assets/uploads/2022/07/cascadas-del-agrio-raquetas-11.jpg
-coverAlt: "Cascadas del Agrio con raquetas de nieve"
+coverAlt: "Grupo con raquetas de nieve frente a una de las Cascadas del Agrio, entre araucarias nevadas"
 gallery:
   - src: ../../../assets/uploads/2022/07/cascadas-del-agrio-raquetas-01.jpg
     alt: "Cascadas del Agrio con raquetas de nieve — Caviahue"

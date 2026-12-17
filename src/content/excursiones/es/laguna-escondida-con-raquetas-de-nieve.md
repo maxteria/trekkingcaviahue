@@ -18,7 +18,7 @@ bring:
 featured: false
 order: 8
 cover: ../../../assets/uploads/2022/07/laguna-escondida-raquetas-16.jpg
-coverAlt: "Laguna Escondida con raquetas de nieve"
+coverAlt: "Cartel cubierto de nieve en el sendero a la Laguna Escondida, rodeado de araucarias"
 gallery:
   - src: ../../../assets/uploads/2022/07/laguna-escondida-raquetas-01.jpg
     alt: "Laguna Escondida con raquetas de nieve — Caviahue"

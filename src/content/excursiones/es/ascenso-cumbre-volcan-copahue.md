@@ -20,7 +20,7 @@ bring:
 featured: true
 order: 2
 cover: ../../../assets/uploads/2021/12/cumbre-volcan-copahue.jpg
-coverAlt: "Ascenso a la Cumbre del Volcán Copahue"
+coverAlt: "Cráter del Volcán Copahue visto desde la cumbre, con un volcán nevado en el horizonte"
 gallery:
   - src: ../../../assets/uploads/2021/12/cumbre-volcan-copahue-01.jpg
     alt: "Ascenso a la Cumbre del Volcán Copahue — Caviahue"
@@ -41,7 +41,7 @@ gallery:
   - src: ../../../assets/uploads/2021/12/cumbre-volcan-copahue-09.jpg
     alt: "Ascenso a la Cumbre del Volcán Copahue — Caviahue"
 seo:
-  title: "Ascenso a la cumbre del Volcán Copahue · 2.958 msnm"
+  title: "Cumbre del Volcán Copahue · 2.958 msnm"
   description: "Trekking guiado a la cumbre del Volcán Copahue a 2.958 msnm, junto al hito fronterizo con Chile. Salida de día completo desde Caviahue o Copahue."
 dataReviewed: false
 ---

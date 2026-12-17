@@ -20,7 +20,7 @@ bring:
 featured: true
 order: 2
 cover: ../../../assets/uploads/2021/12/cumbre-volcan-copahue.jpg
-coverAlt: "Copahue Volcano summit ascent"
+coverAlt: "Copahue Volcano crater seen from the summit, with a snow-capped volcano on the horizon"
 gallery:
   - src: ../../../assets/uploads/2021/12/cumbre-volcan-copahue-01.jpg
     alt: "Copahue Volcano summit ascent — Caviahue"

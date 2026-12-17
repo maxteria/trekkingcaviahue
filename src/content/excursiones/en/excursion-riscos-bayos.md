@@ -18,7 +18,7 @@ bring:
 featured: false
 order: 6
 cover: ../../../assets/uploads/2021/09/josefina-13.jpg
-coverAlt: "Riscos Bayos excursion"
+coverAlt: "Hiker photographing the Riscos Bayos rock formations under a clear sky"
 gallery:
   - src: ../../../assets/uploads/2021/11/riscos-bayos-01.jpg
     alt: "Riscos Bayos excursion — Caviahue"

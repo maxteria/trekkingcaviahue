@@ -19,7 +19,7 @@ bring:
 featured: false
 order: 11
 cover: ../../../assets/uploads/2025/06/puente-de-piedra-01.webp
-coverAlt: "Puente de Piedra"
+coverAlt: "Volcanic rock arch of Puente de Piedra over turquoise water, with the plateau behind"
 gallery:
   - src: ../../../assets/uploads/2025/06/puente-de-piedra-02.webp
     alt: "Puente de Piedra — Caviahue"

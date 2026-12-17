@@ -17,7 +17,7 @@ bring:
 featured: true
 order: 5
 cover: ../../../assets/uploads/2025/06/cascada-del-jara-03.jpg
-coverAlt: "Cascada del Jara"
+coverAlt: "Vista desde detrás de la Cascada del Jara, con el agua cayendo frente a araucarias nevadas"
 gallery:
   - src: ../../../assets/uploads/2025/06/cascada-del-jara-01.jpg
     alt: "Cascada del Jara — Caviahue"

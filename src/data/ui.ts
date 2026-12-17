@@ -222,7 +222,7 @@ const en: Dict = {
     home: {
       title: 'Trekking Caviahue · Guided excursions in Caviahue and Copahue',
       description:
-        'Guided trekking, snowshoeing and cross-country skiing in Caviahue and Copahue. Copahue volcano, Cerro Pirámide, Riscos Bayos and Agrio waterfalls.',
+        'Guided trekking, snowshoeing and cross-country skiing in Caviahue and Copahue. Copahue volcano, Cerro Pirámide, Riscos Bayos and Cascadas del Agrio.',
     },
     catalog: {
       title: 'Excursions in Caviahue and Copahue',

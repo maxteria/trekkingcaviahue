@@ -18,7 +18,7 @@ bring:
 featured: false
 order: 6
 cover: ../../../assets/uploads/2021/09/josefina-13.jpg
-coverAlt: "Excursión a los Riscos Bayos"
+coverAlt: "Caminante fotografiando las formaciones rocosas de los Riscos Bayos bajo un cielo despejado"
 gallery:
   - src: ../../../assets/uploads/2021/11/riscos-bayos-01.jpg
     alt: "Excursión a los Riscos Bayos — Caviahue"

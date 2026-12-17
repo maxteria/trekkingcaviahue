@@ -23,7 +23,7 @@ meetingPoint: "Las Mellizas lagoon or the 4x4 start point. I pick you up at your
 featured: true
 order: 1
 cover: ../../../assets/uploads/2021/11/trekking-volcan-copahue.jpg
-coverAlt: "Copahue Volcano crater trek"
+coverAlt: "Two hikers with poles beside the turquoise lake inside the Copahue Volcano crater"
 gallery:
   - src: ../../../assets/uploads/2021/11/trekking-crater-volcan-copahue-01.jpeg
     alt: "Copahue Volcano crater trek — Caviahue"
@@ -44,7 +44,7 @@ gallery:
   - src: ../../../assets/uploads/2021/11/trekking-crater-volcan-copahue-09.jpeg
     alt: "Copahue Volcano crater trek — Caviahue"
 seo:
-  title: "Copahue Volcano crater trek with Josefina Cabral"
+  title: "Copahue Volcano crater trek"
   description: "Climb to the active crater of Copahue Volcano at 2,850 m with a licensed guide. Classic 11 km option or 4x4 option. Departures from Caviahue and Copahue."
 dataReviewed: false
 ---

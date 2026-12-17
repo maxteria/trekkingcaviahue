@@ -63,7 +63,7 @@ También se reescribieron los textos con tildes y puntuación correctas (la base
 
 Las 11 fichas y las páginas institucionales en `/en/` fueron traducidas por el agente. Revisar especialmente:
 
-- Nombres propios de lugares (Caviahue, Copahue, Riscos Bayos, Las Máquinas, Cascada del Jara).
+- ~~Nombres propios de lugares~~ ✅ Resuelto: en inglés todos los lugares quedan con su nombre en castellano (Cascada del Jara, Cascada Escondida, Laguna Escondida, Cascadas del Agrio, Riscos Bayos, Puente de Piedra), que es como los buscan los turistas y los nombran los locales. Donde ayuda, se aclara la traducción entre paréntesis la primera vez.
 - Términos técnicos: *snowshoeing*, *cross-country skiing*, *crater rim*.
 - Tono: el inglés es neutro, no usa voseo ni regionalismos.
 
@@ -72,8 +72,8 @@ Las 11 fichas y las páginas institucionales en `/en/` fueron traducidas por el 
 Verificar que sigan vigentes:
 
 - WhatsApp: `+54 9 2942 54-5621`
-- Email: (el que figuraba en el sitio original)
-- Instagram: (el que figuraba en el sitio original)
+- Email: `hola@trekkingcaviahue.ar`
+- Instagram: `@trekkingcaviahue`
 
 Se editan en `src/data/site.ts`.
 
@@ -87,11 +87,18 @@ Se decidió no migrar estas páginas y redirigir sus URLs al inicio o a «Sobre 
 
 Los redirects están en `public/_redirects`. El contenido útil de «Caviahue» quedó dentro de «Sobre Josefina».
 
+✅ Revisado: los redirects (con y sin barra final) están todos cargados con 301.
+
 ## 8. Fotos
 
 Se copiaron 124 imágenes del sitio original y se optimizan automáticamente al construir. No se agregaron fotos nuevas. Si falta alguna foto de una excursión, agregarla en `src/assets/uploads/` y referenciarla en el Markdown.
+
+✅ Las 11 portadas tienen texto alternativo (`coverAlt`) descriptivo en castellano e inglés, escrito mirando cada foto. Las fotos de las galerías todavía usan un texto genérico («Nombre de la excursión — Caviahue»).
 
 ## 9. SEO
 
 - Los slugs de las excursiones se mantuvieron iguales a los del sitio viejo para no perder posicionamiento.
 - Cada ficha tiene `seo.title` y `seo.description` redactados por el agente: conviene una pasada de marketing.
+- ✅ Títulos acortados: el título de la página es `seo.title` + « · Trekking Caviahue», y ahora todos quedan en 60 caracteres o menos para que Google no los corte.
+- ⚠️ La descripción SEO de Cascada del Jara promete «raquetas, bastones y té con snack»: confirmar junto con el punto 3.
+- ⚠️ Puente de Piedra: el resumen dice que el arco está «sobre la costa» del lago Caviahue y la descripción SEO dice «sobre el lago». Confirmar cuál es correcto.

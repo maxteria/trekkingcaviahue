@@ -17,7 +17,7 @@ bring:
 featured: false
 order: 10
 cover: ../../../assets/uploads/2022/07/ski-de-fondo-02.jpg
-coverAlt: "Cross-country skiing"
+coverAlt: "Cross-country skier following a track across a snowy plain under a blue sky"
 gallery:
   - src: ../../../assets/uploads/2022/07/ski-de-fondo-01.jpg
     alt: "Cross-country skiing — Caviahue"
@@ -38,7 +38,7 @@ gallery:
   - src: ../../../assets/uploads/2022/07/ski-de-fondo-12.jpg
     alt: "Cross-country skiing — Caviahue"
 seo:
-  title: "Cross-country skiing in Caviahue with an instructor"
+  title: "Cross-country skiing in Caviahue"
   description: "Cross-country skiing lessons and traverses in Caviahue with Josefina Cabral, Club Andino instructor. Forests, lakes and frozen waterfalls."
 dataReviewed: false
 ---

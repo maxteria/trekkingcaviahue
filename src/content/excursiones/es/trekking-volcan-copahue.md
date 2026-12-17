@@ -23,7 +23,7 @@ meetingPoint: "Laguna Las Mellizas o punto de ascenso en 4x4. Te paso a buscar p
 featured: true
 order: 1
 cover: ../../../assets/uploads/2021/11/trekking-volcan-copahue.jpg
-coverAlt: "Trekking al cráter del Volcán Copahue"
+coverAlt: "Dos caminantes con bastones junto a la laguna turquesa del cráter del Volcán Copahue"
 gallery:
   - src: ../../../assets/uploads/2021/11/trekking-crater-volcan-copahue-01.jpeg
     alt: "Trekking al cráter del Volcán Copahue — Caviahue"
@@ -44,7 +44,7 @@ gallery:
   - src: ../../../assets/uploads/2021/11/trekking-crater-volcan-copahue-09.jpeg
     alt: "Trekking al cráter del Volcán Copahue — Caviahue"
 seo:
-  title: "Trekking al cráter del Volcán Copahue con Josefina Cabral"
+  title: "Trekking al cráter del Volcán Copahue"
   description: "Ascendé al cráter activo del Volcán Copahue a 2.850 msnm con guía habilitada. Opción clásica de 11 km u opción 4x4. Salidas desde Caviahue y Copahue."
 dataReviewed: false
 ---

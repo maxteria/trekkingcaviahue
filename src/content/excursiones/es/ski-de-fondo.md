@@ -17,7 +17,7 @@ bring:
 featured: false
 order: 10
 cover: ../../../assets/uploads/2022/07/ski-de-fondo-02.jpg
-coverAlt: "Esquí de fondo"
+coverAlt: "Esquiadora de fondo avanzando sobre una huella en una planicie nevada bajo cielo azul"
 gallery:
   - src: ../../../assets/uploads/2022/07/ski-de-fondo-01.jpg
     alt: "Esquí de fondo — Caviahue"
@@ -38,7 +38,7 @@ gallery:
   - src: ../../../assets/uploads/2022/07/ski-de-fondo-12.jpg
     alt: "Esquí de fondo — Caviahue"
 seo:
-  title: "Esquí de fondo en Caviahue con instructora"
+  title: "Esquí de fondo en Caviahue"
   description: "Clases y travesías de esquí de fondo en Caviahue con Josefina Cabral, instructora del Club Andino. Bosques, lagos y cascadas congeladas."
 dataReviewed: false
 ---

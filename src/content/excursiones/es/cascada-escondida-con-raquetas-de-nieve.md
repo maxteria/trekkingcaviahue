@@ -17,7 +17,7 @@ bring:
 featured: false
 order: 9
 cover: ../../../assets/uploads/2022/07/cascadas-escondida-raquetas-05.jpg
-coverAlt: "Cascada Escondida con raquetas de nieve"
+coverAlt: "Dos personas con raquetas de nieve al pie de la Cascada Escondida, cubierta de carámbanos"
 gallery:
   - src: ../../../assets/uploads/2022/07/cascadas-escondida-raquetas-01.jpg
     alt: "Cascada Escondida con raquetas de nieve — Caviahue"

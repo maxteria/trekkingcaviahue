@@ -1,5 +1,5 @@
 ---
-title: "Jara Waterfall"
+title: "Cascada del Jara"
 locale: en
 summary: "A trail through araucarias, lengas and ñires to a waterfall that freezes in winter and looks like the ice age."
 season:
@@ -17,21 +17,21 @@ bring:
 featured: true
 order: 5
 cover: ../../../assets/uploads/2025/06/cascada-del-jara-03.jpg
-coverAlt: "Jara Waterfall"
+coverAlt: "View from behind Cascada del Jara, with water falling in front of snowy araucarias"
 gallery:
   - src: ../../../assets/uploads/2025/06/cascada-del-jara-01.jpg
-    alt: "Jara Waterfall — Caviahue"
+    alt: "Cascada del Jara — Caviahue"
   - src: ../../../assets/uploads/2025/06/cascada-del-jara-02.jpg
-    alt: "Jara Waterfall — Caviahue"
+    alt: "Cascada del Jara — Caviahue"
   - src: ../../../assets/uploads/2025/06/cascada-del-jara-03.jpg
-    alt: "Jara Waterfall — Caviahue"
+    alt: "Cascada del Jara — Caviahue"
 seo:
-  title: "Jara Waterfall in winter · Caviahue"
-  description: "Guided excursion to the Jara Waterfall, frozen in winter, among araucarias and lengas. Includes snowshoes, poles and tea with a snack."
+  title: "Cascada del Jara in winter · Caviahue"
+  description: "Guided excursion to Cascada del Jara, frozen in winter, among araucarias and lengas. Includes snowshoes, poles and tea with a snack."
 dataReviewed: false
 ---
 
-The Jara Waterfall circuit crosses araucaria, lenga and ñire forests along a beautiful trail. After 2 km we reach the waterfall, completely frozen in winter: its ice columns look like the ice age.
+The Cascada del Jara circuit crosses araucaria, lenga and ñire forests along a beautiful trail. After 2 km we reach the waterfall, completely frozen in winter: its ice columns look like the ice age.
 
 It is an easy three-hour trip, ideal for enjoying the mountain without pressure.
 

@@ -21,7 +21,7 @@ bring:
 featured: true
 order: 3
 cover: ../../../assets/uploads/2021/12/cerro-piramide-08.jpg
-coverAlt: "Trekking al Cerro Pirámide"
+coverAlt: "Caminante con mochila roja en un coironal frente al Cerro Pirámide y su bosque de araucarias"
 gallery:
   - src: ../../../assets/uploads/2021/12/cerro-piramide-01.jpg
     alt: "Trekking al Cerro Pirámide — Caviahue"
