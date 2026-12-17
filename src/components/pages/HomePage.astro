@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import ExcursionCard from '../ExcursionCard.astro';
 import SeasonChip from '../SeasonChip.astro';
 import WhatsAppCta from '../WhatsAppCta.astro';
+import heroImage from '../../assets/hero/cumbre-volcan-copahue.jpg';
 import { ABOUT } from '../../data/about';
 import { getExcursions, slugOf, type Excursion } from '../../data/excursions';
 import { ROUTES, SITE, whatsappLink } from '../../data/site';
@@ -25,7 +26,10 @@ const featured = [...excursions.filter((entry) => entry.data.featured), ...excur
   6,
 );
 
-const heroPrimary = pick('trekking-volcan-copahue');
+const heroAlt =
+  locale === 'es'
+    ? 'Dos montañistas junto al hito de la cumbre del Volcán Copahue, con el cráter nevado y la cordillera de fondo'
+    : 'Two climbers beside the summit marker of Copahue Volcano, with the snowy crater and the Andes behind';
 
 const summer = pick('excursion-riscos-bayos');
 const winter = pick('cascadas-del-agrio-con-raquetas-de-nieve');
@@ -40,8 +44,8 @@ const waMessage =
 {/* Hero — full-bleed background image with gradient overlay */}
 <section class="relative flex min-h-[88vh] items-end overflow-hidden lg:min-h-[92vh]">
   <Image
-    src={heroPrimary.data.cover}
-    alt={heroPrimary.data.coverAlt}
+    src={heroImage}
+    alt={heroAlt}
     widths={[640, 960, 1280, 1920]}
     sizes="100vw"
     loading="eager"
