@@ -14,6 +14,9 @@ type AboutCopy = {
     greeting: string;
     name: string;
     role: string;
+    photoAlt: string;
+    togetherAlt: string;
+    togetherCaption: string;
     bio: string[];
     highlights: { title: string; body: string }[];
     storyTitle: string;
@@ -61,6 +64,9 @@ export const ABOUT: Record<Locale, AboutCopy> = {
       greeting: 'Hola, soy',
       name: 'Maximiliano Morales',
       role: 'Cofundador de Trekking Caviahue · Marketing y desarrollo de experiencias turísticas',
+      photoAlt: 'Maximiliano Morales en su escritorio, en una casa de madera',
+      togetherAlt: 'Maxi y Josefina sonriendo de noche',
+      togetherCaption: 'Nuestro proyecto, hecho con amor',
       bio: [
         'Siempre me apasionó encontrar formas de conectar ideas, personas y lugares.',
         'Soy quien está detrás de la estrategia, la comunicación y el desarrollo digital de Trekking Caviahue. Mi trabajo consiste en transformar el conocimiento y la pasión que hay detrás de cada excursión en una propuesta que llegue a más personas, inspire a viajar y despierte las ganas de descubrir este rincón de la Patagonia.',
@@ -132,6 +138,9 @@ export const ABOUT: Record<Locale, AboutCopy> = {
       greeting: 'Hi, I’m',
       name: 'Maximiliano Morales',
       role: 'Co-founder of Trekking Caviahue · Marketing and tourism experience development',
+      photoAlt: 'Maximiliano Morales at his desk in a wooden house',
+      togetherAlt: 'Maxi and Josefina smiling at night',
+      togetherCaption: 'Our project, made with love',
       bio: [
         'I have always been passionate about finding ways to connect ideas, people and places.',
         'I am the one behind the strategy, communication and digital development of Trekking Caviahue. My job is to turn the knowledge and passion behind every excursion into something that reaches more people, inspires them to travel and sparks the wish to discover this corner of Patagonia.',
