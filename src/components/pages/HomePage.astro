@@ -32,8 +32,8 @@ const featured = [...excursions.filter((entry) => entry.data.featured), ...excur
 
 const heroAlt =
   locale === 'es'
-    ? 'Dos montañistas junto al hito de la cumbre del Volcán Copahue, con el cráter nevado y la cordillera de fondo'
-    : 'Two climbers beside the summit marker of Copahue Volcano, with the snowy crater and the Andes behind';
+    ? 'Josefina junto al hito de Chile en la cumbre del Volcán Copahue, con la cordillera y el cielo patagónico de fondo'
+    : 'Josefina beside the Chile marker on the summit of Copahue Volcano, with the Andes and the Patagonian sky behind';
 
 const summer = pick('excursion-riscos-bayos');
 const winter = pick('cascadas-del-agrio-con-raquetas-de-nieve');
@@ -54,7 +54,7 @@ const waMessage =
     sizes="100vw"
     loading="eager"
     fetchpriority="high"
-    class="absolute inset-0 h-full w-full object-cover brightness-[0.85] contrast-[1.18] saturate-[1.25]"
+    class="absolute inset-0 h-full w-full object-cover object-[38%_50%] sm:object-center brightness-[0.85] contrast-[1.18] saturate-[1.25]"
   />
 
   <div class="absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/40 to-ink-950/10"></div>
