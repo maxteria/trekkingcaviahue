@@ -13,21 +13,22 @@ const ui = t(locale);
 const excursions = await getExcursions(locale);
 ---
 
-<section class="container-page pt-10 sm:pt-14">
-  <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-600">{ui.catalog.filters}</p>
-  <h1 class="mt-3 font-display text-4xl tracking-tight text-ink-900 sm:text-5xl">{ui.catalog.title}</h1>
-  <p class="mt-4 max-w-2xl text-ink-500">{ui.catalog.subtitle}</p>
+<section class="container-page pt-8 sm:pt-14">
+  <h1 class="font-display text-4xl tracking-tight text-ink-900 sm:text-5xl">{ui.catalog.title}</h1>
+  <p class="mt-3 max-w-2xl text-ink-500 sm:mt-4 sm:text-lg">{ui.catalog.subtitle}</p>
 </section>
 
-<section class="container-page mt-8 pb-4">
+<section class="container-page mt-5 pb-4 sm:mt-8">
   <div
     data-catalog
-    data-label-one={locale === 'es' ? 'excursión' : 'excursion'}
-    data-label-many={locale === 'es' ? 'excursiones' : 'excursions'}
+    data-label-one={ui.catalog.results(1)}
+    data-label-many={ui.catalog.results(0).replace('0', '{n}')}
+    data-show-one={ui.catalog.show(1)}
+    data-show-many={ui.catalog.show(0).replace('0', '{n}')}
   >
-    <FilterBar locale={locale} />
+    <FilterBar locale={locale} excursions={excursions} />
 
-    <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-5 grid gap-5 sm:mt-7 sm:grid-cols-2 lg:grid-cols-3">
       {excursions.map((entry, index) => <ExcursionCard excursion={entry} locale={locale} eager={index < 3} />)}
     </div>
 

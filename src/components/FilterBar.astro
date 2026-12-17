@@ -1,132 +1,246 @@
 ---
+import DifficultyMeter from './DifficultyMeter.astro';
+import { durationBucket, type Excursion } from '../data/excursions';
 import { t, type Locale } from '../data/ui';
 
 interface Props {
   locale: Locale;
+  excursions: Excursion[];
 }
 
-const { locale } = Astro.props;
+const { locale, excursions } = Astro.props;
 const ui = t(locale);
 
-const groups = [
-  {
-    key: 'season',
-    label: ui.season.label,
-    options: [
-      { value: 'verano', label: ui.season.verano },
-      { value: 'invierno', label: ui.season.invierno },
-    ],
-  },
-  {
-    key: 'difficulty',
-    label: ui.difficulty.label,
-    options: [
-      { value: 'baja', label: ui.difficulty.baja },
-      { value: 'media', label: ui.difficulty.media },
-      { value: 'alta', label: ui.difficulty.alta },
-    ],
-  },
-  {
-    key: 'duration',
-    label: ui.duration.label,
-    options: [
-      { value: 'short', label: ui.duration.short },
-      { value: 'medium', label: ui.duration.medium },
-      { value: 'long', label: ui.duration.long },
-    ],
-  },
+const total = excursions.length;
+const countWhere = (test: (entry: Excursion) => boolean) => excursions.filter(test).length;
+
+const seasons = [
+  { value: '', label: ui.catalog.all, count: total },
+  { value: 'verano', label: ui.season.verano, count: countWhere((e) => e.data.season.includes('verano')) },
+  { value: 'invierno', label: ui.season.invierno, count: countWhere((e) => e.data.season.includes('invierno')) },
 ];
+
+const levels = (['baja', 'media', 'alta'] as const).map((value) => ({
+  value,
+  label: ui.difficulty[value],
+  desc: ui.difficulty.desc[value],
+  count: countWhere((e) => e.data.difficulty === value),
+}));
+
+const durations = [
+  { value: 'half', label: ui.duration.half, desc: ui.duration.halfDesc, count: countWhere((e) => durationBucket(e.data.durationHours) === 'half') },
+  { value: 'full', label: ui.duration.full, desc: ui.duration.fullDesc, count: countWhere((e) => durationBucket(e.data.durationHours) === 'full') },
+];
+
+const segment =
+  'flex h-10 cursor-pointer items-center justify-center gap-1 rounded-[0.7rem] px-2 text-[0.8125rem] font-semibold text-ink-700 transition sm:px-4 sm:text-sm aria-checked:bg-surface aria-checked:text-ink-900 aria-checked:shadow-soft';
+const chip =
+  'inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-cream-400 bg-surface px-3.5 text-sm font-semibold text-ink-900 transition hover:border-brand-300 aria-pressed:border-brand-500 aria-pressed:bg-brand-50 aria-pressed:text-brand-700';
+const optionCard =
+  'flex w-full cursor-pointer items-center gap-3.5 rounded-2xl border-[1.5px] border-cream-300 bg-surface px-4 py-3.5 text-left transition aria-pressed:border-brand-500 aria-pressed:bg-brand-50';
+const durationCard =
+  'flex w-full cursor-pointer flex-col items-start gap-0.5 rounded-2xl border-[1.5px] border-cream-300 bg-surface px-4 py-3 text-left transition aria-pressed:border-brand-500 aria-pressed:bg-brand-50';
 ---
 
-<div class="rounded-card border border-cream-300/80 bg-surface/90 p-4 shadow-soft sm:p-5">
-  <div class="flex flex-col gap-4">
-    {
-      groups.map((group) => (
-        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-          <span class="w-24 shrink-0 text-xs font-semibold uppercase tracking-[0.14em] text-ink-500">
-            {group.label}
-          </span>
-          <div class="flex flex-wrap gap-2" data-filter-group={group.key}>
-            {group.options.map((option) => (
-              <button
-                type="button"
-                class="cursor-pointer rounded-full border border-cream-300 bg-cream-50 px-3.5 py-1.5 text-sm font-medium text-ink-700 transition-colors hover:border-brand-300 hover:text-brand-700 aria-pressed:border-brand-500 aria-pressed:bg-brand-500 aria-pressed:text-white dark:bg-cream-100 dark:hover:border-brand-400"
-                data-value={option.value}
-                aria-pressed="false"
-              >
-                {option.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      ))
-    }
-
-    <div class="flex flex-wrap items-center justify-between gap-3 border-t border-cream-300/70 pt-4">
-      <p class="text-sm text-ink-500" aria-live="polite" data-catalog-results>
-        <span data-catalog-count>0</span>
-        <span data-catalog-count-label></span>
-      </p>
-      <button
-        type="button"
-        class="hidden cursor-pointer text-sm font-semibold text-brand-600 underline-offset-4 hover:underline"
-        data-catalog-reset
-        hidden
-      >
-        {ui.catalog.reset}
-      </button>
+<div
+  class="sticky top-16 z-30 -mx-5 border-b border-cream-300/70 bg-cream-50/95 px-5 py-3 backdrop-blur-md sm:top-20 sm:-mx-8 sm:px-8 lg:mx-0 lg:rounded-2xl lg:border lg:px-3"
+  data-catalog-toolbar
+>
+  <div class="flex items-center gap-2 lg:gap-3">
+    <div role="radiogroup" aria-label={ui.season.label} class="grid flex-1 grid-cols-3 gap-1 rounded-[0.9rem] bg-cream-200 p-1 lg:flex lg:flex-none">
+      {
+        seasons.map((season) => (
+          <button type="button" role="radio" aria-checked="false" class={segment} data-filter-season={season.value}>
+            {season.label}
+            <span class="font-medium text-ink-500">{season.count}</span>
+          </button>
+        ))
+      }
     </div>
+
+    <div class="hidden items-center gap-2 lg:flex">
+      <span class="mx-1 h-7 w-px bg-cream-400" aria-hidden="true"></span>
+      {
+        levels.map((level) => (
+          <button type="button" class={chip} aria-pressed="false" data-filter-group="difficulty" data-value={level.value}>
+            <DifficultyMeter level={level.value} />
+            {level.label}
+          </button>
+        ))
+      }
+      <span class="mx-1 h-7 w-px bg-cream-400" aria-hidden="true"></span>
+      {
+        durations.map((duration) => (
+          <button type="button" class={chip} aria-pressed="false" data-filter-group="duration" data-value={duration.value}>
+            {duration.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <button
+      type="button"
+      class="relative inline-flex h-12 shrink-0 cursor-pointer items-center gap-2 rounded-[0.9rem] border border-cream-400 bg-surface px-3.5 text-sm font-semibold text-ink-900 lg:hidden"
+      aria-haspopup="dialog"
+      data-filters-open
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="h-[1.1rem] w-[1.1rem]" aria-hidden="true">
+        <path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path>
+        <circle cx="16" cy="7" r="2"></circle>
+        <circle cx="10" cy="17" r="2"></circle>
+      </svg>
+      {ui.catalog.filters}
+      <span class="hidden h-5 min-w-5 items-center justify-center rounded-full bg-brand-500 px-1.5 text-[0.7rem] text-white" data-filters-badge></span>
+    </button>
+
+    <p class="ml-auto hidden text-sm text-ink-500 lg:block" aria-live="polite" data-catalog-count></p>
+    <button type="button" class="hidden h-10 cursor-pointer px-1 text-sm font-semibold text-brand-600 underline-offset-4 hover:underline lg:inline-flex lg:items-center" data-catalog-reset hidden>
+      {ui.catalog.clear}
+    </button>
+  </div>
+
+  <div class="mt-2.5 flex items-center justify-between lg:hidden">
+    <p class="text-[0.8125rem] text-ink-500" aria-live="polite" data-catalog-count></p>
+    <button type="button" class="cursor-pointer text-[0.8125rem] font-semibold text-brand-600 underline underline-offset-4" data-catalog-reset hidden>
+      {ui.catalog.reset}
+    </button>
   </div>
 </div>
+
+<dialog
+  class="m-0 mt-auto max-h-[90dvh] w-full max-w-none overflow-y-auto rounded-t-3xl bg-cream-50 p-0 text-ink-900 backdrop:bg-ink-950/55 lg:hidden"
+  aria-labelledby="filters-title"
+  data-filters-sheet
+>
+  <div class="flex flex-col gap-6 px-5 pb-5 pt-2.5">
+    <span class="mx-auto h-1.5 w-10 rounded-full bg-cream-400" aria-hidden="true"></span>
+
+    <div class="flex items-center justify-between">
+      <h2 id="filters-title" class="font-display text-2xl">{ui.catalog.filters}</h2>
+      <button type="button" class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-cream-200" aria-label={ui.catalog.close} data-filters-close>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="h-[1.1rem] w-[1.1rem]" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+
+    <fieldset class="flex flex-col gap-2.5">
+      <legend class="mb-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-ink-500">{ui.difficulty.label}</legend>
+      {
+        levels.map((level) => (
+          <button type="button" class={optionCard} aria-pressed="false" data-filter-group="difficulty" data-value={level.value}>
+            <DifficultyMeter level={level.value} size="md" class="w-6 shrink-0" />
+            <span class="flex flex-1 flex-col gap-0.5">
+              <span class="text-base font-semibold">
+                {level.label} <span class="font-medium text-ink-500">· {level.count}</span>
+              </span>
+              <span class="text-[0.8125rem] leading-snug text-ink-500">{level.desc}</span>
+            </span>
+            <span class="check flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-md border-[1.5px] border-sand-400" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5">
+                <path d="M5 12l5 5 9-10"></path>
+              </svg>
+            </span>
+          </button>
+        ))
+      }
+    </fieldset>
+
+    <fieldset>
+      <legend class="mb-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-ink-500">{ui.duration.label}</legend>
+      <div class="grid grid-cols-2 gap-2">
+        {
+          durations.map((duration) => (
+            <button type="button" class={durationCard} aria-pressed="false" data-filter-group="duration" data-value={duration.value}>
+              <span class="text-[0.9375rem] font-semibold">
+                {duration.label} <span class="font-medium text-ink-500">· {duration.count}</span>
+              </span>
+              <span class="text-[0.8125rem] text-ink-500">{duration.desc}</span>
+            </button>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <div class="flex items-center gap-2.5 border-t border-cream-300 pt-4">
+      <button type="button" class="h-[3.25rem] cursor-pointer px-4 text-[0.9375rem] font-semibold underline underline-offset-4" data-catalog-reset-all>
+        {ui.catalog.clear}
+      </button>
+      <button type="button" class="h-[3.25rem] flex-1 cursor-pointer rounded-[0.9rem] bg-brand-600 text-base font-semibold text-white hover:bg-brand-700" data-filters-close data-filters-show></button>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  [data-filters-sheet] .check svg {
+    opacity: 0;
+  }
+  [data-filters-sheet] [aria-pressed='true'] .check {
+    border-color: var(--color-brand-600);
+    background: var(--color-brand-600);
+    color: white;
+  }
+  [data-filters-sheet] [aria-pressed='true'] .check svg {
+    opacity: 1;
+  }
+  [data-filters-sheet][open] {
+    animation: sheet-in 220ms ease-out;
+  }
+  @keyframes sheet-in {
+    from {
+      transform: translateY(24px);
+      opacity: 0.6;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-filters-sheet][open] {
+      animation: none;
+    }
+  }
+</style>
 
 <script>
   const root = document.querySelector<HTMLElement>('[data-catalog]');
 
   if (root) {
     const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-card]'));
-    const groups = Array.from(root.querySelectorAll<HTMLElement>('[data-filter-group]'));
-    const countEl = root.querySelector<HTMLElement>('[data-catalog-count]');
-    const labelEl = root.querySelector<HTMLElement>('[data-catalog-count-label]');
-    const resetEl = root.querySelector<HTMLButtonElement>('[data-catalog-reset]');
+    const seasonButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter-season]'));
+    const toggles = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter-group]'));
+    const counts = Array.from(root.querySelectorAll<HTMLElement>('[data-catalog-count]'));
+    const resets = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-catalog-reset], [data-catalog-reset-all]'));
     const emptyEl = root.querySelector<HTMLElement>('[data-catalog-empty]');
+    const sheet = root.querySelector<HTMLDialogElement>('[data-filters-sheet]');
+    const badge = root.querySelector<HTMLElement>('[data-filters-badge]');
+    const showEl = root.querySelector<HTMLElement>('[data-filters-show]');
 
-    const one = root.dataset.labelOne ?? '';
-    const many = root.dataset.labelMany ?? '';
+    const label = (n: number) => (n === 1 ? root.dataset.labelOne : root.dataset.labelMany)?.replace('{n}', String(n)) ?? String(n);
+    const showLabel = (n: number) => (n === 1 ? root.dataset.showOne : root.dataset.showMany)?.replace('{n}', String(n)) ?? String(n);
 
-    const active = new Map<string, Set<string>>();
-    for (const group of groups) active.set(group.dataset.filterGroup ?? '', new Set());
+    let season = '';
+    const active: Record<'difficulty' | 'duration', Set<string>> = { difficulty: new Set(), duration: new Set() };
+    type Group = keyof typeof active;
 
-    const presets: Record<string, string> = { temporada: 'season', dificultad: 'difficulty', duracion: 'duration' };
     const params = new URLSearchParams(window.location.search);
-    for (const [param, key] of Object.entries(presets)) {
-      const values = (params.get(param) ?? '').split(',').filter(Boolean);
-      const set = active.get(key);
-      if (set) for (const value of values) set.add(value);
-    }
-
-    for (const group of groups) {
-      const set = active.get(group.dataset.filterGroup ?? '');
-      for (const button of Array.from(group.querySelectorAll<HTMLButtonElement>('button'))) {
-        button.setAttribute('aria-pressed', String(set?.has(button.dataset.value ?? '') ?? false));
-      }
-    }
+    season = ['verano', 'invierno'].includes(params.get('temporada') ?? '') ? (params.get('temporada') as string) : '';
+    const read = (param: string, group: Group, allowed: string[]) => {
+      for (const value of (params.get(param) ?? '').split(',')) if (allowed.includes(value)) active[group].add(value);
+    };
+    read('dificultad', 'difficulty', ['baja', 'media', 'alta']);
+    read('duracion', 'duration', ['half', 'full']);
 
     const syncUrl = () => {
       const url = new URL(window.location.href);
-      for (const [param, key] of Object.entries(presets)) {
-        const values = Array.from(active.get(key) ?? []);
-        if (values.length) url.searchParams.set(param, values.join(','));
-        else url.searchParams.delete(param);
-      }
+      const set = (param: string, value: string) => (value ? url.searchParams.set(param, value) : url.searchParams.delete(param));
+      set('temporada', season);
+      set('dificultad', Array.from(active.difficulty).join(','));
+      set('duracion', Array.from(active.duration).join(','));
       window.history.replaceState(null, '', url);
     };
 
     const matches = (card: HTMLElement) => {
-      for (const [key, values] of active) {
-        if (values.size === 0) continue;
-        const tokens = (card.dataset[key] ?? '').split(/\s+/).filter(Boolean);
-        if (!tokens.some((token) => values.has(token))) return false;
-      }
+      if (season && !(card.dataset.season ?? '').split(' ').includes(season)) return false;
+      if (active.difficulty.size && !active.difficulty.has(card.dataset.difficulty ?? '')) return false;
+      if (active.duration.size && !active.duration.has(card.dataset.duration ?? '')) return false;
       return true;
     };
 
@@ -138,39 +252,59 @@ const groups = [
         if (show) visible += 1;
       }
 
-      if (countEl) countEl.textContent = String(visible);
-      if (labelEl) labelEl.textContent = visible === 1 ? one : many;
+      for (const button of seasonButtons) button.setAttribute('aria-checked', String(button.dataset.filterSeason === season));
+      for (const button of toggles) {
+        const group = button.dataset.filterGroup as Group;
+        button.setAttribute('aria-pressed', String(active[group].has(button.dataset.value ?? '')));
+      }
+
+      for (const el of counts) el.textContent = label(visible);
+      if (showEl) showEl.textContent = showLabel(visible);
       if (emptyEl) emptyEl.hidden = visible !== 0;
 
-      const anyActive = Array.from(active.values()).some((values) => values.size > 0);
-      if (resetEl) resetEl.hidden = !anyActive;
+      const sheetCount = active.difficulty.size + active.duration.size;
+      if (badge) {
+        badge.textContent = String(sheetCount);
+        badge.classList.toggle('hidden', sheetCount === 0);
+        badge.classList.toggle('inline-flex', sheetCount > 0);
+      }
+      const anyActive = Boolean(season) || sheetCount > 0;
+      for (const reset of resets) if (reset.hasAttribute('data-catalog-reset')) reset.hidden = !anyActive;
       syncUrl();
     };
 
-    for (const group of groups) {
-      const key = group.dataset.filterGroup ?? '';
-      for (const button of Array.from(group.querySelectorAll<HTMLButtonElement>('button'))) {
-        button.addEventListener('click', () => {
-          const value = button.dataset.value ?? '';
-          const set = active.get(key) ?? new Set<string>();
-          if (set.has(value)) set.delete(value);
-          else set.add(value);
-          active.set(key, set);
-          button.setAttribute('aria-pressed', String(set.has(value)));
-          apply();
-        });
-      }
+    for (const button of seasonButtons) {
+      button.addEventListener('click', () => {
+        season = button.dataset.filterSeason ?? '';
+        apply();
+      });
     }
 
-    resetEl?.addEventListener('click', () => {
-      for (const [key, set] of active) {
-        set.clear();
-        const group = groups.find((element) => element.dataset.filterGroup === key);
-        for (const button of Array.from(group?.querySelectorAll<HTMLButtonElement>('button') ?? [])) {
-          button.setAttribute('aria-pressed', 'false');
-        }
-      }
-      apply();
+    for (const button of toggles) {
+      button.addEventListener('click', () => {
+        const set = active[button.dataset.filterGroup as Group];
+        const value = button.dataset.value ?? '';
+        if (set.has(value)) set.delete(value);
+        else set.add(value);
+        apply();
+      });
+    }
+
+    for (const reset of resets) {
+      reset.addEventListener('click', () => {
+        if (reset.hasAttribute('data-catalog-reset')) season = '';
+        active.difficulty.clear();
+        active.duration.clear();
+        apply();
+      });
+    }
+
+    root.querySelector('[data-filters-open]')?.addEventListener('click', () => sheet?.showModal());
+    for (const close of Array.from(root.querySelectorAll('[data-filters-close]'))) {
+      close.addEventListener('click', () => sheet?.close());
+    }
+    sheet?.addEventListener('click', (event) => {
+      if (event.target === sheet) sheet.close();
     });
 
     apply();

@@ -17,10 +17,15 @@ export async function getExcursion(locale: Locale, slug: string): Promise<Excurs
   return all.find((entry) => slugOf(entry) === slug);
 }
 
-export type DurationBucket = 'short' | 'medium' | 'long';
+export type DurationBucket = 'half' | 'full';
 
 export function durationBucket(hours: number): DurationBucket {
-  if (hours <= 3) return 'short';
-  if (hours <= 5) return 'medium';
-  return 'long';
+  return hours <= 5 ? 'half' : 'full';
+}
+
+export type SeasonKey = 'verano' | 'invierno' | 'todo';
+
+/** One chip per excursion: an excursion offered in both seasons reads as year-round. */
+export function seasonKey(seasons: readonly ('verano' | 'invierno')[]): SeasonKey {
+  return seasons.length > 1 ? 'todo' : seasons[0];
 }

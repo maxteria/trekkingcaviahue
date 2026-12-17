@@ -1,10 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
+import DifficultyMeter from '../DifficultyMeter.astro';
 import Gallery from '../Gallery.astro';
 import SeasonChip from '../SeasonChip.astro';
 import WhatsAppCta from '../WhatsAppCta.astro';
-import type { Excursion } from '../../data/excursions';
+import { getExcursions, seasonKey, slugOf, type Excursion } from '../../data/excursions';
 import { ROUTES } from '../../data/site';
 import { t, type Locale } from '../../data/ui';
 
@@ -18,135 +19,159 @@ const ui = t(locale);
 const { data } = excursion;
 const { Content } = await render(excursion);
 
-const difficultyLabel =
-  data.difficulty === 'baja' ? ui.difficulty.baja : data.difficulty === 'media' ? ui.difficulty.media : ui.difficulty.alta;
-
-const specs = [
-  { label: ui.duration.label, value: ui.duration.hours(data.durationHours) },
-  { label: ui.difficulty.label, value: difficultyLabel },
-  ...(data.distanceKm ? [{ label: ui.detail.distance, value: ui.detail.distanceValue(data.distanceKm) }] : []),
-  ...(data.elevationGainM ? [{ label: ui.detail.elevation, value: ui.detail.elevationValue(data.elevationGainM) }] : []),
-  ...(data.maxAltitudeM ? [{ label: ui.detail.altitude, value: ui.detail.altitudeValue(data.maxAltitudeM) }] : []),
-];
+const optional = [
+  data.distanceKm ? { label: ui.detail.distance, value: ui.detail.distanceValue(data.distanceKm) } : null,
+  data.elevationGainM ? { label: ui.detail.elevation, value: `+${ui.detail.elevationValue(data.elevationGainM)}` } : null,
+  data.maxAltitudeM ? { label: ui.detail.altitude, value: ui.detail.altitudeValue(data.maxAltitudeM) } : null,
+].filter((fact): fact is { label: string; value: string } => fact !== null);
+const extraFacts = optional.slice(0, 2);
 
 const waMessage = ui.detail.waMessage(data.title);
+
+const others = (await getExcursions(locale)).filter((entry) => slugOf(entry) !== slugOf(excursion));
+const sameSeason = others.filter((entry) => entry.data.season.some((season) => data.season.includes(season)));
+const related = [...sameSeason, ...others.filter((entry) => !sameSeason.includes(entry))].slice(0, 3);
+
+const accordions = [
+  data.includes.length > 0 ? { title: ui.detail.includes, items: data.includes, open: true } : null,
+  data.bring.length > 0 ? { title: ui.detail.bring, items: data.bring, open: false } : null,
+].filter((section) => section !== null);
 ---
 
-<article class="container-page pt-8 sm:pt-12">
-  <a
-    href={ROUTES.excursions[locale]}
-    class="inline-flex items-center gap-2 text-sm font-medium text-ink-500 transition-colors hover:text-brand-600"
-  >
-    <span aria-hidden="true">←</span> {ui.cta.back}
-  </a>
+<article>
+  <header class="relative lg:mx-auto lg:max-w-[76rem] lg:px-8 lg:pt-8">
+    <div class="relative h-[62vh] min-h-[22rem] max-h-[36rem] overflow-hidden bg-cream-200 lg:rounded-[2rem]">
+      <Image
+        src={data.cover}
+        alt={data.coverAlt}
+        widths={[640, 960, 1440, 1920]}
+        sizes="(min-width: 1280px) 1180px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-ink-950/85 via-ink-950/20 to-ink-950/35" aria-hidden="true"></div>
 
-  <header class="mt-6 grid gap-8 lg:grid-cols-[1.35fr_0.65fr] lg:items-end">
-    <div>
-      <div class="flex flex-wrap gap-1.5">
-        {data.season.map((season) => <SeasonChip season={season} locale={locale} />)}
+      <div class="absolute inset-x-3 top-3 flex items-center justify-between sm:inset-x-6 sm:top-6">
+        <a
+          href={ROUTES.excursions[locale]}
+          class="flex h-11 items-center gap-2 rounded-full bg-white/90 px-3.5 text-sm font-semibold text-[#2e3038] backdrop-blur transition hover:bg-white"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7"></path>
+          </svg>
+          <span class="sr-only sm:not-sr-only">{ui.cta.back}</span>
+        </a>
+        {
+          data.gallery.length > 0 && (
+            <a
+              href="#galeria"
+              class="flex h-11 items-center gap-2 rounded-full bg-[#17181d]/60 px-3.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-[#17181d]/75"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <circle cx="9" cy="10" r="1.6"></circle>
+                <path d="M21 16l-5-5-8 8"></path>
+              </svg>
+              {ui.detail.photos(data.gallery.length)}
+            </a>
+          )
+        }
       </div>
-      <h1 class="mt-4 max-w-3xl font-display text-[2.2rem] leading-[1.08] tracking-tight text-ink-900 sm:text-5xl">
-        {data.title}
-      </h1>
-      <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-500 sm:text-lg">{data.summary}</p>
+
+      <div class="absolute inset-x-5 bottom-6 sm:inset-x-8 sm:bottom-8 lg:inset-x-10 lg:bottom-10">
+        <SeasonChip season={seasonKey(data.season)} locale={locale} tone="solid" />
+        <h1 class="mt-3 max-w-3xl font-display text-[2rem] leading-[1.06] tracking-tight text-white sm:text-5xl">{data.title}</h1>
+      </div>
     </div>
 
-    <div class="rounded-card border border-cream-300/80 bg-surface p-5 shadow-soft">
-      <p class="text-xs font-semibold uppercase tracking-[0.16em] text-ink-500">{ui.detail.priceNote}</p>
-      <p class="mt-2 font-display text-2xl text-ink-900">
-        {locale === 'es' ? 'Consultá disponibilidad' : 'Ask for availability'}
-      </p>
-      <p class="mt-1 text-sm text-ink-500">{ui.detail.ctaNote}</p>
-      <WhatsAppCta message={waMessage} label={ui.cta.whatsapp} class="mt-4 w-full" />
-    </div>
+    <dl
+      class="grid border-b border-cream-300/80 bg-surface lg:mt-4 lg:rounded-2xl lg:border"
+      style={`grid-template-columns: repeat(${2 + extraFacts.length}, minmax(0, 1fr))`}
+    >
+      <div class="px-2 py-3.5 text-center sm:py-4">
+        <dt class="text-[0.6875rem] font-medium uppercase tracking-wider text-ink-500">{ui.detail.duration}</dt>
+        <dd class="mt-1 text-base font-semibold text-ink-900 sm:text-lg">{ui.duration.hours(data.durationHours)}</dd>
+      </div>
+      <div class="border-l border-cream-300/80 px-2 py-3.5 text-center sm:py-4">
+        <dt class="text-[0.6875rem] font-medium uppercase tracking-wider text-ink-500">{ui.difficulty.label}</dt>
+        <dd class="mt-1 flex items-center justify-center gap-1.5 text-base font-semibold text-brand-600 sm:text-lg">
+          <DifficultyMeter level={data.difficulty} />
+          {ui.difficulty[data.difficulty]}
+        </dd>
+      </div>
+      {
+        extraFacts.map((fact) => (
+          <div class="border-l border-cream-300/80 px-2 py-3.5 text-center sm:py-4">
+            <dt class="text-[0.6875rem] font-medium uppercase tracking-wider text-ink-500">{fact.label}</dt>
+            <dd class="mt-1 text-base font-semibold text-ink-900 sm:text-lg">{fact.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
   </header>
 
-  <div class="mt-8 overflow-hidden rounded-[2rem] bg-cream-200">
-    <Image
-      src={data.cover}
-      alt={data.coverAlt}
-      widths={[720, 1080, 1440]}
-      sizes="(min-width: 1280px) 1120px, 92vw"
-      loading="eager"
-      fetchpriority="high"
-      class="aspect-[16/9] w-full object-cover"
-    />
-  </div>
-
-  <div class="mt-10 grid gap-10 lg:grid-cols-[1.35fr_0.65fr] lg:gap-14">
+  <div class="container-page mt-8 grid gap-10 lg:mt-12 lg:grid-cols-[1.4fr_0.6fr] lg:gap-14">
     <div>
-      <div class="prose-trek">
+      <p class="text-lg leading-relaxed text-ink-900 sm:text-xl">{data.summary}</p>
+
+      <div class="prose-trek mt-6">
         <Content />
       </div>
 
-      {
-        data.includes.length > 0 && (
-          <section class="mt-10 rounded-card border border-cream-300/80 bg-surface p-6">
-            <h2 class="font-display text-2xl text-ink-900">{ui.detail.includes}</h2>
-            <ul class="mt-4 grid gap-2.5 text-sm text-ink-700 sm:grid-cols-2">
-              {data.includes.map((item) => (
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" class="h-3 w-3" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </section>
-        )
-      }
-
-      {
-        data.bring.length > 0 && (
-          <section class="mt-5 rounded-card border border-cream-300/80 bg-surface p-6">
-            <h2 class="font-display text-2xl text-ink-900">{ui.detail.bring}</h2>
-            <ul class="mt-4 grid gap-2.5 text-sm text-ink-700 sm:grid-cols-2">
-              {data.bring.map((item) => (
-                <li class="flex items-start gap-2.5">
-                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500"></span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </section>
-        )
-      }
-    </div>
-
-    <aside class="lg:sticky lg:top-28 lg:self-start">
-      <div class="rounded-card border border-cream-300/80 bg-cream-100 p-6">
-        <h2 class="font-display text-xl text-ink-900">{ui.detail.specs}</h2>
-        <dl class="mt-4 space-y-3 text-sm">
-          {
-            specs.map((spec) => (
-              <div class="flex items-baseline justify-between gap-4 border-b border-cream-300/70 pb-2.5 last:border-0 last:pb-0">
-                <dt class="text-ink-500">{spec.label}</dt>
-                <dd class="text-right font-semibold text-ink-900">{spec.value}</dd>
-              </div>
-            ))
-          }
-        </dl>
-
+      <div class="mt-10 border-t border-cream-300">
+        {
+          accordions.map((section) => (
+            <details class="group border-b border-cream-300" open={section.open}>
+              <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-display text-xl text-ink-900 [&::-webkit-details-marker]:hidden">
+                {section.title}
+                <span class="flex items-center gap-3 font-sans text-sm font-medium text-ink-500">
+                  {section.items.length}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="h-4 w-4 transition group-open:rotate-180" aria-hidden="true">
+                    <path d="M6 9l6 6 6-6"></path>
+                  </svg>
+                </span>
+              </summary>
+              <ul class="grid gap-2.5 pb-5 text-[0.9375rem] text-ink-700 sm:grid-cols-2">
+                {section.items.map((item) => (
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))
+        }
         {
           data.meetingPoint && (
-            <div class="mt-5 rounded-2xl bg-surface-soft/80 p-4">
-              <p class="text-xs font-semibold uppercase tracking-[0.14em] text-ink-500">{ui.detail.meeting}</p>
-              <p class="mt-1.5 text-sm text-ink-700">{data.meetingPoint}</p>
-            </div>
+            <details class="group border-b border-cream-300">
+              <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-display text-xl text-ink-900 [&::-webkit-details-marker]:hidden">
+                {ui.detail.meeting}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="h-4 w-4 text-ink-500 transition group-open:rotate-180" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </summary>
+              <p class="pb-5 text-[0.9375rem] leading-relaxed text-ink-700">{data.meetingPoint}</p>
+            </details>
           )
         }
+      </div>
+    </div>
 
-        <WhatsAppCta message={waMessage} label={ui.cta.consult} class="mt-5 w-full" />
+    <aside class="hidden lg:sticky lg:top-28 lg:block lg:self-start">
+      <div class="rounded-card border border-cream-300/80 bg-surface p-6 shadow-soft">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-ink-500">{ui.detail.priceNote}</p>
+        <p class="mt-2 font-display text-2xl text-ink-900">{ui.detail.availability}</p>
+        <p class="mt-1 text-sm text-ink-500">{ui.detail.ctaNote}</p>
+        <WhatsAppCta message={waMessage} label={ui.cta.whatsapp} class="mt-5 w-full" />
       </div>
     </aside>
   </div>
 
   {
     data.gallery.length > 0 && (
-      <section class="mt-14">
+      <section id="galeria" class="container-page mt-14 scroll-mt-24">
         <h2 class="font-display text-2xl text-ink-900 sm:text-3xl">{ui.detail.galleryTitle}</h2>
         <div class="mt-5">
           <Gallery images={data.gallery} locale={locale} />
@@ -155,13 +180,64 @@ const waMessage = ui.detail.waMessage(data.title);
     )
   }
 
-  <section class="mt-16 overflow-hidden rounded-[2rem] bg-brand-500 px-6 py-12 text-white sm:px-12">
-    <div class="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
-      <div>
-        <h2 class="font-display text-2xl sm:text-3xl">{data.title}</h2>
-        <p class="mt-2 max-w-xl text-sm text-white/85">{ui.detail.ctaNote}</p>
+  {
+    related.length > 0 && (
+      <section class="container-page mt-14">
+        <h2 class="font-display text-2xl text-ink-900 sm:text-3xl">{ui.detail.related}</h2>
+        <div class="mt-5 grid gap-3 sm:grid-cols-3">
+          {related.map((entry) => (
+            <a
+              href={ROUTES.excursion(slugOf(entry))[locale]}
+              class="group flex items-center gap-3 rounded-2xl border border-cream-300/70 bg-surface p-2 pr-4 transition hover:shadow-soft"
+            >
+              <Image src={entry.data.cover} alt="" widths={[160, 240]} sizes="80px" class="h-20 w-20 shrink-0 rounded-xl object-cover" />
+              <span class="flex flex-col gap-1">
+                <span class="font-semibold leading-snug text-ink-900 group-hover:text-brand-700">{entry.data.title}</span>
+                <span class="flex items-center gap-1.5 text-[0.8125rem] text-ink-500">
+                  {ui.duration.hours(entry.data.durationHours)} ·
+                  <DifficultyMeter level={entry.data.difficulty} />
+                  {ui.difficulty[entry.data.difficulty]}
+                </span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="container-page mt-16" data-detail-end>
+    <div class="overflow-hidden rounded-[2rem] bg-brand-600 px-6 py-12 text-white sm:px-12">
+      <div class="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl">{data.title}</h2>
+          <p class="mt-2 max-w-xl text-sm text-white/85">{ui.detail.ctaNote}</p>
+        </div>
+        <WhatsAppCta message={waMessage} label={ui.cta.whatsapp} variant="light" />
       </div>
-      <WhatsAppCta message={waMessage} label={ui.cta.whatsapp} variant="light" />
     </div>
   </section>
+
+  <div
+    class="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-cream-300 bg-cream-50/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-8px_24px_-12px_rgb(46_48_56/0.25)] backdrop-blur-md transition-transform duration-200 data-[hidden]:translate-y-full lg:hidden"
+    data-detail-bar
+  >
+    <div class="flex min-w-0 flex-1 flex-col">
+      <strong class="truncate text-[0.9375rem] text-ink-900">{ui.detail.priceNote}</strong>
+      <span class="truncate text-xs text-ink-500">{ui.detail.barNote}</span>
+    </div>
+    <WhatsAppCta message={waMessage} label={ui.detail.askDate} class="shrink-0" />
+  </div>
 </article>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-detail-bar]');
+  const end = document.querySelector<HTMLElement>('[data-detail-end]');
+  if (bar && end) {
+    const observer = new IntersectionObserver(([entry]) => {
+      const reached = entry.isIntersecting || entry.boundingClientRect.top < 0;
+      bar.toggleAttribute('data-hidden', reached);
+    });
+    observer.observe(end);
+  }
+</script>

@@ -1,8 +1,9 @@
 ---
+import type { SeasonKey } from '../data/excursions';
 import { t, type Locale } from '../data/ui';
 
 interface Props {
-  season: 'verano' | 'invierno';
+  season: SeasonKey;
   locale: Locale;
   tone?: 'solid' | 'soft';
 }
@@ -10,21 +11,26 @@ interface Props {
 const { season, locale, tone = 'soft' } = Astro.props;
 const ui = t(locale);
 
-const label = season === 'verano' ? ui.season.verano : ui.season.invierno;
-const classes =
-  season === 'verano'
-    ? 'bg-gold-100/95 text-gold-700 ring-gold-300/60'
-    : 'bg-brand-50/95 text-brand-700 ring-brand-200/70';
-
-const solid = season === 'verano' ? 'bg-gold-500 text-ink-900' : 'bg-brand-500 text-white';
+const label = ui.season[season];
+const soft = {
+  verano: 'bg-gold-100/95 text-gold-700 ring-gold-300/60',
+  invierno: 'bg-brand-50/95 text-brand-700 ring-brand-200/70',
+  todo: 'bg-surface/95 text-ink-900 ring-cream-300',
+};
+const solid = {
+  verano: 'bg-gold-500 text-ink-900 ring-transparent',
+  invierno: 'bg-brand-500 text-white ring-transparent',
+  todo: 'bg-surface text-ink-900 ring-transparent',
+};
+const icon = { verano: '☀', invierno: '❄', todo: '☀❄' };
 ---
 
 <span
   class:list={[
     'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-wider ring-1 backdrop-blur-sm',
-    tone === 'solid' ? solid : classes,
+    tone === 'solid' ? solid[season] : soft[season],
   ]}
 >
-  {season === 'verano' ? '☀' : '❄'}
+  <span aria-hidden="true">{icon[season]}</span>
   {label}
 </span>
