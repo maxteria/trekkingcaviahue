@@ -28,6 +28,24 @@ const excursiones = defineCollection({
         description: z.string(),
       }),
       dataReviewed: z.boolean().default(false),
+      // Bloques de relato, todos opcionales: ver «Método para cargar y contar las excursiones».
+      story: z
+        .object({
+          note: z.string().optional(),
+          day: z
+            .array(z.object({ time: z.string().optional(), title: z.string(), text: z.string() }))
+            .default([]),
+          moments: z
+            .array(z.object({ title: z.string(), text: z.string().optional(), image: image().optional(), alt: z.string().optional() }))
+            .default([]),
+          place: z.object({ title: z.string(), text: z.string() }).optional(),
+          idealFor: z.array(z.string()).default([]),
+          notFor: z.array(z.string()).default([]),
+          alternative: z.string().optional(),
+          tip: z.string().optional(),
+          testimonials: z.array(z.object({ quote: z.string(), name: z.string() })).default([]),
+        })
+        .optional(),
     }),
 });
 

@@ -8,6 +8,7 @@ import WhatsAppCta from '../WhatsAppCta.astro';
 import { getExcursions, seasonKey, slugOf, type Excursion } from '../../data/excursions';
 import { ROUTES } from '../../data/site';
 import { t, type Locale } from '../../data/ui';
+import josefinaPortrait from '../../assets/uploads/2021/09/josefina-18.jpg';
 
 interface Props {
   excursion: Excursion;
@@ -31,6 +32,11 @@ const waMessage = ui.detail.waMessage(data.title);
 const others = (await getExcursions(locale)).filter((entry) => slugOf(entry) !== slugOf(excursion));
 const sameSeason = others.filter((entry) => entry.data.season.some((season) => data.season.includes(season)));
 const related = [...sameSeason, ...others.filter((entry) => !sameSeason.includes(entry))].slice(0, 3);
+
+const story = data.story;
+const alternative = story?.alternative ? others.find((entry) => slugOf(entry) === story.alternative) : undefined;
+const quoteOpen = locale === 'es' ? '«' : '“';
+const quoteClose = locale === 'es' ? '»' : '”';
 
 const accordions = [
   data.includes.length > 0 ? { title: ui.detail.includes, items: data.includes, open: true } : null,
@@ -113,11 +119,140 @@ const accordions = [
 
   <div class="container-page mt-8 grid gap-10 lg:mt-12 lg:grid-cols-[1.4fr_0.6fr] lg:gap-14">
     <div>
+      {
+        story?.note && (
+          <figure class="mb-8 flex gap-4 rounded-card bg-cream-100 p-5 sm:gap-5 sm:p-6">
+            <Image src={josefinaPortrait} alt="" widths={[112, 168]} sizes="56px" class="h-14 w-14 shrink-0 rounded-full object-cover" />
+            <div>
+              <blockquote class="font-display text-xl italic leading-snug text-ink-900 sm:text-2xl">
+                {quoteOpen}{story.note}{quoteClose}
+              </blockquote>
+              <figcaption class="mt-3 text-sm font-semibold text-brand-600">{ui.detail.story.noteBy}</figcaption>
+            </div>
+          </figure>
+        )
+      }
+
       <p class="text-lg leading-relaxed text-ink-900 sm:text-xl">{data.summary}</p>
 
       <div class="prose-trek mt-6">
         <Content />
       </div>
+
+      {
+        story && story.day.length > 0 && (
+          <section class="mt-12" aria-labelledby="story-day">
+            <h2 id="story-day" class="font-display text-2xl text-ink-900 sm:text-3xl">{ui.detail.story.day}</h2>
+            <ol class="mt-6">
+              {story.day.map((step, index) => (
+                <li class="relative flex gap-4 pb-7 last:pb-0">
+                  {index < story.day.length - 1 && <span class="absolute left-[0.6875rem] top-7 bottom-0 w-px bg-cream-300" aria-hidden="true" />}
+                  <span class="relative mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-brand-500 bg-surface" aria-hidden="true">
+                    <span class="h-2 w-2 rounded-full bg-brand-500" />
+                  </span>
+                  <div>
+                    {step.time && <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-600">{step.time}</p>}
+                    <h3 class="font-display text-lg text-ink-900">{step.title}</h3>
+                    <p class="mt-1 leading-relaxed text-ink-700">{step.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )
+      }
+
+      {
+        story && story.moments.length > 0 && (
+          <section class="mt-12" aria-labelledby="story-moments">
+            <h2 id="story-moments" class="font-display text-2xl text-ink-900 sm:text-3xl">{ui.detail.story.moments}</h2>
+            <div class="mt-6 grid gap-5 sm:grid-cols-2">
+              {story.moments.map((moment) => (
+                <figure>
+                  {moment.image && (
+                    <Image
+                      src={moment.image}
+                      alt={moment.alt ?? ''}
+                      widths={[480, 720, 960]}
+                      sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
+                      class="aspect-[4/3] w-full rounded-2xl object-cover"
+                    />
+                  )}
+                  <figcaption class:list={[moment.image && 'mt-3']}>
+                    <span class="block font-display text-lg text-ink-900">{moment.title}</span>
+                    {moment.text && <span class="mt-1 block text-[0.9375rem] leading-relaxed text-ink-700">{moment.text}</span>}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )
+      }
+
+      {
+        story?.place && (
+          <aside class="mt-12 rounded-card border border-cream-300 p-6" aria-labelledby="story-place">
+            <p id="story-place" class="text-xs font-semibold uppercase tracking-[0.16em] text-sand-400">{ui.detail.story.place}</p>
+            <h3 class="mt-2 font-display text-xl text-ink-900">{story.place.title}</h3>
+            <p class="mt-2 leading-relaxed text-ink-700">{story.place.text}</p>
+          </aside>
+        )
+      }
+
+      {
+        story && (story.idealFor.length > 0 || story.notFor.length > 0) && (
+          <div class="mt-12 grid gap-4 sm:grid-cols-2">
+            {story.idealFor.length > 0 && (
+              <div class="rounded-card bg-cream-100 p-6">
+                <h2 class="font-display text-xl text-ink-900">{ui.detail.story.idealFor}</h2>
+                <ul class="mt-3 grid gap-2 text-[0.9375rem] text-ink-700">
+                  {story.idealFor.map((item) => (
+                    <li class="flex items-start gap-2.5">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 h-4 w-4 shrink-0 text-brand-500" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {story.notFor.length > 0 && (
+              <div class="rounded-card border border-cream-300 p-6">
+                <h2 class="font-display text-xl text-ink-900">{ui.detail.story.notFor}</h2>
+                <ul class="mt-3 grid gap-2 text-[0.9375rem] text-ink-700">
+                  {story.notFor.map((item) => (
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-500" aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                {alternative && (
+                  <a
+                    href={ROUTES.excursion(slugOf(alternative))[locale]}
+                    class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700"
+                  >
+                    {ui.detail.story.alternative}: {alternative.data.title} <span aria-hidden="true">→</span>
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
+        )
+      }
+
+      {
+        story?.tip && (
+          <div class="mt-12 flex gap-3 rounded-card border-l-4 border-brand-500 bg-cream-100 p-5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 h-5 w-5 shrink-0 text-brand-500" aria-hidden="true">
+              <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3Z"></path>
+            </svg>
+            <div>
+              <p class="text-sm font-semibold text-ink-900">{ui.detail.story.tip}</p>
+              <p class="mt-1 text-[0.9375rem] leading-relaxed text-ink-700">{story.tip}</p>
+            </div>
+          </div>
+        )
+      }
 
       <div class="mt-10 border-t border-cream-300">
         {
@@ -157,6 +292,22 @@ const accordions = [
           )
         }
       </div>
+
+      {
+        story && story.testimonials.length > 0 && (
+          <section class="mt-12" aria-labelledby="story-testimonials">
+            <h2 id="story-testimonials" class="font-display text-2xl text-ink-900 sm:text-3xl">{ui.detail.story.testimonials}</h2>
+            <div class="mt-5 grid gap-4 sm:grid-cols-2">
+              {story.testimonials.map((item) => (
+                <figure class="rounded-card border border-cream-300 p-5">
+                  <blockquote class="leading-relaxed text-ink-700">{quoteOpen}{item.quote}{quoteClose}</blockquote>
+                  <figcaption class="mt-3 text-sm font-semibold text-ink-900">{item.name}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )
+      }
     </div>
 
     <aside class="hidden lg:sticky lg:top-28 lg:block lg:self-start">
