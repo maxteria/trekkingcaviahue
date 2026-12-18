@@ -2,3 +2,9 @@
 # Only matches this host, so the real domain (trekkingcaviahue.ar) stays indexable.
 https://trekkingcaviahue.maxteria.workers.dev/*
   X-Robots-Tag: noindex
+
+# Plain-text files for LLMs: declare UTF-8 so accents read correctly.
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
