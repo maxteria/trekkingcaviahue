@@ -4,6 +4,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ExcursionPage from '../../../components/pages/ExcursionPage.astro';
 import { getExcursions, slugOf, type Excursion } from '../../../data/excursions';
 import { ROUTES, SITE } from '../../../data/site';
+import { excursionPageJsonLd } from '../../../data/seo';
 
 const locale = 'en' as const;
 
@@ -30,25 +31,7 @@ const og = await getImage({
   format: 'jpeg',
 });
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'TouristTrip',
-  name: excursion.data.title,
-  description: excursion.data.summary,
-  url: new URL(ROUTES.excursion(slug).en, SITE.url).href,
-  image: new URL(og.src, SITE.url).href,
-  touristType: excursion.data.season.includes('invierno')
-    ? ['Winter travellers', 'Snowshoeing']
-    : ['Trekkers', 'Mountain travellers'],
-  provider: {
-    '@type': 'TravelAgency',
-    name: SITE.name,
-    url: SITE.url,
-    telephone: '+5492942545621',
-    email: SITE.email,
-  },
-  inLanguage: 'en',
-};
+const jsonLd = excursionPageJsonLd(excursion, locale, og.src);
 ---
 
 <BaseLayout

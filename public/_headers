@@ -1,0 +1,4 @@
+# Keep the workers.dev preview out of search engines.
+# Only matches this host, so the real domain (trekkingcaviahue.ar) stays indexable.
+https://trekkingcaviahue.maxteria.workers.dev/*
+  X-Robots-Tag: noindex

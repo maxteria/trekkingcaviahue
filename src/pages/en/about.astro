@@ -2,26 +2,28 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AboutPage from '../../components/pages/AboutPage.astro';
 import { ROUTES, SITE } from '../../data/site';
+import { IDS, breadcrumbJsonLd, peopleJsonLd } from '../../data/seo';
 import { t } from '../../data/ui';
 
 const locale = 'en' as const;
 const ui = t(locale);
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'AboutPage',
-  name: ui.meta.about.title,
-  description: ui.meta.about.description,
-  url: new URL(ROUTES.about.en, SITE.url).href,
-  inLanguage: 'en',
-  mainEntity: {
-    '@type': 'Person',
-    name: SITE.guide,
-    jobTitle: 'Mountain guide',
-    worksFor: { '@type': 'TravelAgency', name: SITE.name, url: SITE.url },
-    sameAs: [SITE.instagramUrl],
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: ui.meta.about.title,
+    description: ui.meta.about.description,
+    url: new URL(ROUTES.about.en, SITE.url).href,
+    mainEntity: { '@id': IDS.guide },
+    about: { '@id': IDS.agency },
   },
-};
+  ...peopleJsonLd(locale),
+  breadcrumbJsonLd([
+    { name: SITE.name, path: ROUTES.home.en },
+    { name: ui.meta.about.title, path: ROUTES.about.en },
+  ]),
+];
 ---
 
 <BaseLayout

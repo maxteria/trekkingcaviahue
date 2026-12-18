@@ -10,6 +10,18 @@
 /medios-de-pago/    /                   301
 /medios-de-pago     /                   301
 
+# Renamed excursion slug (WordPress had a typo)
+/excursiones/las-maquina-en-invierno/  /excursiones/las-maquinas-en-invierno/  301
+/excursiones/las-maquina-en-invierno   /excursiones/las-maquinas-en-invierno/  301
+
+# WordPress archive pagination and feeds
+/excursiones/page/*     /excursiones/       301
+/excursiones/feed/      /excursiones/       301
+/excursiones/feed       /excursiones/       301
+/excursiones/*/feed/    /excursiones/:splat/  301
+/comments/feed/         /                   301
+/comments/feed          /                   301
+
 # WordPress internals
 /wp-login.php       /                   301
 /wp-admin/*         /                   301

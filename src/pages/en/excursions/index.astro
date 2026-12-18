@@ -2,19 +2,27 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import CatalogPage from '../../../components/pages/CatalogPage.astro';
 import { ROUTES, SITE } from '../../../data/site';
+import { IDS, breadcrumbJsonLd } from '../../../data/seo';
 import { t } from '../../../data/ui';
 
 const locale = 'en' as const;
 const ui = t(locale);
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'CollectionPage',
-  name: ui.meta.catalog.title,
-  description: ui.meta.catalog.description,
-  url: new URL(ROUTES.excursions.en, SITE.url).href,
-  inLanguage: 'en',
-};
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: ui.meta.catalog.title,
+    description: ui.meta.catalog.description,
+    url: new URL(ROUTES.excursions.en, SITE.url).href,
+    inLanguage: 'en',
+    isPartOf: { '@id': IDS.website },
+  },
+  breadcrumbJsonLd([
+    { name: SITE.name, path: ROUTES.home.en },
+    { name: ui.meta.catalog.title, path: ROUTES.excursions.en },
+  ]),
+];
 ---
 
 <BaseLayout
