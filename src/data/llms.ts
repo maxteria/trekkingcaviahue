@@ -84,6 +84,7 @@ export async function llmsFull(): Promise<string> {
     const ui = t(locale);
     const excursions = await getExcursions(locale);
     const about = ABOUT[locale];
+    const place = CAVIAHUE[locale];
     const es = locale === 'es';
     blocks.push(`# ${SITE.name} · ${es ? 'Español' : 'English'}
 
@@ -100,6 +101,18 @@ ${about.sections.map((section) => `### ${section.title}\n\n${section.body}`).joi
 ### ${about.partner.name} · ${about.partner.role}
 
 ${about.partner.bio.join('\n\n')}
+
+## ${place.title}
+
+${abs(ROUTES.caviahue[locale])}
+
+${[place.lead, ...place.intro].join('\n\n')}
+
+${place.blocks.map((block) => `### ${block.title}\n\n${block.body.join('\n\n')}`).join('\n\n')}
+
+### ${place.meaning.title}
+
+${place.meaning.body}
 
 ## ${es ? 'Contacto' : 'Contact'}
 

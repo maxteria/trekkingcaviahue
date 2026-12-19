@@ -21,6 +21,15 @@ export const IDS = {
 
 const CONTEXT = 'https://schema.org';
 
+// References carry type and name, not just the @id: a crawler that reads a single
+// page can't follow an @id defined on another one.
+export const REFS = {
+  agency: { '@type': 'TravelAgency', '@id': IDS.agency, name: SITE.name, url: SITE.url },
+  website: { '@type': 'WebSite', '@id': IDS.website, name: SITE.name, url: SITE.url },
+  guide: { '@type': 'Person', '@id': IDS.guide, name: SITE.guide, url: abs(ROUTES.about.es) },
+  cofounder: { '@type': 'Person', '@id': IDS.cofounder, name: 'Maximiliano Morales' },
+};
+
 export function agencyJsonLd(): Json {
   return {
     '@context': CONTEXT,
@@ -43,7 +52,7 @@ export function agencyJsonLd(): Json {
       { '@type': 'Place', name: 'Copahue, Neuquén, Argentina' },
     ],
     knowsLanguage: ['es', 'en'],
-    founder: [{ '@id': IDS.guide }, { '@id': IDS.cofounder }],
+    founder: [REFS.guide, REFS.cofounder],
     sameAs: [SITE.instagramUrl, SITE.agencyUrl, TRIPADVISOR.url],
   };
 }
@@ -56,7 +65,7 @@ export function websiteJsonLd(locale: Locale): Json {
     name: SITE.name,
     url: SITE.url,
     inLanguage: ['es-AR', 'en'],
-    publisher: { '@id': IDS.agency },
+    publisher: REFS.agency,
     ...(locale === 'en' ? { alternateName: 'Trekking Caviahue · Guided hikes in Patagonia' } : {}),
   };
 }
@@ -70,7 +79,7 @@ export function peopleJsonLd(locale: Locale): Json[] {
       '@id': IDS.guide,
       name: SITE.guide,
       jobTitle: es ? 'Guía de montaña' : 'Mountain guide',
-      worksFor: { '@id': IDS.agency },
+      worksFor: REFS.agency,
       homeLocation: { '@type': 'Place', name: 'Caviahue, Neuquén, Argentina' },
       sameAs: [SITE.instagramUrl],
     },
@@ -80,7 +89,7 @@ export function peopleJsonLd(locale: Locale): Json[] {
       '@id': IDS.cofounder,
       name: 'Maximiliano Morales',
       jobTitle: es ? 'Cofundador' : 'Co-founder',
-      worksFor: { '@id': IDS.agency },
+      worksFor: REFS.agency,
     },
   ];
 }
@@ -123,7 +132,7 @@ export function tripJsonLd(entry: Excursion, locale: Locale, imagePath?: string)
     touristType: winter
       ? locale === 'es' ? ['Turismo de invierno', 'Raquetas de nieve'] : ['Winter travellers', 'Snowshoeing']
       : locale === 'es' ? ['Trekking', 'Turismo de montaña'] : ['Trekkers', 'Mountain travellers'],
-    provider: { '@id': IDS.agency },
+    provider: REFS.agency,
   };
 }
 

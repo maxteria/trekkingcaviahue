@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AboutPage from '../components/pages/AboutPage.astro';
 import { ROUTES, SITE } from '../data/site';
-import { IDS, breadcrumbJsonLd, peopleJsonLd } from '../data/seo';
+import { REFS, breadcrumbJsonLd, peopleJsonLd } from '../data/seo';
 import { t } from '../data/ui';
 
 const locale = 'es' as const;
@@ -15,8 +15,8 @@ const jsonLd = [
     name: ui.meta.about.title,
     description: ui.meta.about.description,
     url: new URL(ROUTES.about.es, SITE.url).href,
-    mainEntity: { '@id': IDS.guide },
-    about: { '@id': IDS.agency },
+    mainEntity: REFS.guide,
+    about: REFS.agency,
   },
   ...peopleJsonLd(locale),
   breadcrumbJsonLd([

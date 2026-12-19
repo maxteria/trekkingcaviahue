@@ -2,7 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import CatalogPage from '../../../components/pages/CatalogPage.astro';
 import { ROUTES, SITE } from '../../../data/site';
-import { IDS, breadcrumbJsonLd } from '../../../data/seo';
+import { REFS, breadcrumbJsonLd } from '../../../data/seo';
 import { t } from '../../../data/ui';
 
 const locale = 'en' as const;
@@ -16,7 +16,7 @@ const jsonLd = [
     description: ui.meta.catalog.description,
     url: new URL(ROUTES.excursions.en, SITE.url).href,
     inLanguage: 'en',
-    isPartOf: { '@id': IDS.website },
+    isPartOf: REFS.website,
   },
   breadcrumbJsonLd([
     { name: SITE.name, path: ROUTES.home.en },
