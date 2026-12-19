@@ -149,6 +149,8 @@ const es = {
   footer: {
     tagline: 'Trekking, raquetas de nieve y esquí de fondo en Caviahue y Copahue, Patagonia argentina.',
     explore: 'Explorá',
+    madeWithLove: 'Hecho con amor',
+    by: 'por',
     contact: 'Contacto',
     follow: 'Seguime',
     whatsapp: 'WhatsApp',
@@ -326,6 +328,8 @@ const en: Dict = {
   footer: {
     tagline: 'Trekking, snowshoeing and cross-country skiing in Caviahue and Copahue, Argentine Patagonia.',
     explore: 'Explore',
+    madeWithLove: 'Made with love',
+    by: 'by',
     contact: 'Contact',
     follow: 'Follow me',
     whatsapp: 'WhatsApp',
