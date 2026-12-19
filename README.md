@@ -165,7 +165,3 @@ npm run build && npx wrangler deploy
 `public/_redirects` mantiene las URLs viejas de WordPress apuntando a las nuevas (`/inicio/`, `/caviahue/`, `/contacto/`, `/wp-admin/*`, etc.), `public/robots.txt` declara el sitemap y `dist/404.html` se sirve con `not_found_handling: "404-page"`.
 
 Para el dominio propio hay que mover `trekkingcaviahue.ar` a Cloudflare (cambio de nameservers en el registrar) y agregarlo como custom domain del Worker. Ese paso es el que reemplaza el WordPress en producción.
-
-## Pendientes
-
-Ver [`PENDIENTES.md`](./PENDIENTES.md): dificultades y duraciones inferidas, «qué incluye» sin verificar, textos redactados, correcciones de ortografía y traducciones al inglés que conviene revisar.

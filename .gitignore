@@ -9,3 +9,6 @@ _backup/
 !.env.example
 .vercel/
 .wrangler/
+
+# Notas internas de relevamiento: quedan solo en local
+PENDIENTES.md
