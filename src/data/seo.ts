@@ -53,7 +53,7 @@ export function agencyJsonLd(): Json {
     ],
     knowsLanguage: ['es', 'en'],
     founder: [REFS.guide, REFS.cofounder],
-    sameAs: [SITE.instagramUrl, SITE.agencyUrl, TRIPADVISOR.url],
+    sameAs: [SITE.instagramUrl, TRIPADVISOR.url],
   };
 }
 

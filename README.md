@@ -132,7 +132,7 @@ Los menús, botones, títulos de sección, mensajes de WhatsApp y textos de la h
 
 ### Cambiar datos de contacto
 
-En `src/data/site.ts`: WhatsApp, email, Instagram y URL de la agencia. El botón de WhatsApp arma el mensaje con `whatsappLink(mensaje)`.
+En `src/data/site.ts`: WhatsApp, email e Instagram. El botón de WhatsApp arma el mensaje con `whatsappLink(mensaje)`.
 
 ## Idiomas
 

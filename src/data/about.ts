@@ -50,8 +50,8 @@ export const ABOUT: Record<Locale, AboutCopy> = {
         body: 'Ser musher fue un largo camino y es uno de los deportes que más me gusta. Cuidarlos, darles de comer, entrenarlos y darles amor, sabiendo que cada salida es una oportunidad para compartir una aventura en equipo.',
       },
       {
-        title: 'Caviahue.tur.ar',
-        body: 'Además de guía de trekking soy emprendedora: cofundadora de la agencia de viajes caviahue.tur.ar. Mi objetivo es ofrecer experiencias únicas y personalizadas para que cada visitante descubra la belleza auténtica de esta región, contribuyendo a un turismo sostenible.',
+        title: 'Emprendedora',
+        body: 'Además de guía de trekking soy emprendedora. Mi objetivo es ofrecer experiencias únicas y personalizadas para que cada visitante descubra la belleza auténtica de esta región, contribuyendo a un turismo sostenible.',
       },
     ],
     gallery: [
@@ -124,8 +124,8 @@ export const ABOUT: Record<Locale, AboutCopy> = {
         body: 'Becoming a musher was a long road and it is one of the sports I enjoy most. Caring for the dogs, feeding them, training them and giving them love, knowing every run is a chance to share an adventure as a team.',
       },
       {
-        title: 'Caviahue.tur.ar',
-        body: 'Beyond guiding, I am an entrepreneur: co-founder of the travel agency caviahue.tur.ar. My goal is to offer unique, personal experiences so every visitor discovers the authentic beauty of this region, contributing to sustainable tourism.',
+        title: 'Entrepreneur',
+        body: 'Beyond guiding, I am an entrepreneur. My goal is to offer unique, personal experiences so every visitor discovers the authentic beauty of this region, contributing to sustainable tourism.',
       },
     ],
     gallery: [

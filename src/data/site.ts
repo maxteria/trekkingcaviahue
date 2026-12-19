@@ -7,7 +7,6 @@ export const SITE = {
   whatsappDisplay: '+54 9 2942 54-5621',
   instagram: 'trekkingcaviahue',
   instagramUrl: 'https://instagram.com/trekkingcaviahue',
-  agencyUrl: 'https://caviahue.tur.ar',
   location: {
     city: 'Caviahue',
     region: 'Neuquén',
