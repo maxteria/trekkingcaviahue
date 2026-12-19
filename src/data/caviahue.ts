@@ -17,6 +17,8 @@ type Block = {
   linksTitle: string;
   /** Slugs of the excursions to link, in order. */
   excursions: string[];
+  /** Optional link to the Copahue page. */
+  copahueLink?: string;
 };
 
 type Copy = {
@@ -101,6 +103,7 @@ export const CAVIAHUE: Record<Locale, Copy> = {
         alt: 'Grupo sonriente con barro termal en la cara, bañándose en las termas de Las Máquinas con nieve alrededor',
         linksTitle: 'Para llegar a las termas caminando',
         excursions: ['las-maquinas-en-invierno'],
+        copahueLink: 'Todo sobre Copahue: termas, volcán y cuándo ir',
       },
     ],
     meaning: {
@@ -169,6 +172,7 @@ export const CAVIAHUE: Record<Locale, Copy> = {
         alt: 'Smiling group with thermal mud on their faces, bathing in the Las Máquinas hot springs surrounded by snow',
         linksTitle: 'Reach the hot springs on foot',
         excursions: ['las-maquinas-en-invierno'],
+        copahueLink: 'All about Copahue: hot springs, volcano and when to go',
       },
     ],
     meaning: {

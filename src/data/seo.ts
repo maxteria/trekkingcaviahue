@@ -94,13 +94,13 @@ export function peopleJsonLd(locale: Locale): Json[] {
   ];
 }
 
-export function destinationJsonLd(locale: Locale, description: string): Json {
+export function destinationJsonLd(place: 'caviahue' | 'copahue', locale: Locale, description: string): Json {
   return {
     '@context': CONTEXT,
     '@type': 'TouristDestination',
-    name: 'Caviahue',
+    name: place === 'caviahue' ? 'Caviahue' : 'Copahue',
     description,
-    url: abs(ROUTES.caviahue[locale]),
+    url: abs(ROUTES[place][locale]),
     containedInPlace: { '@type': 'AdministrativeArea', name: 'Neuquén, Argentina' },
   };
 }

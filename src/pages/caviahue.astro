@@ -9,7 +9,7 @@ const locale = 'es' as const;
 const { meta } = CAVIAHUE[locale];
 
 const jsonLd = [
-  destinationJsonLd(locale, meta.description),
+  destinationJsonLd('caviahue', locale, meta.description),
   breadcrumbJsonLd([
     { name: SITE.name, path: ROUTES.home.es },
     { name: 'Caviahue', path: ROUTES.caviahue.es },

@@ -1,0 +1,33 @@
+---
+import { getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CopahuePage from '../../components/pages/CopahuePage.astro';
+import { COPAHUE, COPAHUE_HERO } from '../../data/copahue';
+import { breadcrumbJsonLd, destinationJsonLd } from '../../data/seo';
+import { ROUTES, SITE } from '../../data/site';
+
+const locale = 'en' as const;
+const { meta } = COPAHUE[locale];
+const share = await getImage({ src: COPAHUE_HERO, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+
+const jsonLd = [
+  destinationJsonLd('copahue', locale, meta.description),
+  breadcrumbJsonLd([
+    { name: SITE.name, path: ROUTES.home.en },
+    { name: 'Copahue', path: ROUTES.copahue.en },
+  ]),
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${meta.title} · ${SITE.name}`}
+  description={meta.description}
+  path={ROUTES.copahue.en}
+  alternatePath={ROUTES.copahue.es}
+  image={share.src}
+  imageAlt={COPAHUE[locale].heroAlt}
+  jsonLd={jsonLd}
+>
+  <CopahuePage locale={locale} />
+</BaseLayout>

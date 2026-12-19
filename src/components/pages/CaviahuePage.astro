@@ -67,6 +67,11 @@ const blocks = copy.blocks.map((block) => ({
               </li>
             ))}
           </ul>
+          {block.copahueLink && (
+            <a href={ROUTES.copahue[locale]} class="mt-5 inline-block text-sm font-semibold text-brand-600 hover:underline">
+              {block.copahueLink} <span aria-hidden="true">→</span>
+            </a>
+          )}
         </div>
       </div>
     </section>

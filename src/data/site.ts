@@ -25,6 +25,7 @@ export const ROUTES = {
   excursions: { es: '/excursiones/', en: '/en/excursions/' },
   about: { es: '/sobre-josefina/', en: '/en/about/' },
   caviahue: { es: '/caviahue/', en: '/en/caviahue/' },
+  copahue: { es: '/copahue/', en: '/en/copahue/' },
   excursion: (slug: string) => ({
     es: `/excursiones/${slug}/`,
     en: `/en/excursions/${slug}/`,

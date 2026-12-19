@@ -63,3 +63,5 @@ Salimos a las 07:00 y regresamos cerca de las 14:00. Paso a buscarte por tu hosp
 El terreno combina senderos de ceniza, pendientes sostenidas y una trepada final sobre acarreo volcánico. Es exigente, pero cada metro tiene recompensa: el cráter activo, el hito fronterizo con Chile y una vista que no se olvida.
 
 Pueden sumarse a partir de los 12 años, siempre con buena condición física y costumbre de caminar largo.
+
+Más sobre el lugar: [Copahue, sus termas y el volcán](/copahue/).

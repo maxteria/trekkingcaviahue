@@ -51,3 +51,5 @@ La cumbre del Volcán Copahue es el techo de esta parte de la cordillera: 2.958 
 Es una jornada más larga y exigente que el trekking al cráter. Se camina con calma, administrando energía, sobre terreno volcánico suelto y con el viento como compañero.
 
 Arriba, la recompensa es completa: el cráter a los pies, la laguna del cráter, la estepa neuquina de un lado y Chile del otro.
+
+Más sobre el lugar: [Copahue, sus termas y el volcán](/copahue/).

@@ -56,3 +56,5 @@ dataReviewed: false
 Caminamos varias horas por montaña nevada, con pendientes y nieve profunda, hasta llegar a las termas de agua caliente a cielo abierto. El contraste entre el frío del camino y el vapor de las termas es difícil de explicar.
 
 Es una salida exigente: hay que tener buen estado físico y estar preparado para caminar largo en condiciones de nieve.
+
+Más sobre el lugar: [Copahue, sus termas y el volcán](/copahue/).

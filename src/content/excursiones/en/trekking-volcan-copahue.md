@@ -63,3 +63,5 @@ We leave at 07:00 and are back around 14:00. I pick you up at your accommodation
 The terrain combines ash trails, sustained slopes and a final scramble over volcanic scree. It is demanding, but every metre pays off: the active crater, the border marker with Chile and a view you will not forget.
 
 Suitable from age 12, always with good fitness and some experience of long walks.
+
+More about the place: [Copahue, its hot springs and the volcano](/en/copahue/).

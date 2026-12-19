@@ -2,6 +2,7 @@
 // Built from the same content collections as the pages, so they never drift.
 import { ABOUT } from './about';
 import { CAVIAHUE } from './caviahue';
+import { COPAHUE } from './copahue';
 import { getExcursions, seasonKey, slugOf, type Excursion } from './excursions';
 import { TRIPADVISOR } from './reviews';
 import { ROUTES, SITE } from './site';
@@ -65,6 +66,7 @@ ${sections.join('\n\n')}
 
 - [${ui.meta.about.title}](${abs(ROUTES.about.es)}): ${ui.meta.about.description}
 - [Qué hacer en Caviahue](${abs(ROUTES.caviahue.es)}): ${CAVIAHUE.es.meta.description}
+- [${COPAHUE.es.title}](${abs(ROUTES.copahue.es)}): ${COPAHUE.es.meta.description}
 - [Catálogo completo](${abs(ROUTES.excursions.es)}): ${ui.meta.catalog.description}
 
 ## English
@@ -85,6 +87,7 @@ export async function llmsFull(): Promise<string> {
     const excursions = await getExcursions(locale);
     const about = ABOUT[locale];
     const place = CAVIAHUE[locale];
+    const copahue = COPAHUE[locale];
     const es = locale === 'es';
     blocks.push(`# ${SITE.name} · ${es ? 'Español' : 'English'}
 
@@ -113,6 +116,26 @@ ${place.blocks.map((block) => `### ${block.title}\n\n${block.body.join('\n\n')}`
 ### ${place.meaning.title}
 
 ${place.meaning.body}
+
+## ${copahue.title}
+
+${abs(ROUTES.copahue[locale])}
+
+${[copahue.lead, ...copahue.intro].join('\n\n')}
+
+### ${copahue.compare.title}
+
+${[copahue.compare.body, ...copahue.compare.places.map((item) => `${item.name}: ${item.body}`)].join('\n\n')}
+
+${copahue.blocks.map((block) => `### ${block.title}\n\n${block.body.join('\n\n')}`).join('\n\n')}
+
+### ${copahue.tips.title}
+
+${copahue.tips.items.map((item) => `- ${item.title}: ${item.body}`).join('\n')}
+
+### ${copahue.meaning.title}
+
+${copahue.meaning.body}
 
 ## ${es ? 'Contacto' : 'Contact'}
 
