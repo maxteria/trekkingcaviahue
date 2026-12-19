@@ -143,7 +143,7 @@ En `src/data/site.ts`: WhatsApp, email e Instagram. El botón de WhatsApp arma e
 ## Imágenes
 
 - Van en `src/assets/` (no en `public/`) para que Astro las optimice y genere `srcset`.
-- El OG por defecto (`public/og-default.jpg`) y los iconos (`favicon.png`, `apple-touch-icon.png`) ya están generados a partir del logo y de una foto del catálogo; si querés regenerarlos, usá `sharp` con el logo y una imagen 1200×630.
+- El OG por defecto (`public/og-default.jpg`) y los iconos (`favicon.ico`, `favicon-96x96.png`, `favicon-192x192.png`, `favicon.png`, `apple-touch-icon.png`) ya están generados a partir del logo y de una foto del catálogo; si querés regenerarlos, usá `sharp` con el logo y una imagen 1200×630.
 - Cada ficha genera su propia imagen Open Graph 1200×630 en build.
 
 ## Deploy en Cloudflare
