@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CaviahuePage from '../components/pages/CaviahuePage.astro';
+import { CAVIAHUE } from '../data/caviahue';
+import { breadcrumbJsonLd, destinationJsonLd } from '../data/seo';
+import { ROUTES, SITE } from '../data/site';
+
+const locale = 'es' as const;
+const { meta } = CAVIAHUE[locale];
+
+const jsonLd = [
+  destinationJsonLd(locale, meta.description),
+  breadcrumbJsonLd([
+    { name: SITE.name, path: ROUTES.home.es },
+    { name: 'Caviahue', path: ROUTES.caviahue.es },
+  ]),
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${meta.title} · ${SITE.name}`}
+  description={meta.description}
+  path={ROUTES.caviahue.es}
+  alternatePath={ROUTES.caviahue.en}
+  image="/og-default.jpg"
+  imageAlt="Caviahue, Neuquén"
+  jsonLd={jsonLd}
+>
+  <CaviahuePage locale={locale} />
+</BaseLayout>

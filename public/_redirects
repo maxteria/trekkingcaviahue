@@ -1,8 +1,6 @@
 # Old WordPress URLs → new static site
 /inicio/            /                   301
 /inicio             /                   301
-/caviahue/          /                   301
-/caviahue           /                   301
 /josefina-cabral/   /sobre-josefina/    301
 /josefina-cabral    /sobre-josefina/    301
 /contacto/          /                   301

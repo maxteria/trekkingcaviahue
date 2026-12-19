@@ -41,7 +41,7 @@ const es = {
     hours: (value: number) => `${value} h`,
   },
   home: {
-    eyebrow: 'Caviahue · Neuquén · Patagonia',
+    eyebrow: 'Trekking en Caviahue y Copahue',
     title: 'Me enamoré de Caviahue. La montaña hizo el resto.',
     subtitle:
       'Hace 24 años que vivo acá. Recorro estas montañas en cada estación y quiero compartir con vos sus senderos, paisajes y secretos.',
@@ -50,6 +50,7 @@ const es = {
     featuredTitle: 'Las más elegidas',
     featuredSubtitle: 'Once experiencias entre cráteres activos, riscos de ceniza y bosques milenarios.',
     seasonsTitle: 'Dos Caviahue en un mismo año',
+    placeCta: 'Qué hacer en Caviahue en invierno y verano',
     veranoTitle: 'Verano',
     veranoText: 'Cráteres activos, riscos de ceniza volcánica y bosques de araucarias bajo el sol de la cordillera.',
     inviernoTitle: 'Invierno',
@@ -62,7 +63,7 @@ const es = {
     contactText: 'Contame qué te gustaría hacer y en qué fechas. Coordinamos todo por WhatsApp.',
   },
   catalog: {
-    title: 'Excursiones',
+    title: 'Excursiones en Caviahue y Copahue',
     subtitle: 'Once salidas guiadas entre volcanes, lagunas, cascadas y bosques milenarios.',
     filters: 'Filtros',
     all: 'Todas',
@@ -215,7 +216,7 @@ const en: Dict = {
     hours: (value: number) => `${value} h`,
   },
   home: {
-    eyebrow: 'Caviahue · Neuquén · Patagonia',
+    eyebrow: 'Trekking in Caviahue and Copahue',
     title: 'I fell in love with Caviahue. The mountains did the rest.',
     subtitle:
       "I've lived here for 24 years. I explore these mountains in every season, and I want to share their trails, landscapes, and hidden gems with you.",
@@ -224,6 +225,7 @@ const en: Dict = {
     featuredTitle: 'Guests’ favourites',
     featuredSubtitle: 'Eleven experiences among active craters, volcanic ash ridges and ancient forests.',
     seasonsTitle: 'Two Caviahues in a single year',
+    placeCta: 'What to do in Caviahue in winter and summer',
     veranoTitle: 'Summer',
     veranoText: 'Active craters, volcanic ash ridges and araucaria forests under the cordillera sun.',
     inviernoTitle: 'Winter',
@@ -236,7 +238,7 @@ const en: Dict = {
     contactText: 'Tell me what you would like to do and when. We arrange everything on WhatsApp.',
   },
   catalog: {
-    title: 'Excursions',
+    title: 'Excursions in Caviahue and Copahue',
     subtitle: 'Eleven guided trips among volcanoes, lakes, waterfalls and ancient forests.',
     filters: 'Filters',
     all: 'All',

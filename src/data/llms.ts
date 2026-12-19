@@ -1,6 +1,7 @@
 // Plain-text views of the site for LLMs (llms.txt convention: https://llmstxt.org).
 // Built from the same content collections as the pages, so they never drift.
 import { ABOUT } from './about';
+import { CAVIAHUE } from './caviahue';
 import { getExcursions, seasonKey, slugOf, type Excursion } from './excursions';
 import { TRIPADVISOR } from './reviews';
 import { ROUTES, SITE } from './site';
@@ -63,6 +64,7 @@ ${sections.join('\n\n')}
 ## Sobre nosotros
 
 - [${ui.meta.about.title}](${abs(ROUTES.about.es)}): ${ui.meta.about.description}
+- [Qué hacer en Caviahue](${abs(ROUTES.caviahue.es)}): ${CAVIAHUE.es.meta.description}
 - [Catálogo completo](${abs(ROUTES.excursions.es)}): ${ui.meta.catalog.description}
 
 ## English

@@ -85,6 +85,17 @@ export function peopleJsonLd(locale: Locale): Json[] {
   ];
 }
 
+export function destinationJsonLd(locale: Locale, description: string): Json {
+  return {
+    '@context': CONTEXT,
+    '@type': 'TouristDestination',
+    name: 'Caviahue',
+    description,
+    url: abs(ROUTES.caviahue[locale]),
+    containedInPlace: { '@type': 'AdministrativeArea', name: 'Neuquén, Argentina' },
+  };
+}
+
 export function breadcrumbJsonLd(items: { name: string; path: string }[]): Json {
   return {
     '@context': CONTEXT,

@@ -39,7 +39,7 @@ gallery:
   - src: ../../../assets/uploads/2021/11/riscos-bayos-09.jpg
     alt: "Excursión a los Riscos Bayos — Caviahue"
 seo:
-  title: "Excursión a los Riscos Bayos en Caviahue"
+  title: "Riscos Bayos, Caviahue: excursión guiada"
   description: "Trekking guiado por los Riscos Bayos, formaciones volcánicas prehistóricas de Caviahue. 10 km de dificultad fácil con merienda incluida."
 dataReviewed: false
 ---

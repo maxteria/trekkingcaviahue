@@ -41,7 +41,7 @@ gallery:
   - src: ../../../assets/uploads/2021/12/cumbre-volcan-copahue-09.jpg
     alt: "Ascenso a la Cumbre del Volcán Copahue — Caviahue"
 seo:
-  title: "Cumbre del Volcán Copahue · 2.958 msnm"
+  title: "Ascenso al Volcán Copahue: cumbre a 2.958 m"
   description: "Trekking guiado a la cumbre del Volcán Copahue a 2.958 msnm, junto al hito fronterizo con Chile. Salida de día completo desde Caviahue o Copahue."
 dataReviewed: false
 ---

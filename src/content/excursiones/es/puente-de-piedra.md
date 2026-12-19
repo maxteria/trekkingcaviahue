@@ -28,8 +28,8 @@ gallery:
   - src: ../../../assets/uploads/2025/06/puente-de-piedra-04.webp
     alt: "Puente de Piedra — Caviahue"
 seo:
-  title: "Puente de Piedra en Caviahue"
-  description: "Excursión guiada al Puente de Piedra, un arco de roca natural sobre el lago Caviahue. Caminata corta, dificultad baja, vistas imperdibles."
+  title: "Puente de Piedra, Caviahue: excursión guiada"
+  description: "Cómo conocer el Puente de Piedra de Caviahue: un arco de roca natural sobre el lago, a 6 km por ruta y 2 km de caminata fácil. Con guía, todo el año."
 dataReviewed: false
 ---
 
