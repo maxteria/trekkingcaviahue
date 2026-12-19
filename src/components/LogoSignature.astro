@@ -1,0 +1,135 @@
+---
+// Header logo flourish: a pinch of confetti and a "by Jose & Max" signature, shown once after
+// each page load and again on mouse hover. Place it inside the (position: relative) wordmark.
+import fontUrl from '@fontsource/kaushan-script/files/kaushan-script-latin-400-normal.woff2?url';
+---
+
+<span class="logo-signature" data-logo-signature data-font={fontUrl} aria-hidden="true">
+  by Jose &amp; Max <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.5-9.3C1.2 8.6 3.2 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5c3.4 0 5.4 3.6 4.1 6.7C17.5 16.4 12 21 12 21Z"></path></svg>
+</span>
+
+<style>
+  .logo-signature {
+    position: absolute;
+    top: calc(100% + 3px);
+    right: 0;
+    display: none;
+    align-items: center;
+    gap: 3px;
+    font-family: 'Kaushan Script', cursive;
+    font-size: 12px;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    color: var(--color-ink-500);
+    pointer-events: none;
+  }
+
+  .logo-signature svg {
+    width: 9px;
+    height: 9px;
+    color: #e5484d;
+  }
+</style>
+
+<script>
+  const COLORS = ['#d43967', '#e56a8e', '#e0a93b', '#3f9c8f', '#5b8def'];
+  const PIECES = 16;
+  const SHOW_MS = 1900;
+  const LOAD_DELAY_MS = 600;
+
+  const random = (min: number, max: number) => min + Math.random() * (max - min);
+
+  function throwConfetti(host: HTMLElement) {
+    for (let i = 0; i < PIECES; i += 1) {
+      const piece = document.createElement('span');
+      const size = random(2.5, 4.5);
+      Object.assign(piece.style, {
+        position: 'absolute',
+        left: `${random(25, 90)}%`,
+        top: '50%',
+        width: `${size}px`,
+        height: `${Math.random() > 0.5 ? size : size * 0.5}px`,
+        borderRadius: Math.random() > 0.6 ? '50%' : '1px',
+        background: COLORS[i % COLORS.length],
+        pointerEvents: 'none',
+      });
+      piece.setAttribute('aria-hidden', 'true');
+      host.append(piece);
+
+      const x = random(-26, 26);
+      const up = random(-22, -9);
+      const spin = random(-260, 260);
+      const flight = piece.animate(
+        [
+          { transform: 'translate(0, 0) scale(0.4)', opacity: 0 },
+          { transform: `translate(${x * 0.6}px, ${up}px) rotate(${spin * 0.5}deg) scale(1)`, opacity: 0.95, offset: 0.3, easing: 'ease-in' },
+          { transform: `translate(${x}px, ${random(12, 26)}px) rotate(${spin}deg) scale(0.9)`, opacity: 0 },
+        ],
+        { duration: random(850, 1300), delay: random(0, 90), easing: 'ease-out', fill: 'both' },
+      );
+      flight.finished.catch(() => {}).finally(() => piece.remove());
+    }
+  }
+
+  const signature = document.querySelector<HTMLElement>('[data-logo-signature]');
+  const wordmark = signature?.parentElement;
+  const link = signature?.closest('a');
+
+  if (signature && wordmark && link) {
+    let playing = false;
+    let font: Promise<unknown> | undefined;
+
+    // The font is fetched when first needed, after the page has loaded, so it never delays content.
+    const loadFont = () =>
+      (font ??= new FontFace('Kaushan Script', `url(${signature.dataset.font})`)
+        .load()
+        .then((face) => document.fonts.add(face))
+        .catch(() => {}));
+
+    const play = async (stillWanted: () => boolean) => {
+      if (playing) return;
+      playing = true;
+      await loadFont();
+
+      if (!stillWanted()) {
+        playing = false;
+        return;
+      }
+
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!calm) throwConfetti(wordmark);
+
+      signature.style.display = 'inline-flex';
+      const shift = calm ? 'none' : 'translateY(-3px)';
+      const fade = signature.animate(
+        [
+          { opacity: 0, transform: shift },
+          { opacity: 1, transform: 'none', offset: 0.16 },
+          { opacity: 1, transform: 'none', offset: 0.76 },
+          { opacity: 0, transform: 'none' },
+        ],
+        { duration: SHOW_MS, easing: 'ease-out' },
+      );
+      await fade.finished.catch(() => {});
+      signature.style.display = 'none';
+      playing = false;
+    };
+
+    link.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') play(() => link.matches(':hover'));
+    });
+
+    // Pages opened in a background tab wait until they are actually seen.
+    const playOnceVisible = () => {
+      if (document.hidden) {
+        document.addEventListener('visibilitychange', playOnceVisible, { once: true });
+        return;
+      }
+      setTimeout(() => play(() => true), LOAD_DELAY_MS);
+    };
+
+    if (document.readyState === 'complete') playOnceVisible();
+    else window.addEventListener('load', playOnceVisible, { once: true });
+  }
+</script>
