@@ -1,11 +1,18 @@
 ---
 // Header logo flourish: a pinch of confetti and a "by Jose & Max" signature, shown once after
-// each page load and again on mouse hover. Place it inside the (position: relative) wordmark.
+// each page load and again on mouse hover. During the holidays (html.festive) it greets instead. Place it inside the (position: relative) wordmark.
 import fontUrl from '@fontsource/kaushan-script/files/kaushan-script-latin-400-normal.woff2?url';
+import { t, type Locale } from '../data/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { greeting } = t(Astro.props.locale).festive;
 ---
 
 <span class="logo-signature" data-logo-signature data-font={fontUrl} aria-hidden="true">
-  by Jose &amp; Max <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.5-9.3C1.2 8.6 3.2 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5c3.4 0 5.4 3.6 4.1 6.7C17.5 16.4 12 21 12 21Z"></path></svg>
+  <span class="everyday">by</span><span class="holiday">{greeting}</span> Jose &amp; Max <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.5-9.3C1.2 8.6 3.2 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5c3.4 0 5.4 3.6 4.1 6.7C17.5 16.4 12 21 12 21Z"></path></svg>
 </span>
 
 <style>
@@ -25,6 +32,15 @@ import fontUrl from '@fontsource/kaushan-script/files/kaushan-script-latin-400-n
     pointer-events: none;
   }
 
+  .holiday,
+  :global(html.festive) .everyday {
+    display: none;
+  }
+
+  :global(html.festive) .holiday {
+    display: inline;
+  }
+
   .logo-signature svg {
     width: 9px;
     height: 9px;
@@ -33,9 +49,13 @@ import fontUrl from '@fontsource/kaushan-script/files/kaushan-script-latin-400-n
 </style>
 
 <script>
-  const COLORS = ['#d43967', '#e56a8e', '#e0a93b', '#3f9c8f', '#5b8def'];
+  const festive = document.documentElement.classList.contains('festive');
+  const COLORS = festive
+    ? ['#d8232f', '#2f8f4e', '#e0a93b']
+    : ['#d43967', '#e56a8e', '#e0a93b', '#3f9c8f', '#5b8def'];
+  const STAR = 'polygon(50% 0, 61% 36%, 98% 36%, 68% 58%, 79% 94%, 50% 72%, 21% 94%, 32% 58%, 2% 36%, 39% 36%)';
   const PIECES = 16;
-  const SHOW_MS = 1900;
+  const SHOW_MS = festive ? 2600 : 1900;
   const LOAD_DELAY_MS = 600;
 
   const random = (min: number, max: number) => min + Math.random() * (max - min);
@@ -54,6 +74,10 @@ import fontUrl from '@fontsource/kaushan-script/files/kaushan-script-latin-400-n
         background: COLORS[i % COLORS.length],
         pointerEvents: 'none',
       });
+      // Every gold piece becomes a little star during the holidays.
+      if (festive && i % COLORS.length === 2) {
+        Object.assign(piece.style, { width: '7px', height: '7px', borderRadius: '0', clipPath: STAR });
+      }
       piece.setAttribute('aria-hidden', 'true');
       host.append(piece);
 

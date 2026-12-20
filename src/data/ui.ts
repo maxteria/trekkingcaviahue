@@ -146,6 +146,7 @@ const es = {
     subtitle: 'Guía de montaña, musher e instructora de esquí de fondo en Caviahue.',
     cta: 'Ver excursiones',
   },
+  festive: { greeting: 'Felices fiestas,' },
   footer: {
     tagline: 'Trekking, raquetas de nieve y esquí de fondo en Caviahue y Copahue, Patagonia argentina.',
     explore: 'Explorá',
@@ -326,6 +327,7 @@ const en: Dict = {
     subtitle: 'Mountain guide, musher and cross-country skiing instructor in Caviahue.',
     cta: 'See excursions',
   },
+  festive: { greeting: 'Happy holidays,' },
   footer: {
     tagline: 'Trekking, snowshoeing and cross-country skiing in Caviahue and Copahue, Argentine Patagonia.',
     explore: 'Explore',

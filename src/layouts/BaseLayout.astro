@@ -64,6 +64,13 @@ const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       if (stored === 'dark' || (!stored && prefersDark)) {
         document.documentElement.classList.add('dark');
       }
+
+      // Holiday touch (hat, confetti colours, greeting): on from 8 December to 6 January, every year.
+      const today = new Date();
+      const day = today.getDate();
+      if ((today.getMonth() === 11 && day >= 8) || (today.getMonth() === 0 && day <= 6)) {
+        document.documentElement.classList.add('festive');
+      }
     </script>
 
     <meta property="og:type" content={type} />
