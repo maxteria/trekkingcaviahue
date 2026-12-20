@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import Eyebrow from '../Eyebrow.astro';
 import WhatsAppCta from '../WhatsAppCta.astro';
 import maxiPhoto from '../../assets/team/maxi.jpg';
 import togetherPhoto from '../../assets/team/jose-y-maxi.jpg';
@@ -23,7 +24,7 @@ const waMessage =
 ---
 
 <section class="container-page pt-10 sm:pt-14">
-  <p class="festive-label text-xs font-semibold uppercase tracking-[0.18em] text-brand-600">{ui.about.eyebrow}</p>
+  <Eyebrow>{ui.about.eyebrow}</Eyebrow>
   <h1 class="mt-3 font-display text-4xl tracking-tight text-ink-900 sm:text-5xl">{ui.about.title}</h1>
   <p class="mt-4 max-w-2xl text-ink-500">{ui.about.subtitle}</p>
 </section>
@@ -97,7 +98,7 @@ const waMessage =
 
 <section class="container-page mt-20 sm:mt-28" aria-labelledby="partner-title">
   <div class="border-t border-cream-300 pt-10 sm:pt-14">
-    <p class="festive-label text-xs font-semibold uppercase tracking-[0.18em] text-brand-600">{partner.eyebrow}</p>
+    <Eyebrow>{partner.eyebrow}</Eyebrow>
 
     <div class="mt-6 grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-14">
       <div class="flex items-start gap-4 lg:sticky lg:top-28 lg:flex-col lg:self-start">

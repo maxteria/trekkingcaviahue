@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import Eyebrow from '../Eyebrow.astro';
 import { COPAHUE, COPAHUE_HERO, VOLCANO_STATUS_URL } from '../../data/copahue';
 import { getExcursions, slugOf } from '../../data/excursions';
 import { ROUTES, whatsappLink } from '../../data/site';
@@ -26,7 +27,7 @@ const blocks = copy.blocks.map((block) => ({
 <section class="container-page pt-8 sm:pt-14">
   <div class="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-14">
     <div>
-      <p class="festive-label text-xs font-semibold uppercase tracking-[0.18em] text-brand-600">{copy.eyebrow}</p>
+      <Eyebrow>{copy.eyebrow}</Eyebrow>
       <h1 class="mt-3 font-display text-4xl tracking-tight text-ink-900 sm:text-5xl">{copy.title}</h1>
       <p class="mt-5 font-display text-xl leading-snug text-ink-900 sm:text-2xl">{copy.lead}</p>
       {copy.intro.map((paragraph) => <p class="mt-4 leading-relaxed text-ink-700">{paragraph}</p>)}

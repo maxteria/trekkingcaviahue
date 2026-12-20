@@ -1,0 +1,20 @@
+---
+// Turns the holiday touch on by date. The site is static, so the date is checked in the browser.
+// Goes in <head> and runs before the first paint, so nothing flickers.
+import { FESTIVE } from './config';
+
+const { from, to, previewParam, className } = FESTIVE;
+---
+
+<script is:inline define:vars={{ from, to, previewParam, className }}>
+  const toNumber = ({ month, day }) => month * 100 + day;
+  const now = new Date();
+  const today = toNumber({ month: now.getMonth() + 1, day: now.getDate() });
+  const start = toNumber(from);
+  const end = toNumber(to);
+  const inSeason = start <= end ? today >= start && today <= end : today >= start || today <= end;
+
+  const preview = new URLSearchParams(location.search).get(previewParam);
+  const active = preview === '1' || (preview !== '0' && inSeason);
+  document.documentElement.classList.toggle(className, active);
+</script>

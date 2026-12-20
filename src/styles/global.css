@@ -222,17 +222,6 @@
     background-color: var(--color-brand-400);
   }
 
-  /* Holidays only (see `festive` in BaseLayout): a short string of lights after small labels */
-  html.festive .festive-label::after {
-    content: '';
-    display: inline-block;
-    width: 72px;
-    height: 14px;
-    margin-left: 0.6rem;
-    vertical-align: -3px;
-    background: url('../assets/festive/lights.svg') center / contain no-repeat;
-  }
-
   /* Theme transition — subtle, not on initial paint */
   .theme-ready,
   .theme-ready *,

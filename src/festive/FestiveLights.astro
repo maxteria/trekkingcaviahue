@@ -1,0 +1,41 @@
+---
+// String of small lights. `inline` sits next to a label; `garland` hangs along the top edge
+// of a (position: relative) box, from side to side.
+interface Props {
+  variant?: 'inline' | 'garland';
+}
+
+const { variant = 'inline' } = Astro.props;
+---
+
+<span class:list={['festive-lights', `festive-lights--${variant}`]} aria-hidden="true"></span>
+
+<style>
+  .festive-lights {
+    display: none;
+    height: 14px;
+    background: url('./lights.svg') left center / 72px 14px repeat-x;
+    pointer-events: none;
+  }
+
+  .festive-lights--inline {
+    width: 72px;
+    vertical-align: -3px;
+  }
+
+  .festive-lights--garland {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 10;
+    height: 28px;
+    background-size: 144px 28px;
+  }
+
+  :global(html.festive) .festive-lights--inline {
+    display: inline-block;
+  }
+
+  :global(html.festive) .festive-lights--garland {
+    display: block;
+  }
+</style>

@@ -1,14 +1,16 @@
 ---
 // Header logo flourish: a pinch of confetti and a "by Jose & Max" signature, shown once after
-// each page load and again on mouse hover. During the holidays (html.festive) it greets instead. Place it inside the (position: relative) wordmark.
+// each page load and again on mouse hover. During the holidays (src/festive) it greets instead.
+// Place it inside the (position: relative) wordmark.
 import fontUrl from '@fontsource/kaushan-script/files/kaushan-script-latin-400-normal.woff2?url';
-import { t, type Locale } from '../data/ui';
+import type { Locale } from '../data/ui';
+import { FESTIVE_GREETING } from '../festive/config';
 
 interface Props {
   locale: Locale;
 }
 
-const { greeting } = t(Astro.props.locale).festive;
+const greeting = FESTIVE_GREETING[Astro.props.locale];
 ---
 
 <span class="logo-signature" data-logo-signature data-font={fontUrl} aria-hidden="true">
@@ -49,13 +51,13 @@ const { greeting } = t(Astro.props.locale).festive;
 </style>
 
 <script>
-  const festive = document.documentElement.classList.contains('festive');
-  const COLORS = festive
-    ? ['#d8232f', '#2f8f4e', '#e0a93b']
-    : ['#d43967', '#e56a8e', '#e0a93b', '#3f9c8f', '#5b8def'];
+  import { FESTIVE, FESTIVE_LOGO } from '../festive/config';
+
+  const festive = document.documentElement.classList.contains(FESTIVE.className);
+  const COLORS = festive ? FESTIVE_LOGO.confetti : ['#d43967', '#e56a8e', '#e0a93b', '#3f9c8f', '#5b8def'];
   const STAR = 'polygon(50% 0, 61% 36%, 98% 36%, 68% 58%, 79% 94%, 50% 72%, 21% 94%, 32% 58%, 2% 36%, 39% 36%)';
   const PIECES = 16;
-  const SHOW_MS = festive ? 2600 : 1900;
+  const SHOW_MS = festive ? FESTIVE_LOGO.showMs : 1900;
   const LOAD_DELAY_MS = 600;
 
   const random = (min: number, max: number) => min + Math.random() * (max - min);
@@ -74,8 +76,7 @@ const { greeting } = t(Astro.props.locale).festive;
         background: COLORS[i % COLORS.length],
         pointerEvents: 'none',
       });
-      // Every gold piece becomes a little star during the holidays.
-      if (festive && i % COLORS.length === 2) {
+      if (festive && COLORS[i % COLORS.length] === FESTIVE_LOGO.starColor) {
         Object.assign(piece.style, { width: '7px', height: '7px', borderRadius: '0', clipPath: STAR });
       }
       piece.setAttribute('aria-hidden', 'true');

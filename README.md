@@ -9,6 +9,11 @@ Migración del sitio WordPress anterior: se conservó **solo el contenido y las 
 - Bilingüe español / inglés.
 - Contenido editable como Markdown versionado en el repositorio.
 
+## Documentación
+
+- [Cómo está hecho el sitio](docs/arquitectura.md): estructura, reglas y cómo sumar páginas.
+- [Toque navideño](docs/toque-navideno.md): adorno automático de fiestas, del 8 de diciembre al 6 de enero.
+
 ## Stack
 
 | Pieza | Versión |
@@ -39,39 +44,22 @@ npm run check     # chequear tipos y errores de Astro/TS
 
 ```text
 src/
-├── assets/
-│   ├── brand/logo.png            # logo original
-│   └── uploads/<año>/<mes>/       # imágenes migradas del WordPress
-├── components/
-│   ├── pages/                    # cuerpo de cada página (HomePage, CatalogPage, ...)
-│   ├── ExcursionCard.astro
-│   ├── FilterBar.astro
-│   ├── Gallery.astro
-│   ├── Header.astro
-│   ├── Footer.astro
-│   ├── SeasonChip.astro
-│   └── WhatsAppCta.astro
+├── assets/            # logo, foto principal e imágenes migradas del WordPress
+├── components/        # piezas reutilizables
+│   └── pages/         # cuerpo de cada página, compartido por ambos idiomas
 ├── content/
-│   └── excursiones/
-│       ├── es/*.md               # fichas en español
-│       └── en/*.md               # fichas en inglés
-├── data/
-│   ├── site.ts                   # nombre, WhatsApp, email, Instagram, rutas
-│   ├── ui.ts                     # todos los textos de interfaz ES/EN
-│   ├── about.ts                  # biografía de Josefina ES/EN
-│   └── excursions.ts             # helpers de consulta del catálogo
-├── layouts/BaseLayout.astro      # <head>, SEO, JSON-LD, header y footer
-├── pages/
-│   ├── index.astro               # Inicio ES
-│   ├── excursiones/index.astro   # Catálogo ES
-│   ├── excursiones/[slug].astro  # Ficha ES
-│   ├── sobre-josefina.astro      # Sobre Josefina ES
-│   ├── 404.astro
-│   └── en/                       # mismas páginas en inglés
-├── styles/global.css             # tokens de color, tipografía y estilos base
-└── content.config.ts             # schema Zod del contenido
-public/                           # favicon, OG por defecto, robots.txt, _redirects
+│   └── excursiones/   # fichas en Markdown: es/ y en/
+├── data/              # textos, contacto, rutas, opiniones y datos para buscadores
+├── festive/           # adorno automático de fiestas
+├── layouts/           # BaseLayout: <head>, SEO, encabezado y pie
+├── pages/             # rutas: español en la raíz, inglés en en/
+├── styles/global.css  # colores, tipografía y modo oscuro
+└── content.config.ts  # validación de las fichas
+docs/                  # documentación
+public/                # íconos, robots.txt, _redirects y _headers
 ```
+
+El detalle de cada carpeta está en [docs/arquitectura.md](docs/arquitectura.md).
 
 ## Editar una excursión
 
@@ -128,7 +116,7 @@ Después del segundo `---` va el cuerpo en Markdown. Se permiten `##`, `###`, li
 
 ### Cambiar textos de interfaz
 
-Los menús, botones, títulos de sección, mensajes de WhatsApp y textos de la home están en `src/data/ui.ts`, con una versión en español y otra en inglés. `src/data/about.ts` contiene la biografía.
+Los menús, botones, títulos de sección, mensajes de WhatsApp y textos de la home están en `src/data/ui.ts`, con una versión en español y otra en inglés. Los textos largos están en `about.ts`, `caviahue.ts` y `copahue.ts`, en la misma carpeta.
 
 ### Cambiar datos de contacto
 
@@ -136,8 +124,8 @@ En `src/data/site.ts`: WhatsApp, email e Instagram. El botón de WhatsApp arma e
 
 ## Idiomas
 
-- Español en la raíz: `/`, `/excursiones/`, `/sobre-josefina/`.
-- Inglés bajo `/en/`: `/en/`, `/en/excursions/`, `/en/about/`.
+- Español en la raíz: `/`, `/excursiones/`, `/caviahue/`, `/copahue/`, `/sobre-josefina/`.
+- Inglés bajo `/en/`: `/en/`, `/en/excursions/`, `/en/caviahue/`, `/en/copahue/`, `/en/about/`.
 - `BaseLayout` genera `hreflang`, canonical, Open Graph y JSON-LD (`TravelAgency`, `TouristTrip`, `ItemList`).
 
 ## Imágenes
@@ -150,7 +138,8 @@ En `src/data/site.ts`: WhatsApp, email e Instagram. El botón de WhatsApp arma e
 
 El sitio corre como Worker con assets estáticos (`wrangler.json` declara `assets.directory = ./dist`).
 
-- Producción: <https://trekkingcaviahue.maxteria.workers.dev>
+- Producción: <https://trekkingcaviahue.ar>
+- Dirección de prueba, fuera de Google: <https://trekkingcaviahue.maxteria.workers.dev>
 - Proyecto: `trekkingcaviahue` en la cuenta `31be01834f1bc853a9597775ca53f86c`.
 - Workers Builds está conectado al repo `maxteria/trekkingcaviahue`, rama `main`: cada push publica.
 - Comando de deploy: `npx wrangler deploy`. El build (`npm run build`) lo corre wrangler desde `wrangler.json`.
@@ -162,6 +151,4 @@ Deploy manual desde tu máquina:
 npm run build && npx wrangler deploy
 ```
 
-`public/_redirects` mantiene las URLs viejas de WordPress apuntando a las nuevas (`/inicio/`, `/caviahue/`, `/contacto/`, `/wp-admin/*`, etc.), `public/robots.txt` declara el sitemap y `dist/404.html` se sirve con `not_found_handling: "404-page"`.
-
-Para el dominio propio hay que mover `trekkingcaviahue.ar` a Cloudflare (cambio de nameservers en el registrar) y agregarlo como custom domain del Worker. Ese paso es el que reemplaza el WordPress en producción.
+`public/_redirects` mantiene las URLs viejas de WordPress apuntando a las nuevas (`/inicio/`, `/josefina-cabral/`, `/contacto/`, `/wp-admin/*`, etc.), `public/robots.txt` declara el sitemap y `dist/404.html` se sirve con `not_found_handling: "404-page"`.
