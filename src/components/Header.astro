@@ -30,6 +30,8 @@ const waHref = whatsappLink(
   locale === 'es' ? 'Hola Josefina! Quiero consultar por una excursión.' : 'Hi Josefina! I would like to ask about an excursion.',
 );
 const otherLocale = locale === 'es' ? 'en' : 'es';
+const themeLabel = locale === 'es' ? 'Cambiar entre modo claro y oscuro' : 'Switch between light and dark mode';
+const languageLabel = locale === 'es' ? 'Switch to English' : 'Cambiar a español';
 ---
 
 <header class="sticky top-0 z-40 border-b border-cream-300/60 bg-cream-50/85 backdrop-blur-md">
@@ -62,49 +64,34 @@ const otherLocale = locale === 'es' ? 'en' : 'es';
     </nav>
 
     <div class="flex items-center gap-2">
-      {/* Desktop: gear icon opens settings dropdown (theme + language) */}
-      <details class="relative hidden lg:block" data-desktop-settings>
-        <summary
-          class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-cream-300 text-ink-800 transition-colors hover:border-brand-300 dark:border-cream-400 dark:text-ink-100"
-          aria-label={locale === 'es' ? 'Configuración' : 'Settings'}
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="h-5 w-5" aria-hidden="true">
-            <circle cx="12" cy="12" r="3" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-          </svg>
-        </summary>
-        <div class="absolute right-0 top-12 w-48 rounded-2xl border border-cream-300 bg-cream-50 p-2 shadow-lift dark:bg-cream-100">
-          {/* Theme — lowercase label left, value right */}
-          <button
-            type="button"
-            data-theme-toggle-row
-            class="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink-700 transition-colors hover:bg-cream-200"
-            aria-label={locale === 'es' ? 'Cambiar tema' : 'Toggle theme'}
-          >
-            <span>{locale === 'es' ? 'tema' : 'theme'}</span>
-            <span
-              class="text-xs font-semibold uppercase tracking-wider text-brand-600"
-              data-theme-value
-              data-light={locale === 'es' ? 'Claro' : 'Light'}
-              data-dark={locale === 'es' ? 'Oscuro' : 'Dark'}
-            >Claro</span>
-          </button>
+      {/* Theme: one click on desktop; on smaller screens it lives in the menu panel */}
+      <button
+        type="button"
+        data-theme-toggle-row
+        class="hidden h-10 w-10 cursor-pointer items-center justify-center rounded-full text-ink-700 transition-colors hover:bg-cream-200 hover:text-ink-900 lg:flex"
+        aria-label={themeLabel}
+        title={themeLabel}
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 dark:hidden" aria-hidden="true">
+          <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"></path>
+        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="hidden h-5 w-5 dark:block" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"></path>
+        </svg>
+      </button>
 
-          {/* Language */}
-          <a
-            href={alternatePath}
-            hreflang={otherLocale}
-            lang={otherLocale}
-            class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink-700 transition-colors hover:bg-cream-200"
-            aria-label={locale === 'es' ? 'Switch to English' : 'Cambiar a español'}
-          >
-            <span>{locale === 'es' ? 'idioma' : 'language'}</span>
-            <span class="text-xs font-semibold uppercase tracking-wider text-brand-600">
-              {locale === 'es' ? 'EN' : 'ES'}
-            </span>
-          </a>
-        </div>
-      </details>
+      {/* Language: always in view, except on the narrowest phones (still in the panel) */}
+      <a
+        href={alternatePath}
+        hreflang={otherLocale}
+        lang={otherLocale}
+        class="hidden h-10 w-10 items-center justify-center rounded-full text-sm font-semibold uppercase tracking-wide text-ink-700 transition-colors hover:bg-cream-200 hover:text-ink-900 min-[360px]:flex"
+        aria-label={languageLabel}
+        title={languageLabel}
+      >
+        {otherLocale}
+      </a>
 
       <a
         href={waHref}
@@ -152,21 +139,12 @@ const otherLocale = locale === 'es' ? 'en' : 'es';
           {/* Divider */}
           <div class="my-2 h-px bg-cream-300"></div>
 
-          {/* Settings section with gear icon */}
-          <div class="flex items-center gap-2 px-1 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-ink-500">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="h-4 w-4" aria-hidden="true">
-              <circle cx="12" cy="12" r="3" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-            </svg>
-            {locale === 'es' ? 'Configuración' : 'Settings'}
-          </div>
-
           {/* Theme — same row pattern as language: lowercase label left, value right */}
           <button
             type="button"
             data-theme-toggle-row
             class="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink-700 transition-colors hover:bg-cream-200"
-            aria-label={locale === 'es' ? 'Cambiar tema' : 'Toggle theme'}
+            aria-label={themeLabel}
           >
             <span>{locale === 'es' ? 'tema' : 'theme'}</span>
             <span
@@ -183,7 +161,7 @@ const otherLocale = locale === 'es' ? 'en' : 'es';
             hreflang={otherLocale}
             lang={otherLocale}
             class="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink-700 transition-colors hover:bg-cream-200"
-            aria-label={locale === 'es' ? 'Switch to English' : 'Cambiar a español'}
+            aria-label={languageLabel}
           >
             <span>{locale === 'es' ? 'idioma' : 'language'}</span>
             <span class="text-xs font-semibold uppercase tracking-wider text-brand-600">
@@ -238,7 +216,7 @@ const otherLocale = locale === 'es' ? 'en' : 'es';
   });
 
   // Close dropdowns on outside click + Escape
-  const dropdowns = document.querySelectorAll<HTMLDetailsElement>('[data-mobile-settings], [data-desktop-settings]');
+  const dropdowns = document.querySelectorAll<HTMLDetailsElement>('[data-mobile-settings]');
 
   dropdowns.forEach((dropdown) => {
     document.addEventListener('click', (event) => {
