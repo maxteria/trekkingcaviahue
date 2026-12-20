@@ -15,10 +15,13 @@ const { locale, path, alternatePath } = Astro.props;
 const ui = t(locale);
 
 const links = [
-  { href: ROUTES.home[locale], label: ui.nav.home, match: 'home' as const },
-  { href: ROUTES.excursions[locale], label: ui.nav.excursions, match: 'excursions' as const },
-  { href: ROUTES.about[locale], label: ui.nav.about, match: 'about' as const },
+  { href: ROUTES.excursions[locale], label: ui.nav.excursions },
+  { href: ROUTES.caviahue[locale], label: 'Caviahue' },
+  { href: ROUTES.copahue[locale], label: 'Copahue' },
+  { href: ROUTES.about[locale], label: ui.nav.about },
 ];
+// On desktop the logo already links home; the mobile panel has room to spell it out.
+const mobileLinks = [{ href: ROUTES.home[locale], label: ui.nav.home }, ...links];
 
 const isActive = (href: string) =>
   href === '/' || href === '/en/' ? path === href : path.startsWith(href.replace(/\/$/, ''));
@@ -39,14 +42,14 @@ const otherLocale = locale === 'es' ? 'en' : 'es';
       </span>
     </a>
 
-    <nav class="hidden items-center gap-1 md:flex" aria-label="Principal">
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Principal">
       {
         links.map((link) => (
           <a
             href={link.href}
             aria-current={isActive(link.href) ? 'page' : undefined}
             class:list={[
-              'rounded-full px-4 py-2 text-sm font-medium transition-colors',
+              'whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors',
               isActive(link.href)
                 ? 'bg-brand-50 text-brand-700'
                 : 'text-ink-700 hover:bg-cream-200 hover:text-ink-900',
@@ -60,7 +63,7 @@ const otherLocale = locale === 'es' ? 'en' : 'es';
 
     <div class="flex items-center gap-2">
       {/* Desktop: gear icon opens settings dropdown (theme + language) */}
-      <details class="relative hidden md:block" data-desktop-settings>
+      <details class="relative hidden lg:block" data-desktop-settings>
         <summary
           class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-cream-300 text-ink-800 transition-colors hover:border-brand-300 dark:border-cream-400 dark:text-ink-100"
           aria-label={locale === 'es' ? 'Configuración' : 'Settings'}
@@ -118,7 +121,7 @@ const otherLocale = locale === 'es' ? 'en' : 'es';
       </a>
 
       {/* Mobile: burger menu opens full panel */}
-      <details class="relative md:hidden" data-mobile-settings>
+      <details class="relative lg:hidden" data-mobile-settings>
         <summary
           class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-cream-300 text-ink-800 transition-colors hover:border-brand-300 dark:border-cream-400 dark:text-ink-100"
           aria-label={locale === 'es' ? 'Abrir menú' : 'Open menu'}
@@ -131,7 +134,7 @@ const otherLocale = locale === 'es' ? 'en' : 'es';
           {/* Navigation links */}
           <div class="space-y-0.5">
             {
-              links.map((link) => (
+              mobileLinks.map((link) => (
                 <a
                   href={link.href}
                   aria-current={isActive(link.href) ? 'page' : undefined}
