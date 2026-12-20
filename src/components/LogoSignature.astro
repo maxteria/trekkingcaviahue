@@ -14,7 +14,7 @@ const greeting = FESTIVE_GREETING[Astro.props.locale];
 ---
 
 <span class="logo-signature" data-logo-signature data-font={fontUrl} aria-hidden="true">
-  <span class="everyday">by</span><span class="holiday">{greeting}</span> Jose &amp; Max <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.5-9.3C1.2 8.6 3.2 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5c3.4 0 5.4 3.6 4.1 6.7C17.5 16.4 12 21 12 21Z"></path></svg>
+  <span class="everyday">by</span><span class="holiday">{greeting}</span> Jose &amp; Max
 </span>
 
 <style>
@@ -41,12 +41,6 @@ const greeting = FESTIVE_GREETING[Astro.props.locale];
 
   :global(html.festive) .holiday {
     display: inline;
-  }
-
-  .logo-signature svg {
-    width: 9px;
-    height: 9px;
-    color: #e5484d;
   }
 </style>
 
