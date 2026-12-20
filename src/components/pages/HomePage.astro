@@ -96,7 +96,6 @@ const waMessage =
         </span>
       </button>
 
-
       <a
         href="#opiniones"
         class="mt-6 inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-white/85 transition hover:text-white"
@@ -111,25 +110,9 @@ const waMessage =
     </div>
 
     <InquiryForm locale={locale} excursions={excursions} layout="bar" id="hero" class="mt-8 hidden max-w-5xl lg:grid" />
-    <p class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-white/85">
-      <a href={ROUTES.excursions[locale]} class="transition hover:text-white">{ui.inquiry.orBrowse} <span aria-hidden="true">→</span></a>
-      <a href={ROUTES.about[locale]} class="transition hover:text-white">{ui.home.secondary} <span aria-hidden="true">→</span></a>
+    <p class="mt-5 text-sm font-semibold text-white/85">
+      <a href={ROUTES.excursions[locale]} class="transition hover:text-white">{ui.inquiry.orBrowse(excursions.length)} <span aria-hidden="true">→</span></a>
     </p>
-
-    <dl class="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-white/15 pt-6 text-sm">
-      <div class="flex flex-col-reverse justify-end">
-        <dt class="mt-1 text-white/60">{locale === 'es' ? 'Excursiones para elegir' : 'Trips to choose from'}</dt>
-        <dd class="font-display text-2xl text-white">{excursions.length}</dd>
-      </div>
-      <div class="flex flex-col-reverse justify-end">
-        <dt class="mt-1 text-white/60">{locale === 'es' ? 'Temporadas' : 'Seasons'}</dt>
-        <dd class="font-display text-2xl text-white">2</dd>
-      </div>
-      <div class="flex flex-col-reverse justify-end">
-        <dt class="mt-1 text-white/60">{locale === 'es' ? 'Años guiando' : 'Years guiding'}</dt>
-        <dd class="font-display text-2xl text-white">24</dd>
-      </div>
-    </dl>
   </div>
 </section>
 

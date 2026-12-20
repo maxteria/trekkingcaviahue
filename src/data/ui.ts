@@ -46,7 +46,6 @@ const es = {
     subtitle:
       'Hace 24 años que vivo acá. Recorro estas montañas en cada estación y quiero compartir con vos sus senderos, paisajes y secretos.',
     primary: 'Ver excursiones',
-    secondary: 'Un poco más sobre mí',
     featuredTitle: 'Las más elegidas',
     featuredSubtitle: 'Once experiencias entre cráteres activos, riscos de ceniza y bosques milenarios.',
     seasonsTitle: 'Dos Caviahue en un mismo año',
@@ -128,7 +127,7 @@ const es = {
       `${adults} ${adults === 1 ? 'adulto' : 'adultos'}${kids > 0 ? ` · ${kids} ${kids === 1 ? 'chico' : 'chicos'}` : ''}`,
     submit: 'Consultar disponibilidad',
     note: 'Se abre WhatsApp con tu consulta lista para enviar.',
-    orBrowse: 'O mirá todas las excursiones',
+    orBrowse: (count: number) => `O mirá las ${count} excursiones`,
   },
   reviews: {
     title: 'Lo que dicen quienes fueron',
@@ -226,7 +225,6 @@ const en: Dict = {
     subtitle:
       "I've lived here for 24 years. I explore these mountains in every season, and I want to share their trails, landscapes, and hidden gems with you.",
     primary: 'Explore excursions',
-    secondary: 'A little about me',
     featuredTitle: 'Guests’ favourites',
     featuredSubtitle: 'Eleven experiences among active craters, volcanic ash ridges and ancient forests.',
     seasonsTitle: 'Two Caviahues in a single year',
@@ -308,7 +306,7 @@ const en: Dict = {
       `${adults} ${adults === 1 ? 'adult' : 'adults'}${kids > 0 ? ` · ${kids} ${kids === 1 ? 'child' : 'children'}` : ''}`,
     submit: 'Check availability',
     note: 'WhatsApp opens with your message ready to send.',
-    orBrowse: 'Or browse all excursions',
+    orBrowse: (count: number) => `Or browse all ${count} excursions`,
   },
   reviews: {
     title: 'What people say',
