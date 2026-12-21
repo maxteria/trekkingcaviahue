@@ -47,7 +47,7 @@ export const COPAHUE: Record<Locale, Copy> = {
     title: 'Copahue: termas, volcán y qué hacer',
     lead: 'Una villa termal a unos 2.000 metros de altura, al pie de un volcán activo.',
     intro: [
-      'En Copahue la tierra larga vapor. Hay fumarolas, barro volcánico y lagunas de agua caliente, y por encima de todo, el volcán que le da el nombre.',
+      'En Copahue la tierra emana vapor. Hay fumarolas, barro volcánico y lagunas de agua caliente, y por encima de todo, el volcán que le da el nombre.',
       'Está en el norte de Neuquén, en plena cordillera, a unos 18 kilómetros de Caviahue. Mucha gente viene por las termas. Otra, a caminar hasta el cráter. Lo lindo es que se pueden hacer las dos cosas.',
     ],
     heroAlt: 'Dos caminantes en el borde del cráter del Volcán Copahue, con una gran columna de vapor detrás',
