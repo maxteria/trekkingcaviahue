@@ -73,7 +73,7 @@ export const CAVIAHUE: Record<Locale, Copy> = {
         title: '¿Qué hacer en Caviahue en invierno?',
         body: [
           'En invierno Caviahue es un pueblo de nieve, con un centro de esquí de los más visitados de Sudamérica.',
-          'Hay esquí de fondo, esquí de travesía, trineos tirados por perros, raquetas de nieve, snowboard y motos de nieve: actividades tanto para deportistas extremos como para toda la familia.',
+          'Podés deslizarte en esquí de fondo o subir en esquí de travesía, andar en trineo tirado por perros, caminar con raquetas de nieve, bajar en snowboard o recorrer la montaña en moto de nieve. Son actividades para deportistas extremos y también para disfrutar en familia.',
         ],
         image: araucarias,
         alt: 'Araucarias y arbustos cubiertos de nieve en el camino a la Laguna Escondida',
@@ -142,7 +142,7 @@ export const CAVIAHUE: Record<Locale, Copy> = {
         title: 'What to do in Caviahue in winter',
         body: [
           'In winter Caviahue is a snow village, with one of the most visited ski resorts in South America.',
-          'There is cross-country skiing, ski touring, dog sledding, snowshoeing, snowboarding and snowmobiling: something for extreme athletes and for the whole family.',
+          'You can glide along on cross-country skis or climb on touring skis, ride a dog sled, walk on snowshoes, carve down on a snowboard or explore the mountain by snowmobile. There is something for extreme athletes and for the whole family to enjoy.',
         ],
         image: araucarias,
         alt: 'Araucaria trees and shrubs covered in snow on the way to Laguna Escondida',
