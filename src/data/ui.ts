@@ -57,7 +57,7 @@ const es = {
     inviernoText: 'Raquetas de nieve, cascadas congeladas y termas a cielo abierto en un pueblo nevado.',
     aboutTitle: 'Quién te lleva',
     aboutText:
-      'Josefina Cabral vive en Caviahue hace 24 años. Es guía de montaña habilitada, musher e instructora de esquí de fondo. Conoce cada sendero porque los camina todo el año.',
+      'Josefina Cabral vive en Caviahue hace 24 años. Es guía de montaña habilitada e instructora de esquí de fondo. Conoce cada sendero porque los camina todo el año.',
     aboutCta: 'Leer su historia',
     contactTitle: '¿Armamos tu salida?',
     contactText: 'Contame qué te gustaría hacer y en qué fechas. Coordinamos todo por WhatsApp.',
@@ -236,7 +236,7 @@ const en: Dict = {
     inviernoText: 'Snowshoes, frozen waterfalls and open-air hot springs in a snow-covered village.',
     aboutTitle: 'Who guides you',
     aboutText:
-      'Josefina Cabral has lived in Caviahue for 24 years. She is a licensed mountain guide, musher and cross-country skiing instructor. She knows every trail because she walks them all year round.',
+      'Josefina Cabral has lived in Caviahue for 24 years. She is a licensed mountain guide and cross-country skiing instructor. She knows every trail because she walks them all year round.',
     aboutCta: 'Read her story',
     contactTitle: 'Shall we plan your trip?',
     contactText: 'Tell me what you would like to do and when. We arrange everything on WhatsApp.',

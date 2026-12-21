@@ -73,7 +73,7 @@ export const CAVIAHUE: Record<Locale, Copy> = {
         title: '¿Qué hacer en Caviahue en invierno?',
         body: [
           'En invierno Caviahue es un pueblo de nieve, con un centro de esquí de los más visitados de Sudamérica.',
-          'Podés deslizarte en esquí de fondo o subir en esquí de travesía, andar en trineo tirado por perros, caminar con raquetas de nieve, bajar en snowboard o recorrer la montaña en moto de nieve. Son actividades para deportistas extremos y también para disfrutar en familia.',
+          'Podés hacer esquí de fondo, esquí de travesía, raquetas de nieve, snowboard o moto de nieve. Son actividades para deportistas extremos y también para toda la familia.',
         ],
         image: araucarias,
         alt: 'Araucarias y arbustos cubiertos de nieve en el camino a la Laguna Escondida',
@@ -113,7 +113,7 @@ export const CAVIAHUE: Record<Locale, Copy> = {
     favorites: {
       title: 'Mis actividades favoritas',
       body: [
-        'En invierno me encanta hacer esquí de fondo, pasear con raquetas de nieve y andar en trineos tirados por perros.',
+        'En invierno me encanta hacer esquí de fondo y pasear con raquetas de nieve.',
         'En verano son casi cinco meses recorriendo las montañas: haciendo trekking, aprendiendo a escalar, andando en kayak o de camping.',
         'En las dos temporadas aprovecho las termas. Lo que realmente me fascina es bañarme a cielo abierto, en pleno invierno.',
       ],
@@ -142,7 +142,7 @@ export const CAVIAHUE: Record<Locale, Copy> = {
         title: 'What to do in Caviahue in winter',
         body: [
           'In winter Caviahue is a snow village, with one of the most visited ski resorts in South America.',
-          'You can glide along on cross-country skis or climb on touring skis, ride a dog sled, walk on snowshoes, carve down on a snowboard or explore the mountain by snowmobile. There is something for extreme athletes and for the whole family to enjoy.',
+          'You can go cross-country skiing, ski touring, snowshoeing, snowboarding or snowmobiling. There is something for extreme athletes and for the whole family.',
         ],
         image: araucarias,
         alt: 'Araucaria trees and shrubs covered in snow on the way to Laguna Escondida',
@@ -182,7 +182,7 @@ export const CAVIAHUE: Record<Locale, Copy> = {
     favorites: {
       title: 'My favorite things to do',
       body: [
-        'In winter I love cross-country skiing, snowshoeing and dog sledding.',
+        'In winter I love cross-country skiing and snowshoeing.',
         'In summer I spend almost five months in the mountains: trekking, learning to climb, kayaking or camping.',
         'In both seasons I make the most of the hot springs. What truly fascinates me is bathing in the open air in the middle of winter.',
       ],
