@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import Eyebrow from '../Eyebrow.astro';
+import '@fontsource/kaushan-script/latin-400.css';
 import QrCode from '../QrCode.astro';
 import portrait from '../../assets/uploads/2021/09/josefina-18.jpg';
 import { ROUTES, SITE, whatsappLink } from '../../data/site';
@@ -16,23 +16,22 @@ const copy = THANKS[locale];
 const pageUrl = new URL(ROUTES.thanks[locale], SITE.url).href;
 ---
 
-<div class="container-page pt-8 sm:pt-14">
+<div class="container-page pt-5 sm:pt-14">
   <div class="mx-auto max-w-2xl">
-    <Eyebrow>{copy.meta.title}</Eyebrow>
-    <div class="mt-4 flex items-center justify-between gap-5 sm:gap-10">
-      <div>
-        <h1 class="font-display text-[2rem] leading-tight tracking-tight text-ink-900 sm:text-5xl">{copy.title}</h1>
-        <p class="mt-3 text-ink-700 sm:text-lg">{copy.lead}</p>
-      </div>
+    <header class="grid gap-7 sm:grid-cols-[1fr_18rem] sm:items-center sm:gap-10">
       <Image
         src={portrait}
         alt={copy.portraitAlt}
-        widths={[360, 560, 840]}
-        sizes="(min-width: 640px) 280px, 172px"
+        widths={[400, 720, 1080]}
+        sizes="(min-width: 640px) 288px, 92vw"
         loading="eager"
-        class="aspect-[3/4] w-32 shrink-0 rounded-3xl object-cover object-[90%_50%] sm:w-52"
+        class="aspect-[3/2] w-full rounded-[2rem] object-cover sm:order-2 sm:aspect-square"
       />
-    </div>
+      <div>
+        <h1 class="font-display text-4xl leading-[1.08] tracking-tight text-ink-900 sm:text-5xl">{copy.title}</h1>
+        <p class="signature mt-3 text-3xl text-brand-500">Jose</p>
+      </div>
+    </header>
 
     <section class="mt-10">
       <h2 class="font-display text-2xl tracking-tight text-ink-900 sm:text-3xl">{copy.reviews.title}</h2>
@@ -111,3 +110,10 @@ const pageUrl = new URL(ROUTES.thanks[locale], SITE.url).href;
     </section>
   </div>
 </div>
+
+<style>
+  .signature {
+    font-family: 'Kaushan Script', cursive;
+    line-height: 1.2;
+  }
+</style>
