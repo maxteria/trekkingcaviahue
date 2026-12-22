@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ThanksPage from '../components/pages/ThanksPage.astro';
+import { ROUTES, SITE } from '../data/site';
+import { THANKS } from '../data/thanks';
+
+const locale = 'es' as const;
+const { meta } = THANKS[locale];
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${meta.title} · ${SITE.name}`}
+  description={meta.description}
+  path={ROUTES.thanks.es}
+  alternatePath={ROUTES.thanks.en}
+  noindex
+>
+  <ThanksPage locale={locale} />
+</BaseLayout>

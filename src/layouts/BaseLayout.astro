@@ -19,6 +19,8 @@ interface Props {
   imageAlt?: string;
   type?: 'website' | 'article';
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** Keeps the page out of search engines. Exclude it from the sitemap too (astro.config.mjs). */
+  noindex?: boolean;
 }
 
 const {
@@ -31,6 +33,7 @@ const {
   imageAlt = '',
   type = 'website',
   jsonLd,
+  noindex = false,
 } = Astro.props;
 
 const canonical = new URL(path, SITE.url).href;
@@ -47,6 +50,7 @@ const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="es-AR" href={locale === 'es' ? canonical : alternate} />
     <link rel="alternate" hreflang="en" href={locale === 'en' ? canonical : alternate} />

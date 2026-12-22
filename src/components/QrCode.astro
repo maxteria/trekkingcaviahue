@@ -1,0 +1,15 @@
+---
+// QR code drawn at build time as SVG. Always dark on white, so it scans in dark mode too.
+import QRCode from 'qrcode';
+
+interface Props {
+  url: string;
+  label: string;
+  class?: string;
+}
+
+const { url, label, class: className } = Astro.props;
+const svg = await QRCode.toString(url, { type: 'svg', errorCorrectionLevel: 'M', margin: 2 });
+---
+
+<div role="img" aria-label={label} class:list={['overflow-hidden rounded-3xl bg-white p-3', className]} set:html={svg} />
