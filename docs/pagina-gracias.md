@@ -1,6 +1,6 @@
 # Página «Gracias»
 
-Es la página que Josefina muestra al terminar una excursión: [`/gracias/`](https://trekkingcaviahue.ar/gracias/) y `/en/thanks/`. Tiene enlaces para dejar una opinión, descuentos en locales amigos y un código QR que abre la misma página.
+Es la página que Josefina muestra al terminar una excursión: [`/gracias/`](https://trekkingcaviahue.ar/gracias/) y `/en/thanks/`. Tiene enlaces para dejar una opinión o sugerir mejoras, un botón para mandarle fotos, descuentos en locales amigos y un código QR que abre la misma página.
 
 `/gracias/#qr` va directo al código, para mostrarlo en el celular.
 
@@ -15,6 +15,7 @@ El QR (`src/components/QrCode.astro`) se dibuja al compilar. **Si se imprime, la
 
 ## Reglas
 
-- **El descuento no depende de opinar.** Google y TripAdvisor prohíben premiar opiniones, y también pedirlas solo a quienes quedaron contentos. Por eso son bloques separados y el cupón se ve siempre.
+- **El descuento no depende de opinar.** Google y TripAdvisor prohíben premiar opiniones, y también pedirlas solo a quienes quedaron contentos. Por eso son bloques separados y el cupón se ve siempre. «¿Algo para mejorar?» también lo ven todos, junto a los botones de opinión.
+- **Las fotos se usan con permiso.** El mensaje de WhatsApp lo incluye y la persona puede borrarlo: si no está, no se publican.
 - **No aparece en Google, en el menú ni en `llms.txt`:** lleva `noindex` y está excluida del mapa del sitio en `astro.config.mjs`. No es secreta: quien tenga el enlace la puede abrir.
 - Los descuentos y sus condiciones los confirma cada local.

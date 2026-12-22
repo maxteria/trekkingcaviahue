@@ -46,7 +46,7 @@ Cada componente incluye su propio script, sin librerías.
 
 - **No inventar datos ni opiniones.** Distancias, alturas, horarios y precios los confirma Josefina. `dataReviewed: false` indica que la ficha todavía no fue validada.
 - **Las opiniones son textuales:** no se corrigen ni se traducen. Las estrellas de TripAdvisor no se marcan como dato estructurado.
-- **La primera persona de Josefina es suya:** no se le agregan frases que no dijo.
+- **El sitio habla como Josefina, en primera persona** («mandame», «seguime»), no como empresa. Las frases nuevas las lee ella antes de quedar como definitivas, y no se le atribuyen datos ni anécdotas que no contó. En los mensajes de WhatsApp habla el visitante.
 
 ## Buscadores
 

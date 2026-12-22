@@ -1,4 +1,5 @@
 // Page guests open after the trip, usually by scanning the QR code: /gracias/
+// Josefina speaks in the first person here; WhatsApp messages are written by the guest.
 // How to add a shop or a review link: docs/pagina-gracias.md
 import type { ImageMetadata } from 'astro';
 import valkiriasLogo from '../assets/partners/valkirias.png';
@@ -37,8 +38,8 @@ export const PARTNERS: Partner[] = [
     logo: valkiriasLogo,
     discount: { es: '10% de descuento', en: '10% off' },
     description: {
-      es: 'Hamburguesería en Caviahue, cofundada por Josefina y Maxi.',
-      en: 'Burger joint in Caviahue, co-founded by Josefina and Maxi.',
+      es: 'La hamburguesería que fundé con Maxi en Caviahue.',
+      en: 'The burger joint I founded with Maxi in Caviahue.',
     },
     link: {
       url: 'https://menu.fu.do/lasvalkirias/qr-menu',
@@ -51,15 +52,23 @@ export const THANKS = {
   es: {
     meta: {
       title: 'Gracias por venir',
-      description: 'Dejá tu opinión sobre la excursión y mirá los descuentos en locales amigos de Caviahue.',
+      description: 'Dejame tu opinión sobre la excursión, mandame tus fotos y mirá los descuentos en locales amigos de Caviahue.',
     },
     title: '¿Cómo estuvo la excursión?',
-    lead: 'Gracias por caminar con Trekking Caviahue.',
+    lead: 'Gracias por caminar conmigo.',
     reviews: {
-      title: 'Dejá tu opinión',
-      body: 'Contá cómo la pasaste, con tus palabras. Ayuda a otras personas a elegir su salida.',
+      title: 'Dejame tu opinión',
+      body: 'Contá cómo la pasaste, con tus palabras. A mí me ayuda mucho, y a otras personas a elegir su salida.',
       cta: (name: string) => `Opinar en ${name}`,
-      instagram: `Seguinos en Instagram: @${SITE.instagram}`,
+      instagram: `Seguime en Instagram: @${SITE.instagram}`,
+      improve: '¿Algo para mejorar? Contame',
+      improveMessage: 'Hola Jose! Hice una excursión con vos y quería contarte algo para mejorar: ',
+    },
+    photos: {
+      title: 'Mandame tus fotos',
+      body: 'Si sacaste fotos, me gustaría verlas. El mensaje incluye tu permiso para publicarlas en mis redes y en este sitio. Si no querés, borrá esa parte.',
+      cta: 'Mandar fotos por WhatsApp',
+      message: 'Hola Jose! Te mando mis fotos de la excursión. Podés compartirlas en tus redes y en el sitio.',
     },
     partners: {
       title: 'Descuentos en locales amigos',
@@ -74,15 +83,23 @@ export const THANKS = {
   en: {
     meta: {
       title: 'Thank you for coming',
-      description: 'Leave a review of your trip and see the discounts at partner shops in Caviahue.',
+      description: 'Leave me a review of your trip, send me your photos and see the discounts at partner shops in Caviahue.',
     },
     title: 'How was your trip?',
-    lead: 'Thank you for hiking with Trekking Caviahue.',
+    lead: 'Thank you for hiking with me.',
     reviews: {
-      title: 'Leave a review',
-      body: 'Tell us how it went, in your own words. It helps other people choose their trip.',
-      cta: (name: string) => `Review us on ${name}`,
-      instagram: `Follow us on Instagram: @${SITE.instagram}`,
+      title: 'Leave me a review',
+      body: 'Say how it went, in your own words. It helps me a lot, and it helps other people choose their trip.',
+      cta: (name: string) => `Review on ${name}`,
+      instagram: `Follow me on Instagram: @${SITE.instagram}`,
+      improve: 'Anything I could do better? Tell me',
+      improveMessage: 'Hi Jose! I joined one of your trips and wanted to tell you something you could improve: ',
+    },
+    photos: {
+      title: 'Send me your photos',
+      body: 'If you took photos, I would like to see them. The message includes your permission to post them on my social media and on this site. If you would rather not, delete that part.',
+      cta: 'Send photos on WhatsApp',
+      message: 'Hi Jose! Here are my photos of the trip. You can share them on your social media and on the site.',
     },
     partners: {
       title: 'Discounts at partner shops',

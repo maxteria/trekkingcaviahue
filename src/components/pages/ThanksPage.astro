@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Eyebrow from '../Eyebrow.astro';
 import QrCode from '../QrCode.astro';
-import { ROUTES, SITE } from '../../data/site';
+import { ROUTES, SITE, whatsappLink } from '../../data/site';
 import { PARTNERS, REVIEW_LINKS, THANKS } from '../../data/thanks';
 import type { Locale } from '../../data/ui';
 
@@ -38,8 +38,22 @@ const pageUrl = new URL(ROUTES.thanks[locale], SITE.url).href;
           ))
         }
       </div>
-      <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" class="mt-5 inline-block text-sm font-semibold text-ink-800 underline underline-offset-4">
-        {copy.reviews.instagram}
+      <div class="mt-5 flex flex-col items-start gap-3 text-sm font-semibold text-ink-800 underline underline-offset-4">
+        <a href={whatsappLink(copy.reviews.improveMessage)} target="_blank" rel="noopener noreferrer">{copy.reviews.improve}</a>
+        <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer">{copy.reviews.instagram}</a>
+      </div>
+    </section>
+
+    <section class="mt-14">
+      <h2 class="font-display text-2xl tracking-tight text-ink-900 sm:text-3xl">{copy.photos.title}</h2>
+      <p class="mt-3 leading-relaxed text-ink-700">{copy.photos.body}</p>
+      <a
+        href={whatsappLink(copy.photos.message)}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-5 flex items-center justify-between gap-4 rounded-full border border-cream-400 bg-surface px-6 py-4 font-semibold text-ink-900 transition hover:bg-cream-100"
+      >
+        {copy.photos.cta} <span aria-hidden="true">↗</span>
       </a>
     </section>
 
