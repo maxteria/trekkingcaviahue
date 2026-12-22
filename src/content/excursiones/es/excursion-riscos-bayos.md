@@ -1,7 +1,7 @@
 ---
 title: "Excursión a los Riscos Bayos"
 locale: es
-summary: "Trekking entre formaciones volcánicas prehistóricas únicas en el mundo, con una merienda mágica al final del camino."
+summary: "Una caminata fácil de 10 km entre paredes, arcos y cuevas de ceniza volcánica hecha roca. Al llegar, compartimos una merienda."
 season:
   - verano
 difficulty: baja
@@ -46,11 +46,38 @@ story:
   place:
     title: "Una excursión heredada"
     text: "Los dueños del campo hacían esta caminata y la terminaban con una comida grande, para los turistas y para los que vivimos en Caviahue. Cuando dejaron de hacerla, la dueña me invitó a seguirla yo. Se lo agradezco siempre."
+  moments:
+    - title: "Los arcos"
+      text: "El viento y la lluvia fueron abriendo la roca. Algunos huecos son tan grandes que entra una persona parada."
+      image: ../../../assets/uploads/2021/11/riscos-bayos-07.jpg
+      alt: "Dos personas paradas bajo un arco natural de los Riscos Bayos mientras otra les saca una foto"
+    - title: "Las ventanas de piedra"
+      text: "Desde adentro de la roca, el paisaje queda enmarcado. Es uno de los mejores lugares para sacar fotos."
+      image: ../../../assets/uploads/2021/11/riscos-bayos-04.jpg
+      alt: "Vista de los Riscos Bayos desde el interior de una abertura en la roca"
+  idealFor:
+    - "Querés una caminata fácil, sin subir un cerro."
+    - "Te gusta sacar fotos y mirar el paisaje con tiempo."
+    - "Buscás un lugar tranquilo y silencioso."
+  notFor:
+    - "10 km te resultan mucho para caminar."
+    - "Venís en invierno: esta salida es solo de verano."
+  alternative: puente-de-piedra
 dataReviewed: false
 ---
 
-Los Riscos Bayos son formaciones de ceniza volcánica de millones de años. El viento y la lluvia las han esculpido en cuevas, pilares y relieves que no se parecen a nada.
+Vamos a caminar entre los Riscos Bayos, unas formaciones de ceniza volcánica muy distintas al resto de Caviahue. Son rocas claras y altas, con cuevas, pilares y arcos que fueron tallando el viento y la lluvia.
 
-El trekking es de unos 10 km entre ida y vuelta, con dificultad fácil. Caminamos sin apuro, interpretando el paisaje y disfrutando del silencio.
+## La caminata
 
-El lugar vibra con una energía especial: conecta con la tranquilidad, la calma y los estados meditativos. Por eso cerramos la salida compartiendo una merienda en el destino.
+Son unos 10 km entre ida y vuelta y la salida dura unas 4 horas. Es fácil: no hace falta experiencia, solo tener ganas de caminar un rato largo.
+
+Vamos por terreno abierto, entre coirones, hasta llegar a las rocas. Ahí bajamos el ritmo: recorremos las formaciones, te cuento cómo se formaron y hay tiempo para sacar fotos o quedarse un rato en silencio.
+
+## La merienda
+
+En el destino compartimos algo para merendar juntos, con los riscos alrededor. La merienda está incluida: vos traé agua.
+
+## Para tener en cuenta
+
+Hay muy poca sombra, así que no te olvides la gorra y el protector solar. También conviene una campera liviana por el viento.
