@@ -56,6 +56,7 @@ export const THANKS = {
     },
     title: '¿Cómo estuvo la excursión?',
     lead: 'Gracias por caminar conmigo.',
+    portraitAlt: 'Josefina sonriendo a cámara, con una botella de agua en la mano, frente a unas formaciones de piedra clara',
     reviews: {
       title: 'Dejame tu opinión',
       body: 'Contá cómo la pasaste, con tus palabras. A mí me ayuda mucho, y a otras personas a elegir su salida.',
@@ -87,6 +88,7 @@ export const THANKS = {
     },
     title: 'How was your trip?',
     lead: 'Thank you for hiking with me.',
+    portraitAlt: 'Josefina smiling at the camera, holding a water bottle, in front of pale rock formations',
     reviews: {
       title: 'Leave me a review',
       body: 'Say how it went, in your own words. It helps me a lot, and it helps other people choose their trip.',
