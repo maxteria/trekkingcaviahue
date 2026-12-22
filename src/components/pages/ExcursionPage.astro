@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import DifficultyMeter from '../DifficultyMeter.astro';
 import Gallery from '../Gallery.astro';
+import GeoNote from '../GeoNote.astro';
 import SeasonChip from '../SeasonChip.astro';
 import WhatsAppCta from '../WhatsAppCta.astro';
 import { getExcursions, seasonKey, slugOf, type Excursion } from '../../data/excursions';
@@ -160,6 +161,8 @@ const accordions = [
       <div class="prose-trek mt-6">
         <Content />
       </div>
+
+      <GeoNote slug={slugOf(excursion)} locale={locale} />
 
       {
         story && story.day.length > 0 && (

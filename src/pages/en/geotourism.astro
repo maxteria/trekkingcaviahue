@@ -1,0 +1,32 @@
+---
+import { getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GeotourismPage from '../../components/pages/GeotourismPage.astro';
+import { GEOTOURISM, GEOTOURISM_HERO } from '../../data/geotourism';
+import { breadcrumbJsonLd } from '../../data/seo';
+import { ROUTES, SITE } from '../../data/site';
+
+const locale = 'en' as const;
+const { meta } = GEOTOURISM[locale];
+const share = await getImage({ src: GEOTOURISM_HERO, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: SITE.name, path: ROUTES.home.en },
+    { name: 'Geotourism', path: ROUTES.geotourism.en },
+  ]),
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${meta.title} · ${SITE.name}`}
+  description={meta.description}
+  path={ROUTES.geotourism.en}
+  alternatePath={ROUTES.geotourism.es}
+  image={share.src}
+  imageAlt={GEOTOURISM[locale].heroAlt}
+  jsonLd={jsonLd}
+>
+  <GeotourismPage locale={locale} />
+</BaseLayout>

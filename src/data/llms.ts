@@ -5,6 +5,7 @@ import { CAVIAHUE } from './caviahue';
 import { COPAHUE } from './copahue';
 import { getExcursions, seasonKey, slugOf, type Excursion } from './excursions';
 import { TRIPADVISOR } from './reviews';
+import { GEOTOURISM } from './geotourism';
 import { ROUTES, SITE } from './site';
 import { t, type Locale } from './ui';
 
@@ -67,6 +68,7 @@ ${sections.join('\n\n')}
 - [${ui.meta.about.title}](${abs(ROUTES.about.es)}): ${ui.meta.about.description}
 - [Qué hacer en Caviahue](${abs(ROUTES.caviahue.es)}): ${CAVIAHUE.es.meta.description}
 - [${COPAHUE.es.title}](${abs(ROUTES.copahue.es)}): ${COPAHUE.es.meta.description}
+- [${GEOTOURISM.es.title}](${abs(ROUTES.geotourism.es)}): ${GEOTOURISM.es.meta.description}
 - [Catálogo completo](${abs(ROUTES.excursions.es)}): ${ui.meta.catalog.description}
 
 ## English

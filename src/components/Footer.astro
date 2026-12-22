@@ -1,4 +1,5 @@
 ---
+import { GEOTOURISM } from '../data/geotourism';
 import { ROUTES, SITE, whatsappLink } from '../data/site';
 import { t, type Locale } from '../data/ui';
 
@@ -66,6 +67,9 @@ const waHref = whatsappLink(
         </li>
         <li>
           <a href={ROUTES.copahue[locale]} class="text-ink-800 transition-colors hover:text-brand-600">Copahue</a>
+        </li>
+        <li>
+          <a href={ROUTES.geotourism[locale]} class="text-ink-800 transition-colors hover:text-brand-600">{GEOTOURISM[locale].note.label}</a>
         </li>
         <li>
           <a href={ROUTES.about[locale]} class="text-ink-800 transition-colors hover:text-brand-600">{ui.nav.about}</a>

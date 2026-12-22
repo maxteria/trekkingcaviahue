@@ -1,0 +1,28 @@
+---
+// "Geoturismo" block on the excursion pages. Shows nothing if the excursion is not on that page.
+import { GEOTOURISM, geoPlaceFor } from '../data/geotourism';
+import { ROUTES } from '../data/site';
+import type { Locale } from '../data/ui';
+
+interface Props {
+  slug: string;
+  locale: Locale;
+}
+
+const { slug, locale } = Astro.props;
+const place = geoPlaceFor(slug, locale);
+const { note } = GEOTOURISM[locale];
+---
+
+{
+  place && (
+    <aside class="mt-12 rounded-card border border-cream-300 p-6">
+      <p class="text-sm font-semibold text-ink-500">{note.label}</p>
+      <h2 class="mt-1 font-display text-xl text-ink-900">{place.title}</h2>
+      <p class="mt-2 leading-relaxed text-ink-700">{place.text}</p>
+      <a href={ROUTES.geotourism[locale]} class="mt-4 inline-block text-sm font-semibold text-brand-600 hover:underline">
+        {note.link} <span aria-hidden="true">→</span>
+      </a>
+    </aside>
+  )
+}
