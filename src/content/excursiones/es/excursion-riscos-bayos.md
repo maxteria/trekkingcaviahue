@@ -41,6 +41,11 @@ gallery:
 seo:
   title: "Riscos Bayos, Caviahue: excursión guiada"
   description: "Trekking guiado por los Riscos Bayos, formaciones volcánicas prehistóricas de Caviahue. 10 km de dificultad fácil con merienda incluida."
+story:
+  note: "Es un lugar con mucha energía. Es difícil de explicar: hay que visitarlo para sentirlo."
+  place:
+    title: "Una excursión heredada"
+    text: "Los dueños del campo hacían esta caminata y la terminaban con una comida grande, para los turistas y para los que vivimos en Caviahue. Cuando dejaron de hacerla, la dueña me invitó a seguirla yo. Se lo agradezco siempre."
 dataReviewed: false
 ---
 

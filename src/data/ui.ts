@@ -100,7 +100,7 @@ const es = {
     waMessage: (title: string) => `Hola Josefina! Me interesa la excursión "${title}". ¿Me contás disponibilidad y precio?`,
     notFound: 'No encontramos esa excursión.',
     story: {
-      noteBy: 'Josefina, tu guía',
+      noteBy: 'Josefina',
       day: 'Cómo es el día',
       moments: 'Momentos que no se olvidan',
       place: 'Del lugar',
@@ -279,7 +279,7 @@ const en: Dict = {
     waMessage: (title: string) => `Hi Josefina! I'm interested in the "${title}" excursion. Could you tell me availability and price?`,
     notFound: 'We could not find that excursion.',
     story: {
-      noteBy: 'Josefina, your guide',
+      noteBy: 'Josefina',
       day: 'How the day goes',
       moments: 'Moments that stay with you',
       place: 'About the place',

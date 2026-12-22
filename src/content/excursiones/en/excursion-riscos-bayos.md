@@ -41,6 +41,11 @@ gallery:
 seo:
   title: "Riscos Bayos excursion in Caviahue"
   description: "Guided trek through Riscos Bayos, the prehistoric volcanic formations of Caviahue. 10 km, easy difficulty, picnic included."
+story:
+  note: "It is a place with a lot of energy. It is hard to explain: you have to visit it to feel it."
+  place:
+    title: "A trip that was handed down to me"
+    text: "The owners of the land used to lead this walk and end it with a big meal, for visitors and for those of us who live in Caviahue. When they stopped, the owner invited me to carry it on. I am always grateful to her."
 dataReviewed: false
 ---
 
