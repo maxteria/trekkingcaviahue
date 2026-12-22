@@ -10,7 +10,8 @@ type Localized = Record<Locale, string>;
 
 /** Places where guests can leave a review. */
 export const REVIEW_LINKS: { name: string; url: string }[] = [
-  // Google goes first once the business profile link is available ("Pedir opiniones").
+  // From the Google business profile, "Pedir opiniones".
+  { name: 'Google', url: 'https://g.page/r/CfF2gkrOLz9TEBM/review' },
   { name: 'TripAdvisor', url: TRIPADVISOR.url },
 ];
 

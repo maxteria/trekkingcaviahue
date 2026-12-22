@@ -9,7 +9,7 @@ Es la página que Josefina muestra al terminar una excursión: [`/gracias/`](htt
 Todo está en `src/data/thanks.ts`:
 
 - **Un local nuevo:** sumar un elemento a `PARTNERS`, con nombre, descuento y descripción en ambos idiomas. `logo`, `conditions` (condiciones) y `link` (enlace con su texto, por ejemplo al menú) son opcionales. Los logos van en `src/assets/partners/`.
-- **Otro sitio de opiniones:** sumarlo a `REVIEW_LINKS`. Falta el de Google, que se obtiene en el perfil del negocio con «Pedir opiniones».
+- **Otro sitio de opiniones:** sumarlo a `REVIEW_LINKS`. El de Google sale del perfil del negocio, en «Pedir opiniones».
 
 El QR (`src/components/QrCode.astro`) se dibuja al compilar. **Si se imprime, la dirección `/gracias/` ya no se puede cambiar** sin dejar una redirección en `public/_redirects`.
 
