@@ -48,7 +48,7 @@ story:
     text: "Los dueños del campo hacían esta caminata y la terminaban con una comida grande, para los turistas y para los que vivimos en Caviahue. Cuando dejaron de hacerla, la dueña me invitó a seguirla yo. Se lo agradezco siempre."
   moments:
     - title: "Los arcos"
-      text: "El viento y la lluvia fueron abriendo la roca. Algunos huecos son tan grandes que entra una persona parada."
+      text: "Algunos huecos de la roca son tan grandes que entra una persona parada."
       image: ../../../assets/uploads/2021/11/riscos-bayos-07.jpg
       alt: "Dos personas paradas bajo un arco natural de los Riscos Bayos mientras otra les saca una foto"
     - title: "Las ventanas de piedra"
@@ -66,7 +66,7 @@ story:
 dataReviewed: false
 ---
 
-Vamos a caminar entre los Riscos Bayos, unas formaciones de ceniza volcánica muy distintas al resto de Caviahue. Son rocas claras y altas, con cuevas, pilares y arcos que fueron tallando el viento y la lluvia.
+Vamos a caminar entre los Riscos Bayos, unas formaciones de ceniza volcánica muy distintas al resto de Caviahue. Son rocas claras y altas, con cuevas, pilares y arcos.
 
 ## La caminata
 

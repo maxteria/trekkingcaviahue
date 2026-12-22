@@ -48,7 +48,7 @@ story:
     text: "The owners of the land used to lead this walk and end it with a big meal, for visitors and for those of us who live in Caviahue. When they stopped, the owner invited me to carry it on. I am always grateful to her."
   moments:
     - title: "The arches"
-      text: "Wind and rain have slowly opened up the rock. Some of the gaps are big enough for a person to stand in."
+      text: "Some of the gaps in the rock are big enough for a person to stand in."
       image: ../../../assets/uploads/2021/11/riscos-bayos-07.jpg
       alt: "Two people standing under a natural arch at Riscos Bayos while another takes their photo"
     - title: "The stone windows"
@@ -66,7 +66,7 @@ story:
 dataReviewed: false
 ---
 
-We walk among the Riscos Bayos, volcanic ash formations that look nothing like the rest of Caviahue. They are tall, pale rocks with caves, pillars and arches carved by wind and rain.
+We walk among the Riscos Bayos, volcanic ash formations that look nothing like the rest of Caviahue. They are tall, pale rocks with caves, pillars and arches.
 
 ## The walk
 

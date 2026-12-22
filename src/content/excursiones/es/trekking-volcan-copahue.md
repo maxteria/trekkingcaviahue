@@ -1,7 +1,7 @@
 ---
 title: "Trekking al cráter del Volcán Copahue"
 locale: es
-summary: "Subimos caminando hasta el cráter activo del Volcán Copahue, a 2.850 msnm. Es exigente, va de menor a mayor y arriba tiene su recompensa."
+summary: "La excursión más emblemática de Caviahue: subimos caminando hasta el borde del cráter activo del Volcán Copahue, a 2.850 msnm, entre ceniza, azufre y vapor."
 season:
   - verano
 difficulty: alta
@@ -56,7 +56,7 @@ story:
     - title: "Los últimos 400 metros"
       text: "Es el tramo más duro: 200 metros de desnivel sobre ceniza suelta, como si caminaras en un médano. No es imposible: somos un equipo y nos ayudamos a llegar."
     - title: "En el cráter"
-      text: "Descansamos, almorzamos y compartimos unos mates, con tiempo para mirar todo."
+      text: "Descansamos, almorzamos y compartimos unos mates, con tiempo para mirar todo. También está el hito que marca la frontera con Chile."
     - title: "La bajada"
       text: "Volvemos caminando hasta Las Mellizas, así que hay que guardar energía. Al llegar hay una sorpresa."
   moments:
@@ -79,18 +79,14 @@ story:
 dataReviewed: false
 ---
 
-El ascenso al cráter activo del Volcán Copahue es la excursión más emblemática de Caviahue: se camina hasta el borde del cráter, a 2.850 msnm, sobre un paisaje de ceniza volcánica, azufre y vapor.
-
 ## Dos formas de subir
 
 - **Opción clásica:** salida desde la laguna Las Mellizas (1.950 msnm), 11 km ida y vuelta y casi 800 metros de desnivel.
-- **Opción 4x4 + trekking:** el vehículo nos deja a 2.300 msnm y el desafío arranca en el sendero «El Caracol».
+- **Opción 4x4 + trekking:** el vehículo nos deja a 2.300 msnm y empezamos a caminar en el sendero «El Caracol». Te ahorrás la primera etapa, pero las dos más exigentes se hacen igual.
 
 ## Horario y traslado
 
 Salimos a las 07:00 y regresamos cerca de las 14:00. Paso a buscarte por tu hospedaje en Caviahue o Copahue.
-
-El terreno combina senderos de ceniza, pendientes sostenidas y una trepada final sobre acarreo volcánico. Es exigente, pero cada metro tiene recompensa: el cráter activo, el hito fronterizo con Chile y una vista que no se olvida.
 
 Pueden sumarse a partir de los 12 años, siempre con buena condición física y costumbre de caminar largo.
 

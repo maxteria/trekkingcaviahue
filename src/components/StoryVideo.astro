@@ -1,0 +1,20 @@
+---
+// Vertical video of Josefina telling the excursion. The page only shows it if the entry has `story.video`.
+interface Props {
+  youtube: string;
+  title: string;
+}
+
+const { youtube, title } = Astro.props;
+---
+
+<div class="mb-8 aspect-[9/16] w-full max-w-[20rem] overflow-hidden rounded-card bg-cream-200">
+  <iframe
+    src={`https://www.youtube-nocookie.com/embed/${youtube}?playsinline=1&rel=0`}
+    title={title}
+    loading="lazy"
+    allow="encrypted-media; picture-in-picture; fullscreen"
+    allowfullscreen
+    referrerpolicy="strict-origin-when-cross-origin"
+    class="h-full w-full border-0"></iframe>
+</div>

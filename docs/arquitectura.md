@@ -25,7 +25,7 @@ Es un sitio estático: Astro genera todas las páginas al compilar y Cloudflare 
 - `about.ts`, `caviahue.ts`, `copahue.ts`: textos de esas páginas.
 - `thanks.ts`: opiniones y descuentos de la [página «Gracias»](pagina-gracias.md).
 - `geotourism.ts`: textos y fuentes de la [página de geoturismo](geoturismo.md).
-- `excursions.ts`: consultas sobre las fichas.
+- `excursions.ts`: consultas sobre las [fichas](fichas.md).
 - `reviews.ts`: opiniones de TripAdvisor.
 - `seo.ts`: datos estructurados para buscadores (JSON-LD).
 - `llms.ts`: contenido de `/llms.txt` y `/llms-full.txt`, armado con las mismas fuentes que las páginas.

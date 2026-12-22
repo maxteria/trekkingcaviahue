@@ -29,3 +29,15 @@ export type SeasonKey = 'verano' | 'invierno' | 'todo';
 export function seasonKey(seasons: readonly ('verano' | 'invierno')[]): SeasonKey {
   return seasons.length > 1 ? 'todo' : seasons[0];
 }
+
+const DIFFICULTY_LEVEL = { baja: 0, media: 1, alta: 2 } as const;
+
+/** Three suggestions: same season first, then the closest difficulty, then the catalog order. */
+export function relatedTo(excursion: Excursion, others: Excursion[]): Excursion[] {
+  const distance = (entry: Excursion) => {
+    const sharesSeason = entry.data.season.some((season) => excursion.data.season.includes(season));
+    const difficultyGap = Math.abs(DIFFICULTY_LEVEL[entry.data.difficulty] - DIFFICULTY_LEVEL[excursion.data.difficulty]);
+    return (sharesSeason ? 0 : 10) + difficultyGap;
+  };
+  return [...others].sort((a, b) => distance(a) - distance(b)).slice(0, 3);
+}

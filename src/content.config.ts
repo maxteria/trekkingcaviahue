@@ -32,6 +32,7 @@ const excursiones = defineCollection({
       story: z
         .object({
           note: z.string().optional(),
+          video: z.object({ youtube: z.string(), title: z.string() }).optional(),
           day: z
             .array(z.object({ time: z.string().optional(), title: z.string(), text: z.string() }))
             .default([]),

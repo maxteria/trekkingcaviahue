@@ -1,7 +1,7 @@
 ---
 title: "Copahue Volcano crater trek"
 locale: en
-summary: "We walk up to the active crater of Copahue Volcano, at 2,850 m above sea level. It is demanding, it builds up gradually, and the top is worth it."
+summary: "Caviahue's signature excursion: we walk up to the rim of the active crater of Copahue Volcano, at 2,850 m, among ash, sulphur and steam."
 season:
   - verano
 difficulty: alta
@@ -56,7 +56,7 @@ story:
     - title: "The last 400 metres"
       text: "The hardest stretch: 200 metres of elevation gain on loose ash, like walking on a sand dune. It is not impossible: we are a team and we help each other get there."
     - title: "At the crater"
-      text: "We rest, have lunch and share some mate, with time to take it all in."
+      text: "We rest, have lunch and share some mate, with time to take it all in. The marker on the border with Chile is there too."
     - title: "The way down"
       text: "We walk back to Las Mellizas, so save some energy. There is a surprise when we arrive."
   moments:
@@ -79,18 +79,14 @@ story:
 dataReviewed: false
 ---
 
-The climb to the active crater of Copahue Volcano is Caviahue's signature excursion: you walk to the rim of the crater at 2,850 m, across a landscape of volcanic ash, sulphur and steam.
-
 ## Two ways up
 
 - **Classic option:** start at Las Mellizas lagoon (1,950 m), 11 km round trip and almost 800 metres of elevation gain.
-- **4x4 + trekking option:** the vehicle drops us at 2,300 m and the challenge begins on the "El Caracol" trail.
+- **4x4 + trekking option:** the vehicle drops us at 2,300 m and we start walking on the "El Caracol" trail. You skip the first stage, but the two hardest ones are the same.
 
 ## Times and pick-up
 
 We leave at 07:00 and are back around 14:00. I pick you up at your accommodation in Caviahue or Copahue.
-
-The terrain combines ash trails, sustained slopes and a final scramble over volcanic scree. It is demanding, but every metre pays off: the active crater, the border marker with Chile and a view you will not forget.
 
 Suitable from age 12, always with good fitness and some experience of long walks.
 
