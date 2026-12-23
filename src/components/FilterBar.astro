@@ -200,6 +200,9 @@ const durationCard =
 </style>
 
 <script>
+  import { matchesSearch } from '../data/search';
+  import { whatsappLink } from '../data/site';
+
   const root = document.querySelector<HTMLElement>('[data-catalog]');
 
   if (root) {
@@ -208,6 +211,11 @@ const durationCard =
     const toggles = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter-group]'));
     const counts = Array.from(root.querySelectorAll<HTMLElement>('[data-catalog-count]'));
     const resets = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-catalog-reset], [data-catalog-reset-all]'));
+    const search = root.querySelector<HTMLFormElement>('[data-catalog-search]');
+    const searchInput = search?.querySelector('input');
+    const emptyText = root.querySelector<HTMLElement>('[data-catalog-empty-text]');
+    const askLink = root.querySelector<HTMLAnchorElement>('[data-catalog-ask]');
+    const withQuery = (template = '') => template.replace('{q}', () => query);
     const emptyEl = root.querySelector<HTMLElement>('[data-catalog-empty]');
     const sheet = root.querySelector<HTMLDialogElement>('[data-filters-sheet]');
     const badge = root.querySelector<HTMLElement>('[data-filters-badge]');
@@ -217,11 +225,14 @@ const durationCard =
     const showLabel = (n: number) => (n === 1 ? root.dataset.showOne : root.dataset.showMany)?.replace('{n}', String(n)) ?? String(n);
 
     let season = '';
+    let query = '';
     const active: Record<'difficulty' | 'duration', Set<string>> = { difficulty: new Set(), duration: new Set() };
     type Group = keyof typeof active;
 
     const params = new URLSearchParams(window.location.search);
     season = ['verano', 'invierno'].includes(params.get('temporada') ?? '') ? (params.get('temporada') as string) : '';
+    query = params.get('q')?.trim() ?? '';
+    if (searchInput) searchInput.value = query;
     const read = (param: string, group: Group, allowed: string[]) => {
       for (const value of (params.get(param) ?? '').split(',')) if (allowed.includes(value)) active[group].add(value);
     };
@@ -231,6 +242,7 @@ const durationCard =
     const syncUrl = () => {
       const url = new URL(window.location.href);
       const set = (param: string, value: string) => (value ? url.searchParams.set(param, value) : url.searchParams.delete(param));
+      set('q', query);
       set('temporada', season);
       set('dificultad', Array.from(active.difficulty).join(','));
       set('duracion', Array.from(active.duration).join(','));
@@ -238,6 +250,7 @@ const durationCard =
     };
 
     const matches = (card: HTMLElement) => {
+      if (query && !matchesSearch(card.dataset.search ?? '', query)) return false;
       if (season && !(card.dataset.season ?? '').split(' ').includes(season)) return false;
       if (active.difficulty.size && !active.difficulty.has(card.dataset.difficulty ?? '')) return false;
       if (active.duration.size && !active.duration.has(card.dataset.duration ?? '')) return false;
@@ -261,6 +274,11 @@ const durationCard =
       for (const el of counts) el.textContent = label(visible);
       if (showEl) showEl.textContent = showLabel(visible);
       if (emptyEl) emptyEl.hidden = visible !== 0;
+      if (emptyText) emptyText.textContent = query ? withQuery(root.dataset.searchEmpty) : (root.dataset.empty ?? '');
+      if (askLink) {
+        askLink.hidden = !query;
+        askLink.href = whatsappLink(withQuery(root.dataset.searchMessage));
+      }
 
       const sheetCount = active.difficulty.size + active.duration.size;
       if (badge) {
@@ -268,10 +286,20 @@ const durationCard =
         badge.classList.toggle('hidden', sheetCount === 0);
         badge.classList.toggle('inline-flex', sheetCount > 0);
       }
-      const anyActive = Boolean(season) || sheetCount > 0;
+      const anyActive = Boolean(query) || Boolean(season) || sheetCount > 0;
       for (const reset of resets) if (reset.hasAttribute('data-catalog-reset')) reset.hidden = !anyActive;
       syncUrl();
     };
+
+    searchInput?.addEventListener('input', () => {
+      query = searchInput.value.trim();
+      apply();
+    });
+    // Results are already on screen: Enter only closes the phone keyboard.
+    search?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      searchInput?.blur();
+    });
 
     for (const button of seasonButtons) {
       button.addEventListener('click', () => {
@@ -292,7 +320,11 @@ const durationCard =
 
     for (const reset of resets) {
       reset.addEventListener('click', () => {
-        if (reset.hasAttribute('data-catalog-reset')) season = '';
+        if (reset.hasAttribute('data-catalog-reset')) {
+          season = '';
+          query = '';
+          if (searchInput) searchInput.value = '';
+        }
         active.difficulty.clear();
         active.duration.clear();
         apply();

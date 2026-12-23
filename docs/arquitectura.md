@@ -26,6 +26,8 @@ Es un sitio estático: Astro genera todas las páginas al compilar y Cloudflare 
 - `thanks.ts`: opiniones y descuentos de la [página «Gracias»](pagina-gracias.md).
 - `geotourism.ts`: textos y fuentes de la [página de geoturismo](geoturismo.md), que hoy está fuera de producción.
 - `excursions.ts`: consultas sobre las [fichas](fichas.md).
+- `search-text.ts`: qué texto de cada excursión mira el buscador. Las palabras parecidas («nieve», «chicos») se agregan en `SYNONYMS`.
+- `search.ts`: cómo se compara con lo que escribe la persona. Viaja al navegador, por eso no importa nada.
 - `reviews.ts`: opiniones de TripAdvisor.
 - `seo.ts`: datos estructurados para buscadores (JSON-LD).
 - `llms.ts`: contenido de `/llms.txt` y `/llms-full.txt`, armado con las mismas fuentes que las páginas.
@@ -41,6 +43,7 @@ Cada componente incluye su propio script, sin librerías.
 | Volver arriba | `BackToTop.astro` | Aparece después de bajar más de una pantalla. En las fichas, en celular, se ubica sobre la barra «Consultar fecha» |
 | Armá tu consulta | `InquiryForm.astro` e `InquirySheet.astro` | Arma el mensaje de WhatsApp; no guarda ni envía datos a otro lado |
 | Filtros del catálogo | `FilterBar.astro` | Filtra en el navegador, sin recargar |
+| Buscador del catálogo | `CatalogSearch.astro` (campo), `FilterBar.astro` (resultado) y `src/data/search.ts` (comparación) | Se suma a los filtros. No distingue tildes ni mayúsculas. Si no encuentra nada, ofrece WhatsApp con lo que se escribió. La búsqueda queda en la dirección (`?q=volcan`) y se puede compartir |
 | Galería | `Gallery.astro` | Fotos ampliadas en las fichas |
 
 ## Reglas de contenido

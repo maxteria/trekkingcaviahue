@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import DifficultyMeter from './DifficultyMeter.astro';
 import SeasonChip from './SeasonChip.astro';
 import { durationBucket, seasonKey, type Excursion } from '../data/excursions';
+import { searchTextFor } from '../data/search-text';
 import { ROUTES } from '../data/site';
 import { t, type Locale } from '../data/ui';
 
@@ -29,6 +30,7 @@ const difficultyLabel = ui.difficulty[data.difficulty];
   data-season={data.season.join(' ')}
   data-difficulty={data.difficulty}
   data-duration={bucket}
+  data-search={searchTextFor(excursion, locale)}
 >
   <div class:list={['relative overflow-hidden bg-cream-200', compact ? 'aspect-[16/10]' : 'aspect-[4/3]']}>
     <Image
