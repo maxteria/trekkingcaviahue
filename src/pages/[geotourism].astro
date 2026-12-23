@@ -1,10 +1,13 @@
 ---
+// Dynamic route only so the page can be left out of the build: see docs/geoturismo.md
 import { getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GeotourismPage from '../components/pages/GeotourismPage.astro';
-import { GEOTOURISM, GEOTOURISM_HERO } from '../data/geotourism';
+import { GEOTOURISM, GEOTOURISM_HERO, GEOTOURISM_VISIBLE } from '../data/geotourism';
 import { breadcrumbJsonLd } from '../data/seo';
 import { ROUTES, SITE } from '../data/site';
+
+export const getStaticPaths = () => (GEOTOURISM_VISIBLE ? [{ params: { geotourism: 'geoturismo' } }] : []);
 
 const locale = 'es' as const;
 const { meta } = GEOTOURISM[locale];

@@ -1,6 +1,17 @@
 # Página de geoturismo
 
-[`/geoturismo/`](https://trekkingcaviahue.ar/geoturismo/) y `/en/geotourism/` cuentan cómo se formó Caviahue-Copahue y enlazan seis excursiones donde se ve. Se llega desde Caviahue, Copahue, el pie y las fichas; no está en el menú.
+> **Fuera de producción desde el 23 de diciembre de 2026**, mientras se revisan los textos. En desarrollo (`npm run dev`) se ve completa, con todos sus enlaces.
+
+## Publicarla o bajarla
+
+1. En `src/data/geotourism.ts`, `PUBLISHED`: `true` la publica, `false` la baja. De ahí dependen la página, los enlaces, el bloque de las fichas, el sitemap y `llms.txt`.
+2. En `public/_redirects`, las cuatro líneas de geoturismo: **se borran al publicarla**. Mientras está abajo mandan a Caviahue, con un 302 porque es temporal. Si quedan, la página publicada no se puede abrir.
+
+Las rutas son `src/pages/[geotourism].astro` y `src/pages/en/[geotourism].astro`: son dinámicas solo para poder dejarlas fuera de la compilación.
+
+## Qué es
+
+`/geoturismo/` y `/en/geotourism/` cuentan cómo se formó Caviahue-Copahue y enlazan seis excursiones donde se ve. Se llega desde Caviahue, Copahue, el pie y las fichas; no está en el menú.
 
 ## Dónde se cambia
 

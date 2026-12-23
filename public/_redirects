@@ -12,6 +12,12 @@
 /excursiones/las-maquina-en-invierno/  /excursiones/las-maquinas-en-invierno/  301
 /excursiones/las-maquina-en-invierno   /excursiones/las-maquinas-en-invierno/  301
 
+# Geotourism page, offline for now: remove these lines to publish it (docs/geoturismo.md)
+/geoturismo/        /caviahue/          302
+/geoturismo         /caviahue/          302
+/en/geotourism/     /en/caviahue/       302
+/en/geotourism      /en/caviahue/       302
+
 # WordPress archive pagination and feeds
 /excursiones/page/*     /excursiones/       301
 /excursiones/feed/      /excursiones/       301

@@ -11,7 +11,7 @@ Cada excursión tiene dos archivos con el mismo nombre: `src/content/excursiones
 5. Historia del lugar (`story.place`)
 6. Momentos con foto (`story.moments`)
 7. Para quién es y para quién no (`story.idealFor`, `story.notFor`, `story.alternative`)
-8. Bloque de [geoturismo](geoturismo.md), si la excursión está en esa página
+8. Bloque de [geoturismo](geoturismo.md), si la excursión está en esa página y la página está publicada
 9. Qué incluye, qué llevar, opiniones y galería
 
 Los bloques de `story` son opcionales: el que falta no se muestra. Riscos Bayos y el cráter del Copahue sirven de ejemplo.

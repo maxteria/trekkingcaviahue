@@ -24,7 +24,7 @@ Es un sitio estático: Astro genera todas las páginas al compilar y Cloudflare 
 - `ui.ts`: textos de la interfaz. El inglés tiene que tener las mismas claves que el español; si falta una, `npm run check` falla.
 - `about.ts`, `caviahue.ts`, `copahue.ts`: textos de esas páginas.
 - `thanks.ts`: opiniones y descuentos de la [página «Gracias»](pagina-gracias.md).
-- `geotourism.ts`: textos y fuentes de la [página de geoturismo](geoturismo.md).
+- `geotourism.ts`: textos y fuentes de la [página de geoturismo](geoturismo.md), que hoy está fuera de producción.
 - `excursions.ts`: consultas sobre las [fichas](fichas.md).
 - `reviews.ts`: opiniones de TripAdvisor.
 - `seo.ts`: datos estructurados para buscadores (JSON-LD).

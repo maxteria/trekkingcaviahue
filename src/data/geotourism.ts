@@ -5,6 +5,10 @@ import type { Locale } from './ui';
 
 import riscos from '../assets/uploads/2021/11/riscos-bayos-02.jpg';
 
+/** Is the page on the live site? While false, it only exists in development: see docs/geoturismo.md */
+const PUBLISHED = false;
+export const GEOTOURISM_VISIBLE = PUBLISHED || import.meta.env.DEV;
+
 export const GEOTOURISM_HERO: ImageMetadata = riscos;
 
 type Place = {
@@ -58,7 +62,7 @@ export const GEOTOURISM: Record<Locale, Copy> = {
     title: 'Geoturismo en Caviahue y Copahue',
     lead: 'Un volcán, mucho hielo y un río hicieron este lugar. Caminándolo se entiende mejor.',
     intro: [
-      'Hacer geoturismo es recorrer un lugar para entender cómo se formó. Mirás una roca o una cascada y sabés qué pasó ahí.',
+      'Hacer geoturismo es recorrer un lugar para interpretarlo, apreciarlo e intentar concluir cómo se formó. Mirás una roca o una cascada y podés acercarte a lo que pasó ahí.',
       'Esta zona es ideal para eso. En 2025 la provincia terminó un inventario de geositios, que son lugares con valor geológico, en el Alto Neuquén: de los 116 que relevó, 37 están en Caviahue-Copahue.',
     ],
     heroAlt: 'Caminante con mochila rosa conversando frente a las paredes de roca de los Riscos Bayos',
@@ -147,7 +151,7 @@ export const GEOTOURISM: Record<Locale, Copy> = {
     title: 'Geotourism in Caviahue and Copahue',
     lead: 'A volcano, a lot of ice and a river made this place. It makes more sense when you walk it.',
     intro: [
-      'Geotourism means exploring a place to understand how it was formed. You look at a rock or a waterfall and know what happened there.',
+      'Geotourism means exploring a place to interpret it, appreciate it and try to work out how it was formed. You look at a rock or a waterfall and get closer to what happened there.',
       'This area is ideal for it. In 2025 the province completed an inventory of geosites, places of geological value, in the Alto Neuquén region: of the 116 it recorded, 37 are in Caviahue-Copahue.',
     ],
     heroAlt: 'Hiker with a pink backpack talking in front of the rock walls of Riscos Bayos',
@@ -228,6 +232,6 @@ export const GEOTOURISM: Record<Locale, Copy> = {
   },
 };
 
-/** What an excursion shows about the landscape, if it is on the geotourism page. */
+/** What an excursion shows about the landscape, if it is on the geotourism page and the page is visible. */
 export const geoPlaceFor = (slug: string, locale: Locale) =>
-  GEOTOURISM[locale].places.items.find((place) => place.excursion === slug);
+  GEOTOURISM_VISIBLE ? GEOTOURISM[locale].places.items.find((place) => place.excursion === slug) : undefined;
