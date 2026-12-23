@@ -5,10 +5,11 @@ summary: "Una caminata fácil de 10 km entre paredes, arcos y cuevas de ceniza v
 season:
   - verano
 difficulty: baja
-durationHours: 4
+durationHours: 4.5
 distanceKm: 10
 includes:
   - "Guía de montaña habilitada"
+  - "Traslado desde Caviahue"
   - "Merienda en el destino"
 bring:
   - "Agua"
@@ -70,14 +71,18 @@ Vamos a caminar entre los Riscos Bayos, unas formaciones de ceniza volcánica mu
 
 ## La caminata
 
-Son unos 10 km entre ida y vuelta y la salida dura unas 4 horas. Es fácil: no hace falta experiencia, solo tener ganas de caminar un rato largo.
+Son unos 10 km entre ida y vuelta y la salida dura unas 4 horas y media, contando el viaje desde Caviahue. Es fácil: si estás saludable, podés hacerla.
 
 Vamos por terreno abierto, entre coirones, hasta llegar a las rocas. Ahí bajamos el ritmo: recorremos las formaciones, te cuento cómo se formaron y hay tiempo para sacar fotos o quedarse un rato en silencio.
 
 ## La merienda
 
-En el destino compartimos algo para merendar juntos, con los riscos alrededor. La merienda está incluida: vos traé agua.
+En el destino compartimos algo para merendar juntos, con los riscos alrededor. Está incluida y cambia según el día: puede haber café, té, mate, budín o bollería. Vos traé agua.
 
 ## Para tener en cuenta
 
 Hay muy poca sombra, así que no te olvides la gorra y el protector solar. También conviene una campera liviana por el viento.
+
+Los chicos pueden venir desde los 6 u 8 años, siempre que puedan hacer la caminata.
+
+El traslado está incluido. Si tenés cómo ir por tu cuenta, lo charlamos.

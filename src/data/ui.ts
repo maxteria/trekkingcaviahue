@@ -38,7 +38,7 @@ const es = {
     halfDesc: 'Hasta 5 h',
     full: 'Día completo',
     fullDesc: '6 h o más',
-    hours: (value: number) => `${value} h`,
+    hours: (value: number) => `${String(value).replace('.', ',')} h`,
   },
   home: {
     eyebrow: 'Trekking en Caviahue y Copahue',

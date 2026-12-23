@@ -5,10 +5,11 @@ summary: "An easy 10 km walk among walls, arches and caves of volcanic ash turne
 season:
   - verano
 difficulty: baja
-durationHours: 4
+durationHours: 4.5
 distanceKm: 10
 includes:
   - "Licensed mountain guide"
+  - "Transport from Caviahue"
   - "Picnic at the destination"
 bring:
   - "Water"
@@ -70,14 +71,18 @@ We walk among the Riscos Bayos, volcanic ash formations that look nothing like t
 
 ## The walk
 
-It is about 10 km there and back, and the trip takes around 4 hours. It is easy: you do not need experience, just the wish to go for a good long walk.
+It is about 10 km there and back, and the trip takes around four and a half hours, including the drive from Caviahue. It is easy: if you are in good health, you can do it.
 
 We cross open ground, among tufts of coirón grass, until we reach the rocks. There we slow down: we explore the formations, I tell you how they were formed, and there is time to take photos or sit quietly for a while.
 
 ## The picnic
 
-At the destination we share a picnic together, with the rocks all around us. The food is included: just bring water.
+At the destination we share a picnic together, with the rocks all around us. It is included and changes from day to day: there may be coffee, tea, mate, cake or pastries. Just bring water.
 
 ## Good to know
 
 There is very little shade, so do not forget your cap and sunscreen. A light jacket is also a good idea because of the wind.
+
+Children can come from around 6 to 8 years old, as long as they can manage the walk.
+
+Transport is included. If you have your own way of getting there, we can talk about it.
