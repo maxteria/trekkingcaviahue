@@ -1,20 +1,21 @@
 ---
 title: "Trekking al cráter del Volcán Copahue"
 locale: es
-summary: "La excursión más emblemática de Caviahue: subimos caminando hasta el borde del cráter activo del Volcán Copahue, a 2.850 msnm, entre ceniza, azufre y vapor."
+summary: "La excursión más emblemática de Caviahue: subimos caminando hasta el borde del cráter activo del Volcán Copahue, a 2.750 msnm, entre ceniza, azufre y vapor."
 season:
   - verano
 difficulty: alta
-durationHours: 7
-distanceKm: 11
+durationHours: 9
+distanceKm: 12
 elevationGainM: 800
-maxAltitudeM: 2850
+maxAltitudeM: 2750
 includes:
   - "Guía de montaña habilitada"
   - "Traslado desde tu hospedaje en Caviahue o Copahue"
 bring:
   - "2 litros de agua"
-  - "Sándwich, snacks y fruta"
+  - "Almuerzo liviano: un sándwich o una empanada"
+  - "Snacks y fruta"
   - "Mochila de trekking"
   - "Protector solar, gorra y anteojos de sol"
   - "Calzado de trekking"
@@ -45,7 +46,7 @@ gallery:
     alt: "Trekking al cráter del Volcán Copahue — Caviahue"
 seo:
   title: "Trekking al cráter del Volcán Copahue"
-  description: "Ascendé al cráter activo del Volcán Copahue a 2.850 msnm con guía habilitada. Opción clásica de 11 km u opción 4x4. Salidas desde Caviahue y Copahue."
+  description: "Ascendé al cráter activo del Volcán Copahue a 2.750 msnm con guía habilitada. Opción clásica de 12 km u opción 4x4. Salidas desde Caviahue y Copahue."
 story:
   note: "Es un desafío, y llegar al cráter genera un montón de emoción. El esfuerzo tiene su recompensa."
   day:
@@ -56,7 +57,7 @@ story:
     - title: "Los últimos 400 metros"
       text: "Es el tramo más duro: 200 metros de desnivel sobre ceniza suelta, como si caminaras en un médano. No es imposible: somos un equipo y nos ayudamos a llegar."
     - title: "En el cráter"
-      text: "Descansamos, almorzamos y compartimos unos mates, con tiempo para mirar todo. También está el hito que marca la frontera con Chile."
+      text: "Descansamos, almorzamos y compartimos unos mates, con tiempo para mirar todo. El almuerzo lo lleva cada uno: algo liviano, como un sándwich o una empanada."
     - title: "La bajada"
       text: "Volvemos caminando hasta Las Mellizas, así que hay que guardar energía. Al llegar hay una sorpresa."
   moments:
@@ -81,12 +82,12 @@ dataReviewed: false
 
 ## Dos formas de subir
 
-- **Opción clásica:** salida desde la laguna Las Mellizas (1.950 msnm), 11 km ida y vuelta y casi 800 metros de desnivel.
+- **Opción clásica:** salida desde la laguna Las Mellizas (1.950 msnm), 12 km ida y vuelta y 800 metros de desnivel.
 - **Opción 4x4 + trekking:** el vehículo nos deja a 2.300 msnm y empezamos a caminar en el sendero «El Caracol». Te ahorrás la primera etapa, pero las dos más exigentes se hacen igual.
 
 ## Horario y traslado
 
-Salimos a las 07:00 y regresamos cerca de las 14:00. Paso a buscarte por tu hospedaje en Caviahue o Copahue.
+Salimos a las 07:00 y regresamos cerca de las 16:00. Paso a buscarte por tu hospedaje en Caviahue o Copahue.
 
 Pueden sumarse a partir de los 12 años, siempre con buena condición física y costumbre de caminar largo.
 

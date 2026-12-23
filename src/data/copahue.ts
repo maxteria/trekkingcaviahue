@@ -84,7 +84,7 @@ export const COPAHUE: Record<Locale, Copy> = {
         id: 'volcan',
         title: 'El Volcán Copahue',
         body: [
-          'Es un volcán activo, en el límite con Chile. Se puede caminar hasta el borde del cráter, a 2.850 metros, entre ceniza, azufre y vapor, o seguir hasta la cumbre, a 2.958 metros, junto al hito fronterizo.',
+          'Es un volcán activo, en el límite con Chile. Se puede caminar hasta el borde del cráter, a 2.750 metros, entre ceniza, azufre y vapor, o seguir hasta la cumbre, a 2.958 metros, junto al hito fronterizo.',
           'Las dos son salidas de verano y exigentes: hay que estar acostumbrado a caminar largo. El traslado está incluido, tanto si te alojás en Copahue como en Caviahue.',
         ],
         image: summit,
@@ -184,7 +184,7 @@ export const COPAHUE: Record<Locale, Copy> = {
         id: 'volcano',
         title: 'Copahue Volcano',
         body: [
-          'It is an active volcano on the border with Chile. You can hike to the crater rim, at 2,850 metres, through ash, sulphur and steam, or continue to the summit, at 2,958 metres, next to the border marker.',
+          'It is an active volcano on the border with Chile. You can hike to the crater rim, at 2,750 metres, through ash, sulphur and steam, or continue to the summit, at 2,958 metres, next to the border marker.',
           'Both are demanding summer outings: you should be used to long walks. Transfers are included, whether you are staying in Copahue or in Caviahue.',
         ],
         image: summit,

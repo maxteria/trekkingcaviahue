@@ -1,20 +1,21 @@
 ---
 title: "Copahue Volcano crater trek"
 locale: en
-summary: "Caviahue's signature excursion: we walk up to the rim of the active crater of Copahue Volcano, at 2,850 m, among ash, sulphur and steam."
+summary: "Caviahue's signature excursion: we walk up to the rim of the active crater of Copahue Volcano, at 2,750 m, among ash, sulphur and steam."
 season:
   - verano
 difficulty: alta
-durationHours: 7
-distanceKm: 11
+durationHours: 9
+distanceKm: 12
 elevationGainM: 800
-maxAltitudeM: 2850
+maxAltitudeM: 2750
 includes:
   - "Licensed mountain guide"
   - "Pick-up from your accommodation in Caviahue or Copahue"
 bring:
   - "2 litres of water"
-  - "Sandwich, snacks and fruit"
+  - "Light lunch: a sandwich or an empanada"
+  - "Snacks and fruit"
   - "Trekking backpack"
   - "Sunscreen, cap and sunglasses"
   - "Trekking boots"
@@ -45,7 +46,7 @@ gallery:
     alt: "Copahue Volcano crater trek — Caviahue"
 seo:
   title: "Copahue Volcano crater trek"
-  description: "Climb to the active crater of Copahue Volcano at 2,850 m with a licensed guide. Classic 11 km option or 4x4 option. Departures from Caviahue and Copahue."
+  description: "Climb to the active crater of Copahue Volcano at 2,750 m with a licensed guide. Classic 12 km option or 4x4 option. Departures from Caviahue and Copahue."
 story:
   note: "It is a challenge, and reaching the crater brings up a lot of emotion. The effort has its reward."
   day:
@@ -56,7 +57,7 @@ story:
     - title: "The last 400 metres"
       text: "The hardest stretch: 200 metres of elevation gain on loose ash, like walking on a sand dune. It is not impossible: we are a team and we help each other get there."
     - title: "At the crater"
-      text: "We rest, have lunch and share some mate, with time to take it all in. The marker on the border with Chile is there too."
+      text: "We rest, have lunch and share some mate, with time to take it all in. Everyone brings their own lunch: something light, like a sandwich or an empanada."
     - title: "The way down"
       text: "We walk back to Las Mellizas, so save some energy. There is a surprise when we arrive."
   moments:
@@ -81,12 +82,12 @@ dataReviewed: false
 
 ## Two ways up
 
-- **Classic option:** start at Las Mellizas lagoon (1,950 m), 11 km round trip and almost 800 metres of elevation gain.
+- **Classic option:** start at Las Mellizas lagoon (1,950 m), 12 km round trip and 800 metres of elevation gain.
 - **4x4 + trekking option:** the vehicle drops us at 2,300 m and we start walking on the "El Caracol" trail. You skip the first stage, but the two hardest ones are the same.
 
 ## Times and pick-up
 
-We leave at 07:00 and are back around 14:00. I pick you up at your accommodation in Caviahue or Copahue.
+We leave at 07:00 and are back around 16:00. I pick you up at your accommodation in Caviahue or Copahue.
 
 Suitable from age 12, always with good fitness and some experience of long walks.
 
